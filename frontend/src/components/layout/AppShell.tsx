@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -19,6 +18,7 @@ import { useHealthQuery } from "@/hooks/useShipGuardQueries";
 import { useTheme } from "@/hooks/useTheme";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { cn } from "@/lib/cn";
+import { useRouteSeo } from "@/seo/useRouteSeo";
 
 interface AppShellProps {
   children: ReactNode;
@@ -42,11 +42,7 @@ export function AppShell({ children }: AppShellProps) {
   const isRouteActive = (path: string) =>
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
 
-  const activeNav = navItems.find((item) => isRouteActive(item.to)) ?? navItems[0];
-
-  useEffect(() => {
-    document.title = `${activeNav.label} | ${t.meta.appName}`;
-  }, [activeNav.label, t.meta.appName]);
+  useRouteSeo(location.pathname, lang);
 
   const apiLabel = health.isLoading
     ? t.meta.apiStatusChecking

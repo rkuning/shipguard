@@ -54,6 +54,18 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(page).toHaveTitle("Prediksi | ShipGuard");
     await expect(page.getByText("API Aktif")).toBeVisible();
 
+    // Default VITE_SEO_INDEXING=false enforces noindex without canonical conflict and emits valid Schema.org JSON-LD.
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    const homeJsonLdRaw = await page.locator("#shipguard-jsonld").textContent();
+    expect(homeJsonLdRaw).not.toBeNull();
+    const homeJsonLd = JSON.parse(homeJsonLdRaw!) as {
+      "@context": string;
+      "@graph": { "@type": string }[];
+    };
+    expect(homeJsonLd["@context"]).toBe("https://schema.org");
+    expect(homeJsonLd["@graph"].some((node) => node["@type"] === "WebApplication")).toBe(true);
+
     // Locked UI polish rule #1: active header nav uses bold text/icon with no bottom border.
     const activeNav = page.locator('nav[aria-label="Navigasi utama"] a[aria-current="page"]');
     await expect(activeNav).toBeVisible();
@@ -198,6 +210,10 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
 
     await page.goto("/eda");
     await expect(page).toHaveTitle("Eksplorasi | ShipGuard");
+    const edaJsonLd = JSON.parse((await page.locator("#shipguard-jsonld").textContent()) ?? "{}") as {
+      "@graph"?: { "@type": string }[];
+    };
+    expect(edaJsonLd["@graph"]?.some((node) => node["@type"] === "Dataset")).toBe(true);
     await expect(page.getByText("10.999", { exact: true })).toBeVisible();
     await expect(page.getByText("4 Temuan Utama dari Dataset")).toBeVisible();
 
@@ -318,6 +334,11 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
 
     await page.goto("/team");
     await expect(page).toHaveTitle("Team | ShipGuard");
+    const teamJsonLd = JSON.parse((await page.locator("#shipguard-jsonld").textContent()) ?? "{}") as {
+      "@graph"?: { "@type": string; inLanguage?: string }[];
+    };
+    expect(teamJsonLd["@graph"]?.some((node) => node["@type"] === "AboutPage")).toBe(true);
+    expect(teamJsonLd["@graph"]?.some((node) => node.inLanguage === "en-US")).toBe(true);
     await expect(page.getByRole("heading", { name: "Group 1 Members" })).toBeVisible();
     const roster = page.getByTestId("members-roster");
     await expect(roster).toContainText("Gatot Irianto");

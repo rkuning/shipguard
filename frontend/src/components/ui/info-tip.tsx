@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent, ReactNode } from "react";
+import type { MouseEvent, PointerEvent, ReactNode } from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Question, X } from "@phosphor-icons/react";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -34,7 +34,8 @@ export function InfoTip({ term, align = "center", className }: InfoTipProps) {
 
   useEffect(() => clearTimers, []);
 
-  const handleMouseEnter = () => {
+  const handlePointerEnter = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
     clearTimers();
     if (open) return;
     openTimerRef.current = window.setTimeout(() => {
@@ -42,7 +43,8 @@ export function InfoTip({ term, align = "center", className }: InfoTipProps) {
     }, 90);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse") return;
     clearTimers();
     if (pinnedRef.current) return;
     closeTimerRef.current = window.setTimeout(() => {
@@ -78,11 +80,11 @@ export function InfoTip({ term, align = "center", className }: InfoTipProps) {
         <button
           type="button"
           onClick={handleTriggerClick}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
           aria-label={`${glossaryLabels.triggerPrefix}: ${entry.title}`}
           className={cn(
-            "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-transparent text-[var(--muted-foreground)] leading-none transition-colors cursor-pointer hover:border-[var(--border)] hover:bg-[var(--muted)] hover:text-[var(--primary)]",
+            "relative inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-transparent text-[var(--muted-foreground)] leading-none transition-colors cursor-pointer before:content-[''] before:absolute before:-inset-2.5 sm:before:inset-0 hover:border-[var(--border)] hover:bg-[var(--muted)] hover:text-[var(--primary)]",
             className,
           )}
         >
@@ -95,8 +97,8 @@ export function InfoTip({ term, align = "center", className }: InfoTipProps) {
           align={align}
           sideOffset={6}
           collisionPadding={12}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
           onOpenAutoFocus={(event) => event.preventDefault()}
           className="z-50 w-[min(320px,calc(100vw-24px))] rounded-[4px] border border-[var(--border-strong)] bg-[var(--card)] p-3.5 text-left text-xs text-[var(--foreground)] shadow-sm focus:outline-none"
         >

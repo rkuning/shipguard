@@ -279,6 +279,15 @@ class TestValidateArtifacts(unittest.TestCase):
             nb_path.write_text(json.dumps(_make_valid_notebook()), encoding="utf-8")
             self.assertEqual(va.validate_notebook(nb_path), [])
 
+            nb_const = _make_valid_notebook()
+            nb_const["cells"][1]["source"] = [
+                line.replace("random_state=42", "random_state=RANDOM_STATE")
+                for line in nb_const["cells"][1]["source"]
+            ]
+            nb_const_path = Path(tmp) / "valid_const.ipynb"
+            nb_const_path.write_text(json.dumps(nb_const), encoding="utf-8")
+            self.assertEqual(va.validate_notebook(nb_const_path), [])
+
     def test_validate_notebook_rejects_syntax_error_and_em_dash(self) -> None:
         nb = _make_valid_notebook()
         nb["cells"][0]["source"] = ["# Header \u2014 bad em dash"]

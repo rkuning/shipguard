@@ -65,7 +65,6 @@ REQUIRED_NOTEBOOK_MARKERS: tuple[str, ...] = (
     DATASET_SHA256,
     "train_test_split",
     "stratify=",
-    "random_state=42",
     "GaussianNB",
     "DecisionTreeClassifier",
     "KNeighborsClassifier",
@@ -119,6 +118,11 @@ def validate_notebook(nb_path: Path) -> list[str]:
     for marker in REQUIRED_NOTEBOOK_MARKERS:
         if marker not in joined_code:
             errors.append(f"Notebook missing required guard/symbol: {marker}")
+    has_fixed_seed = "random_state=42" in joined_code or (
+        "RANDOM_STATE = 42" in joined_code and "random_state=RANDOM_STATE" in joined_code
+    )
+    if not has_fixed_seed:
+        errors.append("Notebook missing fixed seed guard (random_state=42 or RANDOM_STATE = 42)")
     return errors
 
 

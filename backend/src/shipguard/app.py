@@ -42,6 +42,9 @@ def _apply_cors(response: Response, settings: Settings) -> None:
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-Request-Id"
 
 
+MAX_REQUEST_BODY_BYTES = 256 * 1024
+
+
 def create_app(
     settings: Settings | None = None,
     repository: PredictionRepository | None = None,
@@ -49,6 +52,8 @@ def create_app(
 ) -> Flask:
     app = Flask(__name__)
     app.json.sort_keys = False
+    # Bound request bodies to protect the 128 MB Cloudflare Workers memory ceiling.
+    app.config["MAX_CONTENT_LENGTH"] = MAX_REQUEST_BODY_BYTES
 
     base_settings = settings or Settings.from_mapping()
     artifacts = ArtifactStore.load(base_settings.artifacts_dir)
@@ -112,7 +117,12 @@ def create_app(
 
     @app.errorhandler(HTTPException)
     def _handle_http_exception(exc: HTTPException):
-        code = "NOT_FOUND" if exc.code == 404 else "METHOD_NOT_ALLOWED" if exc.code == 405 else "HTTP_ERROR"
+        code_map = {
+            404: "NOT_FOUND",
+            405: "METHOD_NOT_ALLOWED",
+            413: "PAYLOAD_TOO_LARGE",
+        }
+        code = code_map.get(exc.code or 400, "HTTP_ERROR")
         resp = jsonify({"error": {"code": code, "message": exc.description or "Request error."}})
         resp.status_code = exc.code or 400
         return resp

@@ -505,7 +505,7 @@ components:
           properties:
             code:
               type: string
-              enum: [VALIDATION_ERROR, NOT_FOUND, RATE_LIMIT_EXCEEDED, METHOD_NOT_ALLOWED, INTERNAL_ERROR]
+              enum: [VALIDATION_ERROR, NOT_FOUND, RATE_LIMIT_EXCEEDED, METHOD_NOT_ALLOWED, PAYLOAD_TOO_LARGE, INTERNAL_ERROR]
             message:
               type: string
             details:

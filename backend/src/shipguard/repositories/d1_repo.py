@@ -41,9 +41,16 @@ class D1PredictionRepository:
         now = q.utc_now_iso()
         schema_ver = str(inference_models["schema_version"])
         gen_at = str(inference_models["generated_at"])
-        for model_key in inference_models["active_models"]:
-            display = q.MODEL_DISPLAY_NAMES.get(model_key, model_key)
-            self._run(q.UPSERT_MODEL_ARTIFACT, (model_key, display, schema_ver, gen_at, now))
+        params_list = [
+            (model_key, q.MODEL_DISPLAY_NAMES.get(model_key, model_key), schema_ver, gen_at, now)
+            for model_key in inference_models["active_models"]
+        ]
+        if hasattr(self._db, "batch"):
+            prepared = [self._db.prepare(q.UPSERT_MODEL_ARTIFACT).bind(*p) for p in params_list]
+            self._run_sync(self._db.batch(prepared))
+        else:
+            for params in params_list:
+                self._run(q.UPSERT_MODEL_ARTIFACT, params)
 
     def save_prediction_batch(
         self,

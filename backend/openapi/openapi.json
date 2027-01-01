@@ -846,6 +846,7 @@
                   "NOT_FOUND",
                   "RATE_LIMIT_EXCEEDED",
                   "METHOD_NOT_ALLOWED",
+                  "PAYLOAD_TOO_LARGE",
                   "INTERNAL_ERROR"
                 ]
               },

@@ -118,6 +118,11 @@ def test_predict_rejects_knn_invalid_json_and_oversized_batch(client: FlaskClien
     assert over_batch.status_code == 400
     assert over_batch.get_json()["error"]["code"] == "VALIDATION_ERROR"
 
+    huge_body = '{"model":"random_forest","pad":"' + ("x" * (260 * 1024)) + '"}'
+    too_large = client.post("/api/predict", data=huge_body, content_type="application/json")
+    assert too_large.status_code == 413
+    assert too_large.get_json()["error"]["code"] == "PAYLOAD_TOO_LARGE"
+
 
 def test_cors_allowlist_and_unknown_route(client: FlaskClient) -> None:
     preflight = client.options("/api/predict", headers={"Origin": "http://localhost:5173"})

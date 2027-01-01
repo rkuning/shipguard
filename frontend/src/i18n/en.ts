@@ -316,7 +316,6 @@ export const en = {
       "Work is organized into three synchronized modules so offline training artifacts, edge REST endpoints, and the bilingual frontend stay aligned.",
     pillars: [
       {
-        code: "01",
         scope: "Data & Modeling",
         title: "Exploratory Analysis & 4-Model Training (Google Colab)",
         summary:
@@ -325,7 +324,6 @@ export const en = {
         href: "/evaluation",
       },
       {
-        code: "02",
         scope: "API & Storage",
         title: "Real-Time Inference API & Audit Storage",
         summary:
@@ -335,7 +333,6 @@ export const en = {
         external: true,
       },
       {
-        code: "03",
         scope: "Web Interface",
         title: "Bilingual Interactive Web Application (ID & EN)",
         summary:
@@ -349,32 +346,26 @@ export const en = {
       "All six standard CRISP-DM stages mapped directly to working features in ShipGuard.",
     crispStages: [
       {
-        step: "01",
         stage: "Business Understanding",
         output: "Flag high-risk orders before carrier handover and translate probability scores into concrete warehouse packing actions.",
       },
       {
-        step: "02",
         stage: "Data Understanding",
         output: "Audit 10,999 rows and 12 columns (0 nulls, 0 duplicates), measurement scales, inverted target balance (59.67% delayed), and Pearson correlations.",
       },
       {
-        step: "03",
         stage: "Data Preparation",
         output: "Drop ID column, strip UTF-8 BOM, apply ordinal/one-hot encoding, and run 80:20 Stratified Split before fitting StandardScaler.",
       },
       {
-        step: "04",
         stage: "Modeling",
         output: "Train 4 classification algorithms in Colab: Gaussian Naive Bayes, Decision Tree (CART), KNN, and Random Forest with 5-Fold CV.",
       },
       {
-        step: "05",
         stage: "Evaluation",
         output: "Random Forest reaches 68.55% accuracy (99.59% of the 68.83% Bayes ceiling), 66.14% F1, 0.7517 ROC-AUC, and 0 parity mismatches across 2,200 test rows.",
       },
       {
-        step: "06",
         stage: "Deployment",
         output: "Live at suva.web.id (Cloudflare Workers Static Assets) and api.suva.web.id (Cloudflare Python Workers + D1 + Upstash Redis).",
       },

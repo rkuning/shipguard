@@ -13,16 +13,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 interface GroupMember {
-  index: string;
   initials: string;
   name: string;
   nim: string;
 }
 
 const GROUP_MEMBERS: readonly GroupMember[] = [
-  { index: "01", initials: "GI", name: "Gatot Irianto", nim: "260103128" },
-  { index: "02", initials: "DB", name: "Danang Ipul Basrin", nim: "260103125" },
-  { index: "03", initials: "AS", name: "Agung Sugiono", nim: "260103120" },
+  { initials: "GI", name: "Gatot Irianto", nim: "260103128" },
+  { initials: "DB", name: "Danang Ipul Basrin", nim: "260103125" },
+  { initials: "AS", name: "Agung Sugiono", nim: "260103120" },
 ] as const;
 
 const PILLAR_ICONS = [ChartLineUp, HardDrives, Layout] as const;
@@ -124,32 +123,27 @@ export function TeamPage() {
               className="flex flex-col transition-colors hover:border-[var(--border-strong)]"
             >
               <CardContent className="flex flex-1 flex-col justify-between gap-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    {/* Solid ink monogram replaces unconfirmed profile photos without nested border clutter. */}
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] bg-[var(--foreground)] font-[var(--font-display)] text-sm font-bold tracking-wider text-[var(--card)]"
-                    >
-                      {member.initials}
-                    </span>
-                    <div className="min-w-0 space-y-0.5">
-                      <h3 className="text-base sm:text-[17px] font-bold leading-snug tracking-tight text-[var(--foreground)]">
-                        {member.name}
-                      </h3>
-                      <p className="flex items-baseline gap-1.5 text-xs">
-                        <span className="font-medium text-[var(--muted-foreground)]">
-                          {t.team.memberNimLabel}
-                        </span>
-                        <span className="font-mono-data font-semibold tracking-wide text-[var(--primary)]">
-                          {member.nim}
-                        </span>
-                      </p>
-                    </div>
-                  </div>
-                  <span className="font-mono-data shrink-0 pt-0.5 text-[11px] font-semibold text-[var(--muted-foreground)]">
-                    {member.index}
+                <div className="flex items-center gap-3.5 min-w-0">
+                  {/* Solid ink monogram replaces unconfirmed profile photos without nested border clutter. */}
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] bg-[var(--foreground)] font-[var(--font-display)] text-sm font-bold tracking-wider text-[var(--card)]"
+                  >
+                    {member.initials}
                   </span>
+                  <div className="min-w-0 space-y-0.5">
+                    <h3 className="text-base sm:text-[17px] font-bold leading-snug tracking-tight text-[var(--foreground)]">
+                      {member.name}
+                    </h3>
+                    <p className="flex items-baseline gap-1.5 text-xs">
+                      <span className="font-medium text-[var(--muted-foreground)]">
+                        {t.team.memberNimLabel}
+                      </span>
+                      <span className="font-mono-data font-semibold tracking-wide text-[var(--primary)]">
+                        {member.nim}
+                      </span>
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2 pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
@@ -180,24 +174,19 @@ export function TeamPage() {
             const Icon = PILLAR_ICONS[index] ?? Layout;
             return (
               <div
-                key={pillar.code}
+                key={pillar.scope}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 items-start"
               >
-                <div className="lg:col-span-3 flex items-start gap-3 min-w-0">
+                <div className="lg:col-span-3 flex items-center gap-2.5 min-w-0">
                   <Icon
-                    size={20}
+                    size={19}
                     weight="bold"
-                    className="mt-0.5 shrink-0 text-[var(--primary)]"
+                    className="shrink-0 text-[var(--primary)]"
                     aria-hidden="true"
                   />
-                  <div className="min-w-0 space-y-0.5">
-                    <p className="font-mono-data text-[11px] font-semibold text-[var(--muted-foreground)]">
-                      {pillar.code}
-                    </p>
-                    <p className="text-sm font-bold leading-snug text-[var(--foreground)]">
-                      {pillar.scope}
-                    </p>
-                  </div>
+                  <p className="text-sm font-bold leading-snug text-[var(--foreground)]">
+                    {pillar.scope}
+                  </p>
                 </div>
 
                 <div className="lg:col-span-6 space-y-1.5 min-w-0">
@@ -254,14 +243,11 @@ export function TeamPage() {
           <ol className="rounded-[4px] border border-[var(--border)] bg-[var(--card)] divide-y divide-[var(--border)]">
             {t.team.crispStages.map((item) => (
               <li
-                key={item.step}
+                key={item.stage}
                 className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 p-4 text-xs"
               >
-                <div className="sm:col-span-4 flex items-baseline gap-2">
-                  <span className="font-mono-data font-bold text-[var(--primary)]">
-                    {item.step}
-                  </span>
-                  <span className="font-bold text-[var(--foreground)]">{item.stage}</span>
+                <div className="sm:col-span-4 font-bold text-[var(--foreground)]">
+                  {item.stage}
                 </div>
                 <p className="sm:col-span-8 leading-relaxed text-[var(--muted-foreground)]">
                   {item.output}

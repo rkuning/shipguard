@@ -316,7 +316,6 @@ export const id = {
       "Pengerjaan kelompok dibagi ke tiga modul terhubung agar notebook pelatihan, layanan API edge, dan antarmuka web selalu sinkron.",
     pillars: [
       {
-        code: "01",
         scope: "Pemodelan Data",
         title: "Eksplorasi Data & Pelatihan 4 Model (Google Colab)",
         summary:
@@ -325,7 +324,6 @@ export const id = {
         href: "/evaluation",
       },
       {
-        code: "02",
         scope: "Layanan API & Basis Data",
         title: "Layanan Prediksi Real-Time & Audit Riwayat",
         summary:
@@ -335,7 +333,6 @@ export const id = {
         external: true,
       },
       {
-        code: "03",
         scope: "Antarmuka Pengguna",
         title: "Aplikasi Web Interaktif Dwibahasa (ID & EN)",
         summary:
@@ -349,32 +346,26 @@ export const id = {
       "Enam tahap standar CRISP-DM yang diterapkan langsung ke fitur sistem berjalan.",
     crispStages: [
       {
-        step: "01",
         stage: "Business Understanding",
         output: "Menyaring paket berisiko terlambat sebelum serah terima kurir dan menerjemahkan skor risiko ke saran tindakan gudang.",
       },
       {
-        step: "02",
         stage: "Data Understanding",
         output: "Audit 10.999 baris, 12 kolom (0 nilai kosong, 0 duplikat), skala pengukuran, distribusi target terbalik (59,67% terlambat), dan korelasi Pearson.",
       },
       {
-        step: "03",
         stage: "Data Preparation",
         output: "Penghapusan kolom ID, pembersihan UTF-8 BOM, encoding ordinal/one-hot, dan Stratified Split 80:20 sebelum StandardScaler.",
       },
       {
-        step: "04",
         stage: "Modeling",
         output: "Pelatihan 4 algoritma klasifikasi di Colab: Gaussian Naive Bayes, Decision Tree (CART), KNN, dan Random Forest (5-Fold CV).",
       },
       {
-        step: "05",
         stage: "Evaluation",
         output: "Random Forest mencapai akurasi 68,55% (99,59% dari batas teoretis Bayes 68,83%), F1 66,14%, ROC-AUC 0,7517, dan 0 selisih paritas pada 2.200 data uji.",
       },
       {
-        step: "06",
         stage: "Deployment",
         output: "Terpasang aktif di suva.web.id (Cloudflare Workers Static Assets) dan api.suva.web.id (Cloudflare Python Workers + D1 + Upstash Redis).",
       },

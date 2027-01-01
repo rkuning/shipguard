@@ -256,7 +256,6 @@ export interface TranslationDictionary {
     pillarsHeading: string;
     pillarsSubtitle: string;
     pillars: {
-      code: string;
       scope: string;
       title: string;
       summary: string;
@@ -267,7 +266,6 @@ export interface TranslationDictionary {
     crispHeading: string;
     crispSubtitle: string;
     crispStages: {
-      step: string;
       stage: string;
       output: string;
     }[];

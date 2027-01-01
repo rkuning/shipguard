@@ -11,7 +11,7 @@ from shipguard.schemas.prediction import (
     validate_single_payload,
 )
 
-predict_bp = Blueprint("predict", __name__, url_prefix="/api")
+predict_bp = Blueprint("predict", __name__, url_prefix="/v1")
 
 
 def _client_ip() -> str:

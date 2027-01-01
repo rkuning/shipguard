@@ -21,7 +21,7 @@ tags:
   - name: Predictions
     description: Real-time single prediction, CSV batch screening, and 3NF audit history
 paths:
-  /api/health:
+  /health:
     get:
       tags: [System]
       operationId: getHealth
@@ -33,7 +33,7 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthResponse"
-  /api/openapi.json:
+  /openapi.json:
     get:
       tags: [System]
       operationId: getOpenApiSpec
@@ -45,7 +45,7 @@ paths:
             application/json:
               schema:
                 type: object
-  /api/eda:
+  /v1/eda:
     get:
       tags: [Analytics]
       operationId: getEdaSummary
@@ -66,7 +66,7 @@ paths:
                 type: object
         "404":
           $ref: "#/components/responses/NotFound"
-  /api/models/evaluation:
+  /v1/models/evaluation:
     get:
       tags: [Analytics]
       operationId: getModelEvaluation
@@ -78,7 +78,7 @@ paths:
             application/json:
               schema:
                 type: object
-  /api/predict:
+  /v1/predict:
     post:
       tags: [Predictions]
       operationId: predictSingle
@@ -102,7 +102,7 @@ paths:
           $ref: "#/components/responses/RateLimitExceeded"
         "500":
           $ref: "#/components/responses/InternalError"
-  /api/predict/batch:
+  /v1/predict/batch:
     post:
       tags: [Predictions]
       operationId: predictBatch
@@ -126,7 +126,7 @@ paths:
           $ref: "#/components/responses/RateLimitExceeded"
         "500":
           $ref: "#/components/responses/InternalError"
-  /api/predictions/history:
+  /v1/predictions/history:
     get:
       tags: [Predictions]
       operationId: listPredictionHistory

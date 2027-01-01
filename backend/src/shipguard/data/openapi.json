@@ -34,7 +34,7 @@
     }
   ],
   "paths": {
-    "/api/health": {
+    "/health": {
       "get": {
         "tags": [
           "System"
@@ -55,7 +55,7 @@
         }
       }
     },
-    "/api/openapi.json": {
+    "/openapi.json": {
       "get": {
         "tags": [
           "System"
@@ -76,7 +76,7 @@
         }
       }
     },
-    "/api/eda": {
+    "/v1/eda": {
       "get": {
         "tags": [
           "Analytics"
@@ -111,7 +111,7 @@
         }
       }
     },
-    "/api/models/evaluation": {
+    "/v1/models/evaluation": {
       "get": {
         "tags": [
           "Analytics"
@@ -132,7 +132,7 @@
         }
       }
     },
-    "/api/predict": {
+    "/v1/predict": {
       "post": {
         "tags": [
           "Predictions"
@@ -172,7 +172,7 @@
         }
       }
     },
-    "/api/predict/batch": {
+    "/v1/predict/batch": {
       "post": {
         "tags": [
           "Predictions"
@@ -212,7 +212,7 @@
         }
       }
     },
-    "/api/predictions/history": {
+    "/v1/predictions/history": {
       "get": {
         "tags": [
           "Predictions"

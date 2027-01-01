@@ -9,7 +9,7 @@ from flask import Blueprint, g, jsonify
 
 from shipguard import __version__
 
-health_bp = Blueprint("health", __name__, url_prefix="/api")
+health_bp = Blueprint("health", __name__)
 
 
 @lru_cache(maxsize=2)

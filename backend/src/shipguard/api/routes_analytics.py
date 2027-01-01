@@ -4,7 +4,7 @@ from flask import Blueprint, g, jsonify, request
 
 from shipguard.errors import NotFoundError
 
-analytics_bp = Blueprint("analytics", __name__, url_prefix="/api")
+analytics_bp = Blueprint("analytics", __name__, url_prefix="/v1")
 
 
 @analytics_bp.get("/eda")

@@ -34,7 +34,7 @@ class _BlockingRateLimitCache(NullCache):
 
 
 def test_health_and_security_headers(client: FlaskClient) -> None:
-    resp = client.get("/api/health")
+    resp = client.get("/health")
     assert resp.status_code == 200
     assert resp.headers["X-Content-Type-Options"] == "nosniff"
     assert resp.headers["X-Request-Id"]
@@ -47,7 +47,7 @@ def test_health_and_security_headers(client: FlaskClient) -> None:
 
 
 def test_openapi_endpoint_matches_yaml_contract(client: FlaskClient) -> None:
-    resp = client.get("/api/openapi.json")
+    resp = client.get("/openapi.json")
     assert resp.status_code == 200
     served = resp.get_json()
     assert served["openapi"] == "3.1.0"
@@ -68,19 +68,19 @@ def test_workers_bundled_json_matches_source_artifacts() -> None:
 
 
 def test_eda_and_evaluation_endpoints(client: FlaskClient) -> None:
-    eda_resp = client.get("/api/eda")
+    eda_resp = client.get("/v1/eda")
     assert eda_resp.status_code == 200
     assert eda_resp.get_json()["dataset"]["total_rows"] == 10999
 
-    sec_resp = client.get("/api/eda?section=target_distribution")
+    sec_resp = client.get("/v1/eda?section=target_distribution")
     assert sec_resp.status_code == 200
     assert sec_resp.get_json()["terlambat"]["count"] == 6563
 
-    missing_sec = client.get("/api/eda?section=unknown_key")
+    missing_sec = client.get("/v1/eda?section=unknown_key")
     assert missing_sec.status_code == 404
     assert missing_sec.get_json()["error"]["code"] == "NOT_FOUND"
 
-    eval_resp = client.get("/api/models/evaluation")
+    eval_resp = client.get("/v1/models/evaluation")
     assert eval_resp.status_code == 200
     eval_data = eval_resp.get_json()
     assert len(eval_data["models"]) == 4
@@ -90,7 +90,7 @@ def test_eda_and_evaluation_endpoints(client: FlaskClient) -> None:
 
 
 def test_predict_single_batch_and_history_flow(client: FlaskClient) -> None:
-    single = client.post("/api/predict", json={"model": "random_forest", "features": SAMPLE_FEATURES})
+    single = client.post("/v1/predict", json={"model": "random_forest", "features": SAMPLE_FEATURES})
     assert single.status_code == 200
     assert "X-RateLimit-Limit" in single.headers
     s_body = single.get_json()
@@ -99,55 +99,56 @@ def test_predict_single_batch_and_history_flow(client: FlaskClient) -> None:
     assert s_body["prediction_label"] == "Berisiko Terlambat"
     assert s_body["risk_level"] == "Tinggi"
 
-    batch = client.post("/api/predict/batch", json={"model": "decision_tree", "items": [SAMPLE_FEATURES] * 3})
+    batch = client.post("/v1/predict/batch", json={"model": "decision_tree", "items": [SAMPLE_FEATURES] * 3})
     assert batch.status_code == 200
     b_body = batch.get_json()
     assert b_body["summary"]["total_items"] == 3
     assert len(b_body["results"]) == 3
     assert [r["row_index"] for r in b_body["results"]] == [0, 1, 2]
 
-    history = client.get("/api/predictions/history?limit=10&offset=0")
+    history = client.get("/v1/predictions/history?limit=10&offset=0")
     assert history.status_code == 200
     h_body = history.get_json()
     assert h_body["meta"]["total"] == 4
     assert h_body["summary"]["total_records"] == 4
 
-    filtered = client.get("/api/predictions/history?model=random_forest&risk_level=Tinggi")
+    filtered = client.get("/v1/predictions/history?model=random_forest&risk_level=Tinggi")
     assert filtered.status_code == 200
     assert filtered.get_json()["meta"]["total"] == 1
 
 
 def test_predict_rejects_knn_invalid_json_and_oversized_batch(client: FlaskClient) -> None:
-    knn_resp = client.post("/api/predict", json={"model": "knn", "features": SAMPLE_FEATURES})
+    knn_resp = client.post("/v1/predict", json={"model": "knn", "features": SAMPLE_FEATURES})
     assert knn_resp.status_code == 400
     assert knn_resp.get_json()["error"]["code"] == "VALIDATION_ERROR"
 
-    malformed = client.post("/api/predict", data="{bad json", content_type="application/json")
+    malformed = client.post("/v1/predict", data="{bad json", content_type="application/json")
     assert malformed.status_code == 400
     assert malformed.get_json()["error"]["code"] == "VALIDATION_ERROR"
 
-    over_batch = client.post("/api/predict/batch", json={"model": "random_forest", "items": [SAMPLE_FEATURES] * 101})
+    over_batch = client.post("/v1/predict/batch", json={"model": "random_forest", "items": [SAMPLE_FEATURES] * 101})
     assert over_batch.status_code == 400
     assert over_batch.get_json()["error"]["code"] == "VALIDATION_ERROR"
 
     huge_body = '{"model":"random_forest","pad":"' + ("x" * (260 * 1024)) + '"}'
-    too_large = client.post("/api/predict", data=huge_body, content_type="application/json")
+    too_large = client.post("/v1/predict", data=huge_body, content_type="application/json")
     assert too_large.status_code == 413
     assert too_large.get_json()["error"]["code"] == "PAYLOAD_TOO_LARGE"
 
 
 def test_cors_allowlist_and_unknown_route(client: FlaskClient) -> None:
-    preflight = client.options("/api/predict", headers={"Origin": "http://localhost:5173"})
+    preflight = client.options("/v1/predict", headers={"Origin": "http://localhost:5173"})
     assert preflight.status_code == 204
     assert preflight.headers["Access-Control-Allow-Origin"] == "http://localhost:5173"
 
-    disallowed = client.get("/api/health", headers={"Origin": "https://evil.example"})
+    disallowed = client.get("/health", headers={"Origin": "https://evil.example"})
     assert disallowed.status_code == 200
     assert "Access-Control-Allow-Origin" not in disallowed.headers
 
-    not_found = client.get("/api/nonexistent")
+    not_found = client.get("/v1/nonexistent")
     assert not_found.status_code == 404
     assert not_found.get_json()["error"]["code"] == "NOT_FOUND"
+    assert client.get("/api/health").status_code == 404
 
 
 def test_rate_limit_429_and_internal_error_hides_traceback(tmp_path: Path) -> None:
@@ -155,17 +156,17 @@ def test_rate_limit_429_and_internal_error_hides_traceback(tmp_path: Path) -> No
     repo = SQLitePredictionRepository(settings.sqlite_db_path, settings.migrations_dir / "001_initial_schema.sql")
     app = create_app(settings=settings, repository=repo, cache=_BlockingRateLimitCache())
 
-    @app.get("/api/_boom")
+    @app.get("/v1/_boom")
     def _boom() -> str:
         raise RuntimeError("sensitive internal stack message")
 
     with app.test_client() as test_client:
-        rl_resp = test_client.post("/api/predict", json={"model": "random_forest", "features": SAMPLE_FEATURES})
+        rl_resp = test_client.post("/v1/predict", json={"model": "random_forest", "features": SAMPLE_FEATURES})
         assert rl_resp.status_code == 429
         assert rl_resp.headers["Retry-After"] == "19"
         assert rl_resp.get_json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
 
-        boom_resp = test_client.get("/api/_boom")
+        boom_resp = test_client.get("/v1/_boom")
         assert boom_resp.status_code == 500
         raw_text = json.dumps(boom_resp.get_json())
         assert "sensitive internal stack message" not in raw_text
@@ -201,15 +202,15 @@ def test_cache_hits_invalidation_and_workers_env_headers(tmp_path: Path) -> None
     app = create_app(settings=settings, repository=repo, cache=cache)
 
     with app.test_client() as test_client:
-        assert test_client.get("/api/eda").status_code == 200
-        assert test_client.get("/api/eda").status_code == 200
-        assert test_client.get("/api/models/evaluation").status_code == 200
-        assert test_client.get("/api/models/evaluation").status_code == 200
-        assert test_client.get("/api/predictions/history").status_code == 200
+        assert test_client.get("/v1/eda").status_code == 200
+        assert test_client.get("/v1/eda").status_code == 200
+        assert test_client.get("/v1/models/evaluation").status_code == 200
+        assert test_client.get("/v1/models/evaluation").status_code == 200
+        assert test_client.get("/v1/predictions/history").status_code == 200
         assert "cache:history:summary" in cache.data
 
         pred = test_client.post(
-            "/api/predict",
+            "/v1/predict",
             json={"model": "random_forest", "features": SAMPLE_FEATURES},
             headers={"CF-Connecting-IP": "198.51.100.24"},
         )
@@ -227,7 +228,7 @@ def test_cache_hits_invalidation_and_workers_env_headers(tmp_path: Path) -> None
             DB = None
 
         env_resp = test_client.get(
-            "/api/health",
+            "/health",
             environ_base={"workers.env": _WorkersEnv()},
             headers={"Origin": "https://shipguard.pages.dev"},
         )

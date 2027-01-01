@@ -21,7 +21,7 @@ ShipGuard/
 ## Ringkasan Arsitektur
 
 1. **Offline ML Pipeline (`ml-notebooks/`):** Memproses dataset `Train.csv` mengikuti siklus CRISP-DM, membandingkan empat algoritma klasifikasi (Naive Bayes, Decision Tree, K-Nearest Neighbor, dan Random Forest) dengan Scikit-Learn, lalu mengekspor tiga artefak JSON (`eda_summary.json`, `model_evaluation.json`, `inference_models.json`).
-2. **Backend REST API (`backend/`):** Layanan Python Flask yang menyajikan data ringkasan EDA, hasil evaluasi 4 algoritma, serta endpoint prediksi tunggal (`POST /api/predict`) dan massal (`POST /api/predict/batch`) berbasis pure Python untuk model Naive Bayes, Decision Tree, dan Random Forest.
+2. **Backend REST API (`backend/`):** Layanan Python Flask yang menyajikan data ringkasan EDA, hasil evaluasi 4 algoritma, serta endpoint prediksi tunggal (`POST /v1/predict`) dan massal (`POST /v1/predict/batch`) berbasis pure Python untuk model Naive Bayes, Decision Tree, dan Random Forest.
 3. **Frontend Web App (`frontend/`):** Aplikasi React + TypeScript + Vite untuk menampilkan dashboard eksplorasi data, perbandingan metrik evaluasi 4 model, formulir simulasi prediksi pesanan baru, dan skrining batch CSV.
 
 ## Sumber Dataset

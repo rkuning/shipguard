@@ -58,7 +58,7 @@ def _validate_model_key(raw_model: Any, active_models: tuple[str, ...]) -> tuple
         return None, {
             "field": "model",
             "reason": (
-                "Model knn dievaluasi offline di Colab (/api/models/evaluation) dan tidak "
+                "Model knn dievaluasi offline di Colab (/v1/models/evaluation) dan tidak "
                 "dijalankan pada endpoint real-time untuk menjaga batas 10 ms CPU Cloudflare Workers."
             ),
         }

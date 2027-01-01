@@ -158,3 +158,66 @@ def test_rate_limit_429_and_internal_error_hides_traceback(tmp_path: Path) -> No
         raw_text = json.dumps(boom_resp.get_json())
         assert "sensitive internal stack message" not in raw_text
         assert boom_resp.get_json()["error"]["code"] == "INTERNAL_ERROR"
+
+
+class _InMemoryCache(NullCache):
+    backend_name = "memory_test"
+
+    def __init__(self, prefix: str = "shipguard") -> None:
+        super().__init__(prefix=prefix)
+        self.data: dict[str, object] = {}
+        self.seen_ips: list[str] = []
+
+    def get_json(self, domain: str, identifier: str):
+        return self.data.get(f"{domain}:{identifier}")
+
+    def set_json(self, domain: str, identifier: str, value, ttl_seconds: int) -> None:
+        self.data[f"{domain}:{identifier}"] = value
+
+    def delete(self, domain: str, identifier: str) -> None:
+        self.data.pop(f"{domain}:{identifier}", None)
+
+    def check_rate_limit(self, client_ip: str, limit: int, window_seconds: int = 60) -> RateLimitResult:
+        self.seen_ips.append(client_ip)
+        return RateLimitResult(allowed=True, limit=limit, remaining=limit - 1, retry_after=0)
+
+
+def test_cache_hits_invalidation_and_workers_env_headers(tmp_path: Path) -> None:
+    cache = _InMemoryCache(prefix="shipguard")
+    settings = Settings.from_mapping({"SQLITE_DB_PATH": str(tmp_path / "cache_test.db")})
+    repo = SQLitePredictionRepository(settings.sqlite_db_path, settings.migrations_dir / "001_initial_schema.sql")
+    app = create_app(settings=settings, repository=repo, cache=cache)
+
+    with app.test_client() as test_client:
+        assert test_client.get("/api/eda").status_code == 200
+        assert test_client.get("/api/eda").status_code == 200
+        assert test_client.get("/api/models/evaluation").status_code == 200
+        assert test_client.get("/api/models/evaluation").status_code == 200
+        assert test_client.get("/api/predictions/history").status_code == 200
+        assert "cache:history:summary" in cache.data
+
+        pred = test_client.post(
+            "/api/predict",
+            json={"model": "random_forest", "features": SAMPLE_FEATURES},
+            headers={"CF-Connecting-IP": "198.51.100.24"},
+        )
+        assert pred.status_code == 200
+        assert pred.headers["Cache-Control"] == "no-store"
+        assert pred.headers["Referrer-Policy"] == "no-referrer"
+        assert cache.seen_ips[-1] == "198.51.100.24"
+        assert "cache:history:summary" not in cache.data
+
+        class _WorkersEnv:
+            APP_ENV = "production"
+            CORS_ORIGINS = "https://shipguard.pages.dev"
+            REDIS_KEY_PREFIX = "shipguard_cf"
+            RATE_LIMIT_PER_MINUTE = "60"
+            DB = None
+
+        env_resp = test_client.get(
+            "/api/health",
+            environ_base={"workers.env": _WorkersEnv()},
+            headers={"Origin": "https://shipguard.pages.dev"},
+        )
+        assert env_resp.status_code == 200
+        assert env_resp.headers["Access-Control-Allow-Origin"] == "https://shipguard.pages.dev"

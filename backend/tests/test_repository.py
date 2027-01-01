@@ -143,9 +143,14 @@ def test_sqlite_schema_enforces_check_constraints_and_sqli_safety(tmp_path: Path
             )
 
 
+class _FakeD1BatchDatabase(_FakeD1Database):
+    async def batch(self, statements: list[_FakeD1Statement]) -> list[_FakeD1Result]:
+        return [await stmt.run() for stmt in statements]
+
+
 def test_d1_repository_adapter_works_with_async_binding() -> None:
     artifacts = ArtifactStore.load(BACKEND_DIR / "artifacts")
-    fake_d1 = _FakeD1Database(MIGRATION_PATH.read_text(encoding="utf-8"))
+    fake_d1 = _FakeD1BatchDatabase(MIGRATION_PATH.read_text(encoding="utf-8"))
     repo = D1PredictionRepository(fake_d1, sync_runner=asyncio.run)
     repo.ensure_model_artifacts(artifacts.inference_models)
 

@@ -99,6 +99,9 @@ def create_app(
     def _attach_headers(response: Response) -> Response:
         response.headers["X-Request-Id"] = getattr(g, "request_id", str(uuid.uuid4()))
         response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if request.path.startswith("/api/predict"):
+            response.headers["Cache-Control"] = "no-store"
         _apply_cors(response, getattr(g, "settings", base_settings))
 
         rl = getattr(g, "rate_limit", None)

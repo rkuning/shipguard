@@ -110,7 +110,18 @@ describe("PredictPage", () => {
     expect(comparePanel).toHaveTextContent(/Decision Tree/i);
     expect(comparePanel).toHaveTextContent(/Gaussian Naive Bayes/i);
     expect(comparePanel).toHaveTextContent(/Berbeda keputusan/i);
+    expect(screen.queryByTestId("recommendation-box")).not.toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledTimes(3);
+
+    // Switching back to single prediction must clear the 3-model comparison panel.
+    await user.click(screen.getByRole("button", { name: /Hitung Risiko Pengiriman/i }));
+    expect(await screen.findByTestId("recommendation-box")).toBeInTheDocument();
+    expect(screen.queryByTestId("compare-models-panel")).not.toBeInTheDocument();
+
+    // Switching back to 3-model comparison must clear the single-prediction panel.
+    await user.click(screen.getByRole("button", { name: /Bandingkan 3 Model/i }));
+    expect(await screen.findByTestId("compare-models-panel")).toBeInTheDocument();
+    expect(screen.queryByTestId("recommendation-box")).not.toBeInTheDocument();
   });
 
   it("blocks invalid Discount_offered input with aria-invalid and avoids calling API", async () => {

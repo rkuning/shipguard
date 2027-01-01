@@ -85,17 +85,20 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await page.getByRole("button", { name: "Bandingkan 3 Model" }).click();
     const comparePanel = page.getByTestId("compare-models-panel");
     await expect(comparePanel).toBeVisible();
+    await expect(page.getByTestId("recommendation-box")).toBeHidden();
     await expect(comparePanel).toContainText("Random Forest");
     await expect(comparePanel).toContainText("Decision Tree (CART)");
     await expect(comparePanel).toContainText("Gaussian Naive Bayes");
 
-    // Out-of-Distribution inputs (>7,846 g weight, >10 prior purchases) must surface explicit OOD notice.
+    // Out-of-Distribution inputs (>7,846 g weight, >10 prior purchases) must surface explicit OOD notice
+    // and clear the previous 3-model comparison panel.
     await page.locator("#field-discount").fill("1");
     await page.locator("#field-weight").fill("8000");
     await page.locator("#field-prior").fill("77");
     await page.getByRole("button", { name: "Hitung Risiko Pengiriman" }).click();
     const oodBox = page.getByTestId("ood-warning-box");
     await expect(oodBox).toBeVisible();
+    await expect(comparePanel).toBeHidden();
     await expect(oodBox).toContainText("Out-of-Distribution");
     await expect(oodBox).toContainText("1.001-7.846 g");
 

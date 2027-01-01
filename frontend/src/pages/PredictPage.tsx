@@ -123,6 +123,7 @@ export function PredictPage() {
   const lastSubmittedRef = useRef<PredictRequest | null>(null);
 
   const runPrediction = (payload: PredictRequest) => {
+    compareMutation.reset();
     lastSubmittedRef.current = payload;
     setSubmittedFeatures(payload.features);
     const started = performance.now();
@@ -152,6 +153,8 @@ export function PredictPage() {
   const handleCompareModels = () => {
     const valid = validateCurrentDraft();
     if (!valid) return;
+    mutation.reset();
+    setLatencyMs(null);
     setSubmittedFeatures(valid);
     compareMutation.mutate(valid);
   };

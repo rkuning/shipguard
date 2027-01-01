@@ -36,10 +36,15 @@ describe("TeamPage", () => {
       "href",
       "/evaluation",
     );
-    expect(screen.getByRole("link", { name: "Buka Dokumentasi Swagger API" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Lihat Kontrak OpenAPI (/docs)" })).toHaveAttribute(
       "href",
       "https://api.suva.web.id/docs",
     );
+    expect(screen.queryByRole("link", { name: "Buka Halaman Evaluasi" })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Buka Dokumentasi Swagger API" }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Coba Skrining Batch CSV" })).not.toBeInTheDocument();
 
     expect(screen.getByText("Pemodelan Data")).toBeInTheDocument();
     expect(screen.getByText("Layanan API & Basis Data")).toBeInTheDocument();

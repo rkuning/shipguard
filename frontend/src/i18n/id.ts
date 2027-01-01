@@ -331,25 +331,18 @@ export const id = {
         title: "Eksplorasi Data & Pelatihan 4 Model (Google Colab)",
         summary:
           "Mengaudit 10.999 data pengiriman Kaggle bebas data leakage, menghapus kolom ID, membagi data 80:20 secara terstratifikasi, melatih Gaussian Naive Bayes, Decision Tree (CART), KNN, serta Random Forest (5-Fold CV), lalu mengekspor bobot model dengan paritas 100%.",
-        actionLabel: "Buka Halaman Evaluasi",
-        href: "/evaluation",
       },
       {
         scope: "Layanan API & Basis Data",
         title: "Layanan Prediksi Real-Time & Audit Riwayat",
         summary:
           "Menjalankan mesin prediksi Python ringan tanpa library berat agar 3 model aktif merespons di bawah 2 ms pada Cloudflare Workers. Setiap hasil prediksi tercatat otomatis di basis data relasional 3NF (Cloudflare D1), dilengkapi cache Redis dan dokumentasi OpenAPI 3.1.",
-        actionLabel: "Buka Dokumentasi Swagger API",
-        href: "https://api.suva.web.id/docs",
-        external: true,
       },
       {
         scope: "Antarmuka Pengguna",
         title: "Aplikasi Web Interaktif Dwibahasa (ID & EN)",
         summary:
           "Menyediakan simulasi prediksi tunggal, perbandingan 3 model paralel, skrining massal unggah CSV hingga 100 baris, riwayat audit, grafik eksplorasi interaktif, panduan istilah pemula hingga ahli, serta mode terang dan gelap yang responsif di desktop maupun ponsel.",
-        actionLabel: "Coba Skrining Batch CSV",
-        href: "/batch",
       },
     ],
     crispHeading: "Pemetaan Alur CRISP-DM di ShipGuard",

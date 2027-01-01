@@ -331,25 +331,18 @@ export const en = {
         title: "Exploratory Analysis & 4-Model Training (Google Colab)",
         summary:
           "Audits 10,999 Kaggle shipping rows without data leakage, drops the ID column, splits 80:20 stratified, trains Gaussian Naive Bayes, Decision Tree (CART), KNN, and Random Forest (5-Fold CV), and exports model weights verified at 100% parity.",
-        actionLabel: "Open Model Evaluation",
-        href: "/evaluation",
       },
       {
         scope: "API & Storage",
         title: "Real-Time Inference API & Audit Storage",
         summary:
           "Runs a lightweight pure-Python inference engine with zero heavy dependencies so 3 active models respond under 2 ms on Cloudflare Workers. Records every run in a 3NF relational database (Cloudflare D1), backed by Redis caching and OpenAPI 3.1 docs.",
-        actionLabel: "Open Swagger API Docs",
-        href: "https://api.suva.web.id/docs",
-        external: true,
       },
       {
         scope: "Web Interface",
         title: "Bilingual Interactive Web Application (ID & EN)",
         summary:
           "Provides single-order screening, parallel 3-model comparison, drag-and-drop CSV batching up to 100 rows, audit history, interactive exploration charts, beginner-to-expert glossary tips, and light/dark themes across desktop and mobile.",
-        actionLabel: "Try Batch CSV Screening",
-        href: "/batch",
       },
     ],
     crispHeading: "CRISP-DM Lifecycle Mapping",

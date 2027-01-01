@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
-  CaretRight,
   ChartLineUp,
   GraduationCap,
   HardDrives,
@@ -12,43 +11,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { cn } from "@/lib/cn";
-
-interface EditorialLinkProps {
-  href: string;
-  label: string;
-  external?: boolean;
-  fullWidth?: boolean;
-}
-
-function EditorialLink({ href, label, external, fullWidth }: EditorialLinkProps) {
-  const classes = cn(
-    "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] bg-[var(--muted)] px-4 text-xs font-semibold leading-none text-[var(--foreground)] no-underline transition-colors hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]",
-    fullWidth ? "w-full" : "w-auto",
-  );
-
-  const iconEl = external ? (
-    <ArrowUpRight size={14} weight="bold" className="shrink-0" aria-hidden="true" />
-  ) : (
-    <CaretRight size={13} weight="bold" className="shrink-0" aria-hidden="true" />
-  );
-
-  if (external) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
-        <span>{label}</span>
-        {iconEl}
-      </a>
-    );
-  }
-
-  return (
-    <Link to={href} className={classes}>
-      <span>{label}</span>
-      {iconEl}
-    </Link>
-  );
-}
 
 interface GroupMember {
   initials: string;
@@ -227,20 +189,13 @@ export function TeamPage() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-9 space-y-3 min-w-0">
-                  <div className="space-y-1.5">
-                    <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="max-w-3xl text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">
-                      {pillar.summary}
-                    </p>
-                  </div>
-                  <EditorialLink
-                    href={pillar.href}
-                    label={pillar.actionLabel}
-                    external={pillar.external}
-                  />
+                <div className="lg:col-span-9 space-y-1.5 min-w-0">
+                  <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="max-w-3xl text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">
+                    {pillar.summary}
+                  </p>
                 </div>
               </div>
             );
@@ -301,12 +256,15 @@ export function TeamPage() {
             </p>
 
             <div className="pt-1">
-              <EditorialLink
+              <a
                 href="https://api.suva.web.id/docs"
-                label={t.team.swaggerLinkLabel}
-                external
-                fullWidth
-              />
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[4px] bg-[var(--muted)] px-4 text-xs font-semibold leading-none text-[var(--foreground)] no-underline transition-colors hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]"
+              >
+                <span>{t.team.swaggerLinkLabel}</span>
+                <ArrowUpRight size={14} weight="bold" className="shrink-0" aria-hidden="true" />
+              </a>
             </div>
           </CardContent>
         </Card>

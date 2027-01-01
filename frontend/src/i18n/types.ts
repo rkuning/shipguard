@@ -268,9 +268,6 @@ export interface TranslationDictionary {
       scope: string;
       title: string;
       summary: string;
-      actionLabel: string;
-      href: string;
-      external?: boolean;
     }[];
     crispHeading: string;
     crispSubtitle: string;

@@ -44,6 +44,25 @@ async function assertNoHorizontalOverflow(page: Page, routeLabel: string) {
   ).toBeLessThanOrEqual(metrics.innerWidth);
 }
 
+async function assertSemanticHeadingOutline(page: Page, routeLabel: string) {
+  await expect(page.locator("main h1")).toBeVisible();
+  const levels = await page.evaluate(() =>
+    Array.from(document.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6"))
+      .filter((el) => !el.closest("dialog:not([open])"))
+      .map((el) => Number(el.tagName.slice(1))),
+  );
+  const h1Count = levels.filter((lvl) => lvl === 1).length;
+  expect(h1Count, `Expected exactly one H1 on ${routeLabel}, got ${h1Count}`).toBe(1);
+  for (let i = 1; i < levels.length; i += 1) {
+    const prev = levels[i - 1]!;
+    const curr = levels[i]!;
+    expect(
+      curr - prev,
+      `Skipped heading level on ${routeLabel}: H${prev} -> H${curr} (${levels.join(",")})`,
+    ).toBeLessThanOrEqual(1);
+  }
+}
+
 test.describe("ShipGuard Desktop E2E (1440x900)", () => {
   test("predict single parcel, compare 3 edge models, enforce validation and visual polish", async ({
     page,
@@ -51,15 +70,19 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/");
-    await expect(page).toHaveTitle("Prediksi | SuvaGuard");
+    await expect(page).toHaveTitle("SuvaGuard: Prediksi Ketepatan Waktu Pengiriman Paket");
     const banner = page.getByRole("banner");
     await expect(banner).toContainText("SuvaGuard");
     await expect(banner).not.toContainText("suva.web.id");
     await expect(page.getByText("API Aktif")).toBeVisible();
 
-    // Default VITE_SEO_INDEXING=false enforces noindex without canonical conflict and emits valid Schema.org JSON-LD.
+    // Default VITE_SEO_INDEXING=false enforces noindex, valid self-referencing canonical, SERP-bounded meta, and Schema.org JSON-LD.
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://suva.web.id/");
+    const descContent = await page.locator('meta[name="description"]').getAttribute("content");
+    expect((descContent ?? "").length).toBeGreaterThanOrEqual(120);
+    expect((descContent ?? "").length).toBeLessThanOrEqual(155);
+    await assertSemanticHeadingOutline(page, "/");
     const homeJsonLdRaw = await page.locator("#shipguard-jsonld").textContent();
     expect(homeJsonLdRaw).not.toBeNull();
     const homeJsonLd = JSON.parse(homeJsonLdRaw!) as {
@@ -144,7 +167,9 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/batch");
-    await expect(page).toHaveTitle("Batch CSV | SuvaGuard");
+    await expect(page).toHaveTitle("Skrining Massal Batch CSV 100 Pesanan | SuvaGuard");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://suva.web.id/batch");
+    await assertSemanticHeadingOutline(page, "/batch");
 
     // Regression guard: header action buttons stay side-by-side on desktop, not stacked.
     const templateBtnBox = await page
@@ -173,7 +198,9 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(page.getByText("Batas maksimal 100 baris per permintaan")).toBeHidden();
 
     await page.goto("/history");
-    await expect(page).toHaveTitle("Riwayat | SuvaGuard");
+    await expect(page).toHaveTitle("Riwayat Audit Prediksi Pengiriman D1 | SuvaGuard");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://suva.web.id/history");
+    await assertSemanticHeadingOutline(page, "/history");
     const firstRow = page.locator("tbody tr").first();
     await expect(firstRow).toBeVisible();
 
@@ -212,13 +239,15 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/eda");
-    await expect(page).toHaveTitle("Eksplorasi | SuvaGuard");
+    await expect(page).toHaveTitle("Eksplorasi 10.999 Data Pengiriman (EDA) | SuvaGuard");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://suva.web.id/eda");
     const edaJsonLd = JSON.parse((await page.locator("#shipguard-jsonld").textContent()) ?? "{}") as {
       "@graph"?: { "@type": string }[];
     };
     expect(edaJsonLd["@graph"]?.some((node) => node["@type"] === "Dataset")).toBe(true);
     await expect(page.getByText("10.999", { exact: true })).toBeVisible();
     await expect(page.getByText("4 Temuan Utama dari Dataset")).toBeVisible();
+    await assertSemanticHeadingOutline(page, "/eda");
 
     const firstChart = page.locator(".recharts-surface").first();
     await expect(firstChart).toBeVisible();
@@ -252,8 +281,10 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/evaluation");
-    await expect(page).toHaveTitle("Evaluasi | SuvaGuard");
+    await expect(page).toHaveTitle("Evaluasi 4 Model Klasifikasi & Bayes | SuvaGuard");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://suva.web.id/evaluation");
     await expect(page.getByText("Evaluasi Colab Saja")).toBeVisible();
+    await assertSemanticHeadingOutline(page, "/evaluation");
 
     const bayesBorderLeft = await page
       .getByTestId("bayes-panel")
@@ -315,11 +346,11 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
 
     await page.getByRole("button", { name: "Ubah bahasa ke English" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page).toHaveTitle("Data EDA | SuvaGuard");
+    await expect(page).toHaveTitle("Exploratory Analysis 10,999 Shipments | SuvaGuard");
     await expect(page.getByText(/Orders with Discount_offered > 10%/)).toBeVisible();
 
     await page.goto("/evaluation");
-    await expect(page).toHaveTitle("Models | SuvaGuard");
+    await expect(page).toHaveTitle("4-Model Classification & Bayes Benchmark | SuvaGuard");
     const enPrecisionTip = page
       .locator("thead")
       .getByRole("button", { name: "Term explanation: Precision (Class 1: Delayed)" });
@@ -336,7 +367,9 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeVisible();
 
     await page.goto("/team");
-    await expect(page).toHaveTitle("Team | SuvaGuard");
+    await expect(page).toHaveTitle("Group 1 TI-26R1 Team & Project Profile | SuvaGuard");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://suva.web.id/team");
+    await assertSemanticHeadingOutline(page, "/team");
     const teamJsonLd = JSON.parse((await page.locator("#shipguard-jsonld").textContent()) ?? "{}") as {
       "@graph"?: { "@type": string; inLanguage?: string }[];
     };
@@ -415,29 +448,30 @@ test.describe("ShipGuard Responsive Breakpoints", () => {
         const box = await navLinks.nth(i).boundingBox();
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
       }
+
+      if (route === "/") {
+        const submitBox = await page
+          .getByRole("button", { name: "Hitung Risiko Pengiriman" })
+          .boundingBox();
+        expect(submitBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+      }
+
+      if (route === "/evaluation") {
+        const mobileTip = page
+          .getByRole("button", { name: "Penjelasan istilah: Batas Teoretis Bayes (68,83%)" })
+          .first();
+        await mobileTip.click();
+
+        const popover = page.locator("[data-radix-popper-content-wrapper]").first();
+        await expect(popover).toBeVisible();
+        const popBox = await popover.boundingBox();
+        expect(popBox).not.toBeNull();
+        expect(popBox!.x).toBeGreaterThanOrEqual(0);
+        expect(popBox!.x + popBox!.width).toBeLessThanOrEqual(390);
+        await assertNoHorizontalOverflow(page, "mobile:/evaluation+tooltip");
+        await page.keyboard.press("Escape");
+      }
     }
-
-    await page.goto("/");
-    const submitBox = await page
-      .getByRole("button", { name: "Hitung Risiko Pengiriman" })
-      .boundingBox();
-    expect(submitBox?.height ?? 0).toBeGreaterThanOrEqual(44);
-
-    await page.goto("/evaluation");
-    await expect(page.locator("h1")).toBeVisible();
-    const mobileTip = page
-      .getByRole("button", { name: "Penjelasan istilah: Batas Teoretis Bayes (68,83%)" })
-      .first();
-    await mobileTip.click();
-
-    const popover = page.locator("[data-radix-popper-content-wrapper]").first();
-    await expect(popover).toBeVisible();
-    const popBox = await popover.boundingBox();
-    expect(popBox).not.toBeNull();
-    expect(popBox!.x).toBeGreaterThanOrEqual(0);
-    expect(popBox!.x + popBox!.width).toBeLessThanOrEqual(390);
-    await assertNoHorizontalOverflow(page, "mobile:/evaluation+tooltip");
-    await page.keyboard.press("Escape");
 
     guard.assertClean();
   });

@@ -195,8 +195,8 @@ describe("EdaPage and EvaluationPage", () => {
     const user = userEvent.setup();
     renderWithProviders(<EdaPage />, { initialRoute: "/eda" });
 
-    expect((await screen.findAllByText(/10[.,]999/)).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText(/Diskon > 10% mencatat keterlambatan 100\.00%/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Diskon > 10% mencatat keterlambatan 100\.00%/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/10[.,]999/).length).toBeGreaterThanOrEqual(2);
 
     // Switch Radix tab from Shipping Mode to Warehouse Block.
     await user.click(screen.getByRole("tab", { name: /Blok Gudang/i }));

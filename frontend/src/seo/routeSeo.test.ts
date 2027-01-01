@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getRouteSeoMetadata, INDEXABLE_ROUTES } from "@/seo/routeSeo";
 
 describe("routeSeo metadata and Schema.org JSON-LD", () => {
-  it("defaults to noindex and omits canonical when indexingEnabled is false", () => {
+  it("defaults to noindex while keeping a self-referencing canonical URL", () => {
     const meta = getRouteSeoMetadata({
       pathname: "/",
       lang: "id",
@@ -10,13 +10,14 @@ describe("routeSeo metadata and Schema.org JSON-LD", () => {
       indexingEnabled: false,
     });
 
-    expect(meta.documentTitle).toBe("Prediksi | SuvaGuard");
+    expect(meta.documentTitle).toBe("SuvaGuard: Prediksi Ketepatan Waktu Pengiriman Paket");
     expect(meta.robotsContent).toBe("noindex, nofollow");
-    expect(meta.includeCanonical).toBe(false);
+    expect(meta.includeCanonical).toBe(true);
+    expect(meta.canonicalUrl).toBe("https://suva.web.id/");
     expect(meta.imageUrl).toBe("https://suva.web.id/og-card.png");
   });
 
-  it("enables index, follow and emits canonical when indexingEnabled is true", () => {
+  it("enables index, follow and keeps canonical when indexingEnabled is true", () => {
     const meta = getRouteSeoMetadata({
       pathname: "/evaluation",
       lang: "en",
@@ -24,14 +25,14 @@ describe("routeSeo metadata and Schema.org JSON-LD", () => {
       indexingEnabled: true,
     });
 
-    expect(meta.documentTitle).toBe("Models | SuvaGuard");
+    expect(meta.documentTitle).toBe("4-Model Classification & Bayes Benchmark | SuvaGuard");
     expect(meta.robotsContent).toContain("index, follow");
     expect(meta.includeCanonical).toBe(true);
     expect(meta.canonicalUrl).toBe("https://suva.web.id/evaluation");
     expect(meta.ogType).toBe("article");
   });
 
-  it("covers all 6 routes with unique bilingual titles, descriptions, and valid @graph nodes", () => {
+  it("enforces SEO-optimal title (45-58 chars), description (120-155 chars), and valid @graph across all 6 routes", () => {
     for (const lang of ["id", "en"] as const) {
       const seenTitles = new Set<string>();
       const seenDescs = new Set<string>();
@@ -49,8 +50,11 @@ describe("routeSeo metadata and Schema.org JSON-LD", () => {
         seenTitles.add(meta.documentTitle);
         seenDescs.add(meta.description);
 
-        expect(meta.description.length).toBeGreaterThanOrEqual(90);
-        expect(meta.description.length).toBeLessThanOrEqual(190);
+        expect(meta.documentTitle.length).toBeGreaterThanOrEqual(45);
+        expect(meta.documentTitle.length).toBeLessThanOrEqual(58);
+        expect(meta.description.length).toBeGreaterThanOrEqual(120);
+        expect(meta.description.length).toBeLessThanOrEqual(155);
+        expect(meta.includeCanonical).toBe(true);
 
         const graph = meta.jsonLd["@graph"] as Record<string, unknown>[];
         expect(meta.jsonLd["@context"]).toBe("https://schema.org");
@@ -87,7 +91,9 @@ describe("routeSeo metadata and Schema.org JSON-LD", () => {
       siteUrl: "https://suva.web.id",
       indexingEnabled: false,
     }).jsonLd["@graph"] as Record<string, unknown>[];
-    expect(evalGraph.some((n) => n["@type"] === "TechArticle")).toBe(true);
+    const article = evalGraph.find((n) => n["@type"] === "TechArticle");
+    expect(article).toBeDefined();
+    expect(article?.datePublished).toBe("2027-01-01");
 
     const teamGraph = getRouteSeoMetadata({
       pathname: "/team",

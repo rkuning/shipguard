@@ -42,7 +42,7 @@ export function EmptyState({
       <div className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)]">
         <Tray size={20} weight="regular" aria-hidden="true" />
       </div>
-      <h3 className="text-sm font-bold text-[var(--foreground)]">{title}</h3>
+      <h2 className="text-sm font-bold text-[var(--foreground)]">{title}</h2>
       <p className="max-w-md text-xs leading-relaxed text-[var(--muted-foreground)]">
         {description}
       </p>

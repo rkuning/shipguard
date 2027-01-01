@@ -20,7 +20,7 @@ describe("build-time SEO artifact generators", () => {
     expect(parseIndexingFlag("TRUE")).toBe(true);
   });
 
-  it("generates noindex-safe robots.txt, empty sitemap, and X-Robots-Tag header when disabled", () => {
+  it("scopes X-Robots-Tag strictly to HTML document routes (never /* or /assets/*) when disabled", () => {
     const robots = buildRobotsTxt({ siteUrl: "https://suva.web.id", indexingEnabled: false });
     expect(robots).toContain("Allow: /");
     expect(robots).not.toContain("Disallow: /");
@@ -31,15 +31,33 @@ describe("build-time SEO artifact generators", () => {
     expect(sitemap).toContain("http://www.sitemaps.org/schemas/sitemap/0.9");
 
     const headers = buildCloudflareHeaders(BASE_HEADERS, false);
-    expect(headers).toContain("X-Robots-Tag: noindex, nofollow, noarchive");
+    const wildcardBlock = headers.split("\n\n")[0] ?? "";
+    expect(wildcardBlock).not.toContain("X-Robots-Tag");
+    expect(headers).toContain("/assets/*\n  Cache-Control: public, max-age=31536000, immutable");
+    expect(headers).toContain("/\n  X-Robots-Tag: noindex, nofollow, noarchive");
+    expect(headers).toContain("/evaluation\n  X-Robots-Tag: noindex, nofollow, noarchive");
+    expect(headers).toContain("/team\n  X-Robots-Tag: noindex, nofollow, noarchive");
 
     const tags = buildInitialHtmlSeoTags({
       siteUrl: "https://suva.web.id",
       indexingEnabled: false,
     });
-    expect(tags.some((t) => t.tag === "meta" && t.attrs?.name === "robots" && t.attrs?.content === "noindex, nofollow")).toBe(true);
-    expect(tags.some((t) => t.tag === "link" && t.attrs?.rel === "canonical")).toBe(false);
-    expect(tags.some((t) => t.tag === "script" && t.attrs?.type === "application/ld+json")).toBe(true);
+    expect(
+      tags.some(
+        (t) => t.tag === "meta" && t.attrs?.name === "robots" && t.attrs?.content === "noindex, nofollow",
+      ),
+    ).toBe(true);
+    expect(
+      tags.some(
+        (t) =>
+          t.tag === "link" &&
+          t.attrs?.rel === "canonical" &&
+          t.attrs?.href === "https://suva.web.id/",
+      ),
+    ).toBe(true);
+    expect(tags.some((t) => t.tag === "script" && t.attrs?.type === "application/ld+json")).toBe(
+      true,
+    );
   });
 
   it("generates full 6-route sitemap, Sitemap robots directive, canonical, and clean headers when enabled", () => {
@@ -56,12 +74,27 @@ describe("build-time SEO artifact generators", () => {
 
     const headers = buildCloudflareHeaders(BASE_HEADERS, true);
     expect(headers).not.toContain("X-Robots-Tag");
+    expect(headers).toContain("/assets/*");
 
     const tags = buildInitialHtmlSeoTags({
       siteUrl: "https://suva.web.id",
       indexingEnabled: true,
     });
-    expect(tags.some((t) => t.tag === "link" && t.attrs?.rel === "canonical" && t.attrs?.href === "https://suva.web.id/")).toBe(true);
-    expect(tags.some((t) => t.tag === "meta" && t.attrs?.name === "robots" && String(t.attrs?.content).startsWith("index, follow"))).toBe(true);
+    expect(
+      tags.some(
+        (t) =>
+          t.tag === "link" &&
+          t.attrs?.rel === "canonical" &&
+          t.attrs?.href === "https://suva.web.id/",
+      ),
+    ).toBe(true);
+    expect(
+      tags.some(
+        (t) =>
+          t.tag === "meta" &&
+          t.attrs?.name === "robots" &&
+          String(t.attrs?.content).startsWith("index, follow"),
+      ),
+    ).toBe(true);
   });
 });

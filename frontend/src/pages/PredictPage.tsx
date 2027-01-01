@@ -232,14 +232,14 @@ export function PredictPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
+      <div className="space-y-2">
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
           {t.predict.title}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
           {t.predict.subtitle}
         </p>
-      </header>
+      </div>
 
       <section aria-label={t.predict.presetsHeading} className="space-y-2">
         <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">

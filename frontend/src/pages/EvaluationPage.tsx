@@ -124,18 +124,37 @@ export function EvaluationPage() {
     [lang, t, formatPercent],
   );
 
+  const pageHeader = (
+    <div className="space-y-2">
+      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+        {t.evaluation.title}
+      </h1>
+      <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
+        {t.evaluation.subtitle}
+      </p>
+    </div>
+  );
+
   if (query.isPending) {
-    return <LoadingState message={t.evaluation.loadingMessage} />;
+    return (
+      <div className="space-y-6">
+        {pageHeader}
+        <LoadingState message={t.evaluation.loadingMessage} />
+      </div>
+    );
   }
 
   if (query.isError || !query.data) {
     return (
-      <ErrorState
-        title={t.common.networkErrorTitle}
-        message={formatApiError(query.error, t)}
-        retryLabel={t.common.retry}
-        onRetry={() => void query.refetch()}
-      />
+      <div className="space-y-6">
+        {pageHeader}
+        <ErrorState
+          title={t.common.networkErrorTitle}
+          message={formatApiError(query.error, t)}
+          retryLabel={t.common.retry}
+          onRetry={() => void query.refetch()}
+        />
+      </div>
     );
   }
 
@@ -158,14 +177,7 @@ export function EvaluationPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-          {t.evaluation.title}
-        </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
-          {t.evaluation.subtitle}
-        </p>
-      </header>
+      {pageHeader}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card variant="framed">
@@ -407,7 +419,7 @@ export function EvaluationPage() {
 
       <Accordion type="single" collapsible>
         <AccordionItem value="rules-parity">
-          <AccordionTrigger>{t.evaluation.rulesAccordionTitle}</AccordionTrigger>
+          <AccordionTrigger headingLevel={2}>{t.evaluation.rulesAccordionTitle}</AccordionTrigger>
           <AccordionContent className="space-y-5">
             <div data-testid="parity-panel" className="space-y-2">
               <h3 className="text-sm font-bold text-[var(--foreground)]">

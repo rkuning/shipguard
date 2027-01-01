@@ -33,122 +33,112 @@ export interface RouteSeoMetadata {
 
 interface LocalizedRouteCopy {
   documentTitle: string;
-  ogTitle: string;
   description: string;
   breadcrumbName: string;
   ogType: "website" | "article";
 }
 
+// Keep all titles within 45-58 chars and descriptions within 125-155 chars for SERP compliance.
 const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   "/": {
     id: {
-      documentTitle: "Prediksi | SuvaGuard",
-      ogTitle: "SuvaGuard | Prediksi Ketepatan Waktu Pengiriman Paket E-Commerce",
+      documentTitle: "SuvaGuard: Prediksi Ketepatan Waktu Pengiriman Paket",
       description:
-        "Prediksi risiko keterlambatan pengiriman paket e-commerce secara langsung memakai Random Forest, Decision Tree, dan Naive Bayes berbasis 10.999 transaksi historis.",
+        "Prediksi risiko keterlambatan paket e-commerce secara langsung memakai Random Forest, Decision Tree, dan Naive Bayes dari 10.999 data historis.",
       breadcrumbName: "Prediksi",
       ogType: "website",
     },
     en: {
-      documentTitle: "Predict | SuvaGuard",
-      ogTitle: "SuvaGuard | E-Commerce Delivery Timeliness Risk Classification",
+      documentTitle: "SuvaGuard: E-Commerce Delivery Timeliness Predictor",
       description:
-        "Screen e-commerce parcel delay risk in real time using pure-Python Random Forest, Decision Tree, and Naive Bayes models trained on 10,999 historical shipments.",
+        "Predict e-commerce parcel delay risk live using pure-Python Random Forest, Decision Tree, and Naive Bayes models trained on 10,999 shipments.",
       breadcrumbName: "Predict",
       ogType: "website",
     },
   },
   "/batch": {
     id: {
-      documentTitle: "Batch CSV | SuvaGuard",
-      ogTitle: "Skrining Massal Pesanan Batch CSV | SuvaGuard",
+      documentTitle: "Skrining Massal Batch CSV 100 Pesanan | SuvaGuard",
       description:
-        "Unggah file CSV hingga 100 baris pesanan dengan pembersihan UTF-8 BOM otomatis untuk menyaring risiko keterlambatan paket massal dan ekspor hasil.",
+        "Unggah file CSV hingga 100 pesanan dengan pembersihan UTF-8 BOM otomatis untuk menyaring risiko keterlambatan paket massal dan ekspor hasil.",
       breadcrumbName: "Batch CSV",
       ogType: "website",
     },
     en: {
-      documentTitle: "Batch CSV | SuvaGuard",
-      ogTitle: "Batch Order CSV Screening (Up to 100 Rows) | SuvaGuard",
+      documentTitle: "Batch CSV Order Delay Screening Tool | SuvaGuard",
       description:
-        "Upload up to 100 shipment rows in CSV format with automatic UTF-8 BOM stripping to classify delivery delay risk in one pass and export labeled results.",
+        "Upload up to 100 shipment rows in CSV format with automatic UTF-8 BOM cleanup to screen delivery delay risk in one batch and export results.",
       breadcrumbName: "Batch CSV",
       ogType: "website",
     },
   },
   "/history": {
     id: {
-      documentTitle: "Riwayat | SuvaGuard",
-      ogTitle: "Riwayat Audit Prediksi Cloudflare D1 | SuvaGuard",
+      documentTitle: "Riwayat Audit Prediksi Pengiriman D1 | SuvaGuard",
       description:
-        "Telusuri riwayat audit skrining pengiriman tunggal maupun batch CSV tersimpan di Cloudflare D1 3NF lengkap dengan filter risiko, model, dan detail 10 fitur.",
+        "Telusuri riwayat audit skrining pengiriman tunggal dan batch CSV di Cloudflare D1 3NF dengan filter risiko, pilihan model, dan detail 10 fitur.",
       breadcrumbName: "Riwayat",
       ogType: "website",
     },
     en: {
-      documentTitle: "History | SuvaGuard",
-      ogTitle: "Prediction Audit History (Cloudflare D1) | SuvaGuard",
+      documentTitle: "Shipment Prediction Audit History D1 | SuvaGuard",
       description:
-        "Inspect stored single and batch shipment classification records in Cloudflare D1 3NF with risk filters, model filters, local timestamps, and full 10-feature details.",
+        "Review stored single and batch shipment classification logs in Cloudflare D1 3NF with risk filters, model filters, local time, and 10 features.",
       breadcrumbName: "History",
       ogType: "website",
     },
   },
   "/eda": {
     id: {
-      documentTitle: "Eksplorasi | SuvaGuard",
-      ogTitle: "Eksplorasi 10.999 Data Pengiriman Kaggle (EDA) | SuvaGuard",
+      documentTitle: "Eksplorasi 10.999 Data Pengiriman (EDA) | SuvaGuard",
       description:
-        "Analisis eksploratif 10.999 transaksi Kaggle E-Commerce Shipping Data: distribusi target terbalik (59,67% terlambat), efek diskon > 10%, berat 2-4 kg, dan korelasi Pearson.",
+        "Eksplorasi 10.999 transaksi pengiriman Kaggle: proporsi target terbalik 59,67% terlambat, lonjakan diskon di atas 10%, berat 2-4 kg, dan korelasi.",
       breadcrumbName: "Eksplorasi",
       ogType: "website",
     },
     en: {
-      documentTitle: "Data EDA | SuvaGuard",
-      ogTitle: "Exploratory Analysis of 10,999 Shipping Records (EDA) | SuvaGuard",
+      documentTitle: "Exploratory Analysis 10,999 Shipments | SuvaGuard",
       description:
-        "Exploratory analysis of 10,999 Kaggle E-Commerce Shipping transactions covering inverted target balance (59.67% delayed), > 10% discount impact, 2-4 kg weight risk, and Pearson correlations.",
+        "Explore 10,999 Kaggle e-commerce shipping rows: 59.67% inverted delay rate, > 10% discount impact, 2-4 kg risk band, and Pearson correlations.",
       breadcrumbName: "Data EDA",
       ogType: "website",
     },
   },
   "/evaluation": {
     id: {
-      documentTitle: "Evaluasi | SuvaGuard",
-      ogTitle: "Evaluasi 4 Model Klasifikasi & Batas Bayes | SuvaGuard",
+      documentTitle: "Evaluasi 4 Model Klasifikasi & Bayes | SuvaGuard",
       description:
-        "Perbandingan Random Forest, Decision Tree (CART), KNN, dan Gaussian Naive Bayes pada 2.200 data uji (ROC-AUC 0,7517, batas Bayes 68,83%, paritas 100% pure-Python).",
+        "Benchmark Random Forest, Decision Tree, KNN, dan Naive Bayes pada 2.200 data uji dengan ROC-AUC 0,7517, batas Bayes 68,83%, dan paritas 100%.",
       breadcrumbName: "Evaluasi",
       ogType: "article",
     },
     en: {
-      documentTitle: "Models | SuvaGuard",
-      ogTitle: "4-Model Classification Benchmark & Bayes Ceiling | SuvaGuard",
+      documentTitle: "4-Model Classification & Bayes Benchmark | SuvaGuard",
       description:
-        "Benchmarking Random Forest, Decision Tree (CART), KNN, and Gaussian Naive Bayes on 2,200 held-out test rows (0.7517 ROC-AUC, 68.83% Bayes ceiling, 100% pure-Python parity).",
+        "Compare Random Forest, Decision Tree, KNN, and Naive Bayes on 2,200 test rows with 0.7517 ROC-AUC, 68.83% Bayes ceiling, and 100% parity.",
       breadcrumbName: "Models",
       ogType: "article",
     },
   },
   "/team": {
     id: {
-      documentTitle: "Tim | SuvaGuard",
-      ogTitle: "Tim Kelompok 1 TI-26R1 & Gambaran Proyek SuvaGuard",
+      documentTitle: "Tim Kelompok 1 TI-26R1 & Profil Proyek | SuvaGuard",
       description:
-        "Profil Kelompok 1 S1 Teknik Informatika TI-26R1 Universitas Duta Bangsa Surakarta, pembagian 3 pilar sistem, dan pemetaan 6 tahap CRISP-DM proyek UAS Data Mining SuvaGuard.",
+        "Profil Kelompok 1 S1 Teknik Informatika TI-26R1 UDB Surakarta, 3 pilar arsitektur sistem, dan 6 tahap CRISP-DM proyek UAS Data Mining SuvaGuard.",
       breadcrumbName: "Tim",
       ogType: "website",
     },
     en: {
-      documentTitle: "Team | SuvaGuard",
-      ogTitle: "Group 1 TI-26R1 Team & SuvaGuard Project Overview",
+      documentTitle: "Group 1 TI-26R1 Team & Project Profile | SuvaGuard",
       description:
-        "Meet Group 1 Informatics Engineering students at Universitas Duta Bangsa Surakarta and inspect SuvaGuard's three engineering pillars and six CRISP-DM stages.",
+        "Meet Group 1 Informatics Engineering students at UDB Surakarta and explore the three engineering pillars and six CRISP-DM stages of SuvaGuard.",
       breadcrumbName: "Team",
       ogType: "website",
     },
   },
 };
+
+const ARTIFACT_RELEASE_DATE = "2027-01-01";
 
 export function normalizeRoutePath(pathname: string): AppRoutePath {
   const cleaned = pathname.replace(/\/+$/, "") || "/";
@@ -170,6 +160,10 @@ function buildPageUrl(siteUrl: string, route: AppRoutePath): string {
 }
 
 function buildOrganizationNode(siteUrl: string, lang: Language): Record<string, unknown> {
+  const university = {
+    "@type": "CollegeOrUniversity",
+    name: "Universitas Duta Bangsa Surakarta",
+  };
   return {
     "@type": "Organization",
     "@id": `${siteUrl}/#organization`,
@@ -177,6 +171,7 @@ function buildOrganizationNode(siteUrl: string, lang: Language): Record<string, 
       lang === "en"
         ? "SuvaGuard Group 1 (TI-26R1)"
         : "Kelompok 1 TI-26R1 SuvaGuard",
+    alternateName: "SuvaGuard",
     url: `${siteUrl}/team`,
     logo: {
       "@type": "ImageObject",
@@ -184,14 +179,11 @@ function buildOrganizationNode(siteUrl: string, lang: Language): Record<string, 
       width: 1200,
       height: 630,
     },
-    parentOrganization: {
-      "@type": "CollegeOrUniversity",
-      name: "Universitas Duta Bangsa Surakarta",
-    },
+    parentOrganization: university,
     member: [
-      { "@type": "Person", name: "Gatot Irianto" },
-      { "@type": "Person", name: "Danang Ipul Basrin" },
-      { "@type": "Person", name: "Agung Sugiono" },
+      { "@type": "Person", name: "Gatot Irianto", affiliation: university },
+      { "@type": "Person", name: "Danang Ipul Basrin", affiliation: university },
+      { "@type": "Person", name: "Agung Sugiono", affiliation: university },
     ],
   };
 }
@@ -202,6 +194,10 @@ function buildWebSiteNode(siteUrl: string, lang: Language): Record<string, unkno
     "@id": `${siteUrl}/#website`,
     url: `${siteUrl}/`,
     name: "SuvaGuard",
+    alternateName:
+      lang === "en"
+        ? "SuvaGuard Delivery Timeliness Classification"
+        : "SuvaGuard Klasifikasi Ketepatan Waktu Pengiriman",
     description:
       lang === "en"
         ? "E-Commerce Delivery Timeliness Classification System built by Group 1 TI-26R1, Universitas Duta Bangsa Surakarta."
@@ -217,11 +213,18 @@ function buildWebAppNode(siteUrl: string, lang: Language): Record<string, unknow
     "@id": `${siteUrl}/#app`,
     name: "SuvaGuard",
     url: `${siteUrl}/`,
+    description: ROUTE_COPY["/"][lang].description,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web Browser",
     browserRequirements: "Requires JavaScript",
     inLanguage: lang === "en" ? "en-US" : "id-ID",
     isAccessibleForFree: true,
+    screenshot: {
+      "@type": "ImageObject",
+      url: `${siteUrl}/og-card.png`,
+      width: 1200,
+      height: 630,
+    },
     offers: {
       "@type": "Offer",
       price: "0",
@@ -287,7 +290,12 @@ function buildRouteJsonLd(
 ): Record<string, unknown> {
   const pageUrl = buildPageUrl(siteUrl, route);
   const inLanguage = lang === "en" ? "en-US" : "id-ID";
-  const imageUrl = `${siteUrl}/og-card.png`;
+  const imageObj = {
+    "@type": "ImageObject",
+    url: `${siteUrl}/og-card.png`,
+    width: 1200,
+    height: 630,
+  };
 
   const pageType =
     route === "/team"
@@ -300,17 +308,12 @@ function buildRouteJsonLd(
     "@type": pageType,
     "@id": `${pageUrl}#webpage`,
     url: pageUrl,
-    name: copy.ogTitle,
+    name: copy.documentTitle,
     description: copy.description,
     inLanguage,
     isPartOf: { "@id": `${siteUrl}/#website` },
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-    primaryImageOfPage: {
-      "@type": "ImageObject",
-      url: imageUrl,
-      width: 1200,
-      height: 630,
-    },
+    primaryImageOfPage: imageObj,
   };
 
   if (route === "/team") {
@@ -340,6 +343,12 @@ function buildRouteJsonLd(
       url: `${siteUrl}/eda`,
       sameAs: "https://www.kaggle.com/datasets/prachi13/customer-analytics",
       isAccessibleForFree: true,
+      keywords: [
+        "e-commerce shipping",
+        "delivery timeliness classification",
+        "data mining",
+        "CRISP-DM",
+      ],
       creator: {
         "@type": "Person",
         name: "Prachi Gopalani",
@@ -368,11 +377,13 @@ function buildRouteJsonLd(
     graph.push({
       "@type": "TechArticle",
       "@id": `${siteUrl}/evaluation#article`,
-      headline: copy.ogTitle,
+      headline: copy.documentTitle,
       description: copy.description,
       inLanguage,
       url: pageUrl,
-      image: imageUrl,
+      image: imageObj,
+      datePublished: ARTIFACT_RELEASE_DATE,
+      dateModified: ARTIFACT_RELEASE_DATE,
       author: { "@id": `${siteUrl}/#organization` },
       publisher: { "@id": `${siteUrl}/#organization` },
       mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
@@ -406,15 +417,14 @@ export function getRouteSeoMetadata(options: {
   return {
     route,
     documentTitle: copy.documentTitle,
-    ogTitle: copy.ogTitle,
+    ogTitle: copy.documentTitle,
     description: copy.description,
     ogType: copy.ogType,
     canonicalUrl,
     robotsContent: options.indexingEnabled
       ? "index, follow, max-image-preview:large, max-snippet:-1"
       : "noindex, nofollow",
-    // Google Search Central advises against pairing rel=canonical with noindex.
-    includeCanonical: options.indexingEnabled,
+    includeCanonical: true,
     locale: options.lang === "en" ? "en_US" : "id_ID",
     alternateLocale: options.lang === "en" ? "id_ID" : "en_US",
     imageUrl,

@@ -272,7 +272,7 @@ export function BatchPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
@@ -304,7 +304,7 @@ export function BatchPage() {
             {t.batch.loadSample}
           </Button>
         </div>
-      </header>
+      </div>
 
       <Card>
         <CardContent className="space-y-5">

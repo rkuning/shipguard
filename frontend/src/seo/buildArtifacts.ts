@@ -6,6 +6,12 @@ export interface BuildSeoOptions {
   indexingEnabled: boolean;
 }
 
+const DOCUMENT_HEADER_PATHS: readonly string[] = [
+  "/",
+  "/index.html",
+  ...INDEXABLE_ROUTES.filter((r) => r.path !== "/").map((r) => r.path),
+];
+
 export function normalizeBuildSiteUrl(raw: string | undefined): string {
   const fallback = "https://suva.web.id";
   const trimmed = (raw ?? "").trim();
@@ -57,17 +63,25 @@ export function buildSitemapXml({ siteUrl, indexingEnabled }: BuildSeoOptions): 
   ].join("\n");
 }
 
+// Scope X-Robots-Tag strictly to HTML document routes so lazy JS/CSS/image subrequests never duplicate it.
 export function buildCloudflareHeaders(baseHeaders: string, indexingEnabled: boolean): string {
   const cleanedLines = baseHeaders
     .trimEnd()
     .split("\n")
     .filter((line) => !line.trim().toLowerCase().startsWith("x-robots-tag:"));
 
+  const blocks = [
+    cleanedLines.join("\n"),
+    "/assets/*\n  Cache-Control: public, max-age=31536000, immutable",
+  ];
+
   if (!indexingEnabled) {
-    cleanedLines.push("  X-Robots-Tag: noindex, nofollow, noarchive");
+    for (const path of DOCUMENT_HEADER_PATHS) {
+      blocks.push(`${path}\n  X-Robots-Tag: noindex, nofollow, noarchive`);
+    }
   }
 
-  return `${cleanedLines.join("\n")}\n`;
+  return `${blocks.join("\n\n")}\n`;
 }
 
 export function buildInitialHtmlSeoTags({
@@ -81,20 +95,10 @@ export function buildInitialHtmlSeoTags({
     indexingEnabled,
   });
 
-  const tags: HtmlTagDescriptor[] = [
+  return [
     { tag: "meta", attrs: { name: "robots", content: meta.robotsContent }, injectTo: "head" },
     { tag: "meta", attrs: { name: "googlebot", content: meta.robotsContent }, injectTo: "head" },
-  ];
-
-  if (meta.includeCanonical) {
-    tags.push({
-      tag: "link",
-      attrs: { rel: "canonical", href: meta.canonicalUrl },
-      injectTo: "head",
-    });
-  }
-
-  tags.push(
+    { tag: "link", attrs: { rel: "canonical", href: meta.canonicalUrl }, injectTo: "head" },
     { tag: "meta", attrs: { property: "og:type", content: meta.ogType }, injectTo: "head" },
     { tag: "meta", attrs: { property: "og:site_name", content: "SuvaGuard" }, injectTo: "head" },
     { tag: "meta", attrs: { property: "og:title", content: meta.ogTitle }, injectTo: "head" },
@@ -137,7 +141,5 @@ export function buildInitialHtmlSeoTags({
       children: JSON.stringify(meta.jsonLd),
       injectTo: "head",
     },
-  );
-
-  return tags;
+  ];
 }

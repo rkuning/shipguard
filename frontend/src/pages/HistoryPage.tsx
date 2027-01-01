@@ -235,7 +235,7 @@ export function HistoryPage() {
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
+      <div className="space-y-2">
         <div className="flex items-center gap-2">
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
             {t.history.title}
@@ -245,7 +245,7 @@ export function HistoryPage() {
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
           {t.history.subtitle}
         </p>
-      </header>
+      </div>
 
       {data ? (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-[4px] border border-[var(--border)] bg-[var(--border)]">

@@ -19,13 +19,22 @@ export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElem
 interface FormFieldProps {
   id: string;
   label: string;
+  labelAddon?: ReactNode;
   hint?: string;
   error?: string;
   children: ReactNode;
   className?: string;
 }
 
-export function FormField({ id, label, hint, error, children, className }: FormFieldProps) {
+export function FormField({
+  id,
+  label,
+  labelAddon,
+  hint,
+  error,
+  children,
+  className,
+}: FormFieldProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
   const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
@@ -44,12 +53,15 @@ export function FormField({ id, label, hint, error, children, className }: FormF
 
   return (
     <div className={cn("space-y-1", className)}>
-      <LabelPrimitive.Root
-        htmlFor={id}
-        className="block text-xs font-bold text-[var(--foreground)]"
-      >
-        {label}
-      </LabelPrimitive.Root>
+      <div className="flex items-center gap-1.5">
+        <LabelPrimitive.Root
+          htmlFor={id}
+          className="block text-xs font-bold text-[var(--foreground)]"
+        >
+          {label}
+        </LabelPrimitive.Root>
+        {labelAddon}
+      </div>
       {hint ? (
         <p id={hintId} className="text-xs leading-snug text-[var(--muted-foreground)]">
           {hint}

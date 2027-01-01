@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 
 interface ChartContainerProps {
   title: string;
+  titleAddon?: ReactNode;
   subtitle?: string;
   height?: number;
   headerRight?: ReactNode;
@@ -13,6 +14,7 @@ interface ChartContainerProps {
 
 export function ChartContainer({
   title,
+  titleAddon,
   subtitle,
   height = 270,
   headerRight,
@@ -28,7 +30,10 @@ export function ChartContainer({
     >
       <div className="flex flex-wrap items-start justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
         <div>
-          <figcaption className="text-sm font-bold text-[var(--foreground)]">{title}</figcaption>
+          <div className="flex items-center gap-1.5">
+            <figcaption className="text-sm font-bold text-[var(--foreground)]">{title}</figcaption>
+            {titleAddon}
+          </div>
           {subtitle ? (
             <p className="mt-1 text-xs text-[var(--muted-foreground)]">{subtitle}</p>
           ) : null}

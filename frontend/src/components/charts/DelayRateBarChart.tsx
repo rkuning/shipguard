@@ -9,6 +9,8 @@ import {
   YAxis,
 } from "recharts";
 import { ChartContainer } from "@/components/ui/chart";
+import { InfoTip } from "@/components/ui/info-tip";
+import type { GlossaryTermKey } from "@/i18n/glossary.types";
 
 export interface DelayRateDatum {
   label: string;
@@ -32,6 +34,7 @@ interface DelayRateBarChartProps {
     onTime: string;
     rate: string;
   };
+  helpTerm?: GlossaryTermKey;
   headerRight?: React.ReactNode;
 }
 
@@ -78,10 +81,17 @@ export function DelayRateBarChart({
   maxValue = 100,
   height = 260,
   tooltipLabels,
+  helpTerm,
   headerRight,
 }: DelayRateBarChartProps) {
   return (
-    <ChartContainer title={title} subtitle={subtitle} height={height} headerRight={headerRight}>
+    <ChartContainer
+      title={title}
+      titleAddon={helpTerm ? <InfoTip term={helpTerm} /> : undefined}
+      subtitle={subtitle}
+      height={height}
+      headerRight={headerRight}
+    >
       <BarChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
         <XAxis

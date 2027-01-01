@@ -1,3 +1,5 @@
+import { InfoTip } from "@/components/ui/info-tip";
+import type { GlossaryTermKey } from "@/i18n/glossary.types";
 import { cn } from "@/lib/cn";
 
 interface ConfusionMatrixGridProps {
@@ -18,9 +20,17 @@ export function ConfusionMatrixGrid({ matrix, labels }: ConfusionMatrixGridProps
   const total = Math.max(1, matrix.tn + matrix.fp + matrix.fn + matrix.tp);
   const pct = (value: number) => `${((value / total) * 100).toFixed(1)}%`;
 
-  const cells = [
+  const cells: Array<{
+    key: string;
+    helpTerm: GlossaryTermKey;
+    value: number;
+    title: string;
+    desc: string;
+    tone: string;
+  }> = [
     {
       key: "tn",
+      helpTerm: "cm_tn",
       value: matrix.tn,
       title: labels.tnTitle,
       desc: labels.tnDesc,
@@ -28,6 +38,7 @@ export function ConfusionMatrixGrid({ matrix, labels }: ConfusionMatrixGridProps
     },
     {
       key: "fp",
+      helpTerm: "cm_fp",
       value: matrix.fp,
       title: labels.fpTitle,
       desc: labels.fpDesc,
@@ -35,6 +46,7 @@ export function ConfusionMatrixGrid({ matrix, labels }: ConfusionMatrixGridProps
     },
     {
       key: "fn",
+      helpTerm: "cm_fn",
       value: matrix.fn,
       title: labels.fnTitle,
       desc: labels.fnDesc,
@@ -42,6 +54,7 @@ export function ConfusionMatrixGrid({ matrix, labels }: ConfusionMatrixGridProps
     },
     {
       key: "tp",
+      helpTerm: "cm_tp",
       value: matrix.tp,
       title: labels.tpTitle,
       desc: labels.tpDesc,
@@ -57,7 +70,10 @@ export function ConfusionMatrixGrid({ matrix, labels }: ConfusionMatrixGridProps
             <span className="font-mono-data text-2xl font-bold">{cell.value.toLocaleString()}</span>
             <span className="font-mono-data text-xs font-semibold">{pct(cell.value)}</span>
           </div>
-          <p className="text-xs font-bold">{cell.title}</p>
+          <div className="flex items-center justify-between gap-1.5">
+            <p className="text-xs font-bold">{cell.title}</p>
+            <InfoTip term={cell.helpTerm} className="text-current opacity-85 hover:opacity-100" />
+          </div>
           <p className="text-xs leading-snug opacity-90">{cell.desc}</p>
         </div>
       ))}

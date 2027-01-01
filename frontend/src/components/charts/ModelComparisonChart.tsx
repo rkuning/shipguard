@@ -1,13 +1,16 @@
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartContainer } from "@/components/ui/chart";
+import { InfoTip } from "@/components/ui/info-tip";
+import type { GlossaryTermKey } from "@/i18n/glossary.types";
 import type { EvaluatedModelEntry } from "@/types/api";
 
 interface ModelComparisonChartProps {
   title: string;
   models: EvaluatedModelEntry[];
+  helpTerm?: GlossaryTermKey;
 }
 
-export function ModelComparisonChart({ title, models }: ModelComparisonChartProps) {
+export function ModelComparisonChart({ title, models, helpTerm }: ModelComparisonChartProps) {
   const rows = models.map((m) => ({
     name: m.name.replace(" (CART)", "").replace("Gaussian ", "").replace("K-Nearest Neighbor (KNN)", "KNN"),
     Accuracy: Number((m.test_metrics.accuracy * 100).toFixed(2)),
@@ -18,7 +21,11 @@ export function ModelComparisonChart({ title, models }: ModelComparisonChartProp
   }));
 
   return (
-    <ChartContainer title={title} height={290}>
+    <ChartContainer
+      title={title}
+      titleAddon={helpTerm ? <InfoTip term={helpTerm} /> : undefined}
+      height={290}
+    >
       <BarChart data={rows} margin={{ top: 8, right: 16, left: 0, bottom: 8 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
         <XAxis

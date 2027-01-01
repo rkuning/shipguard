@@ -9,12 +9,15 @@ import {
   YAxis,
 } from "recharts";
 import { ChartContainer } from "@/components/ui/chart";
+import { InfoTip } from "@/components/ui/info-tip";
+import type { GlossaryTermKey } from "@/i18n/glossary.types";
 import type { EvaluatedModelEntry } from "@/types/api";
 
 interface RocCurveChartProps {
   title: string;
   subtitle: string;
   models: EvaluatedModelEntry[];
+  helpTerm?: GlossaryTermKey;
 }
 
 function interpolateTpr(fprArr: number[], tprArr: number[], targetFpr: number): number {
@@ -40,7 +43,7 @@ const MODEL_COLORS: Record<string, string> = {
   knn: "var(--chart-4)",
 };
 
-export function RocCurveChart({ title, subtitle, models }: RocCurveChartProps) {
+export function RocCurveChart({ title, subtitle, models, helpTerm }: RocCurveChartProps) {
   // Resample curves onto a shared FPR grid so Recharts tooltips align cleanly across all 4 models.
   const grid = Array.from({ length: 21 }, (_, idx) => Number((idx * 0.05).toFixed(2)));
   const data = grid.map((fpr) => {
@@ -52,7 +55,12 @@ export function RocCurveChart({ title, subtitle, models }: RocCurveChartProps) {
   });
 
   return (
-    <ChartContainer title={title} subtitle={subtitle} height={290}>
+    <ChartContainer
+      title={title}
+      titleAddon={helpTerm ? <InfoTip term={helpTerm} /> : undefined}
+      subtitle={subtitle}
+      height={290}
+    >
       <LineChart data={data} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
         <XAxis

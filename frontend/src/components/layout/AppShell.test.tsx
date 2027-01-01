@@ -25,18 +25,18 @@ describe("AppShell navigation, bilingual switch, and theme toggle", () => {
     localStorage.clear();
   });
 
-  it("renders skip link, 5 routes, and bold active state without bottom border", () => {
+  it("renders skip link, 6 routes including /team, and bold active state without bottom border", () => {
     renderWithProviders(
       <AppShell>
         <div>Main body</div>
       </AppShell>,
-      { initialRoute: "/eda" },
+      { initialRoute: "/team" },
     );
 
-    expect(document.title).toBe("Eksplorasi | ShipGuard");
+    expect(document.title).toBe("Tim | ShipGuard");
 
     expect(screen.getByText("Lompat ke konten utama")).toBeInTheDocument();
-    const activeLinks = screen.getAllByRole("link", { name: "Eksplorasi" });
+    const activeLinks = screen.getAllByRole("link", { name: "Tim" });
     expect(activeLinks.length).toBeGreaterThanOrEqual(1);
     const desktopActive = activeLinks[0]!;
     expect(desktopActive).toHaveAttribute("aria-current", "page");

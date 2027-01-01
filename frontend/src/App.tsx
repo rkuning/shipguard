@@ -18,6 +18,9 @@ const EdaPage = lazy(() =>
 const EvaluationPage = lazy(() =>
   import("@/pages/EvaluationPage").then((module) => ({ default: module.EvaluationPage })),
 );
+const TeamPage = lazy(() =>
+  import("@/pages/TeamPage").then((module) => ({ default: module.TeamPage })),
+);
 
 export function App() {
   const { t } = useLanguage();
@@ -31,6 +34,7 @@ export function App() {
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/eda" element={<EdaPage />} />
           <Route path="/evaluation" element={<EvaluationPage />} />
+          <Route path="/team" element={<TeamPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

@@ -22,6 +22,7 @@ export interface TranslationDictionary {
     history: string;
     eda: string;
     evaluation: string;
+    team: string;
   };
   common: {
     loading: string;
@@ -227,5 +228,55 @@ export interface TranslationDictionary {
     parityMismatches: string;
     parityMaxDiff: string;
     paritySingleLatency: string;
+  };
+  team: {
+    title: string;
+    subtitle: string;
+    ctaPredict: string;
+    ctaEvaluation: string;
+    dossierHeading: string;
+    dossierRows: {
+      courseLabel: string;
+      courseValue: string;
+      lecturerLabel: string;
+      lecturerValue: string;
+      groupLabel: string;
+      groupValue: string;
+      techniqueLabel: string;
+      techniqueValue: string;
+      programLabel: string;
+      programValue: string;
+      scheduleLabel: string;
+      scheduleValue: string;
+    };
+    membersHeading: string;
+    membersSubtitle: string;
+    memberNimLabel: string;
+    memberAffiliation: string;
+    pillarsHeading: string;
+    pillarsSubtitle: string;
+    pillars: {
+      code: string;
+      scope: string;
+      title: string;
+      summary: string;
+      actionLabel: string;
+      href: string;
+      external?: boolean;
+    }[];
+    crispHeading: string;
+    crispSubtitle: string;
+    crispStages: {
+      step: string;
+      stage: string;
+      output: string;
+    }[];
+    factsHeading: string;
+    facts: {
+      label: string;
+      value: string;
+    }[];
+    datasetCredit: string;
+    swaggerLinkLabel: string;
   };
 }

@@ -272,14 +272,35 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(page.locator("html")).not.toHaveAttribute("data-theme", "dark");
     await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeVisible();
 
+    await page.goto("/team");
+    await expect(page).toHaveTitle("Team | ShipGuard");
+    await expect(page.getByRole("heading", { name: "Group 1 Members" })).toBeVisible();
+    const roster = page.getByTestId("members-roster");
+    await expect(roster).toContainText("Gatot Irianto");
+    await expect(roster).toContainText("260103128");
+    await expect(roster).toContainText("Danang Ipul Basrin");
+    await expect(roster).toContainText("260103125");
+    await expect(roster).toContainText("Agung Sugiono");
+    await expect(roster).toContainText("260103120");
+
+    const dossierBorderLeft = await page
+      .getByTestId("academic-dossier")
+      .evaluate((el) => window.getComputedStyle(el).borderLeftWidth);
+    expect(dossierBorderLeft).toBe("1px");
+
+    await page.getByRole("link", { name: "Open Delivery Predictor" }).click();
+    await expect(page).toHaveURL(/\/$/);
+
     guard.assertClean();
   });
 });
 
 test.describe("ShipGuard Responsive Breakpoints", () => {
-  const routes = ["/", "/batch", "/history", "/eda", "/evaluation"] as const;
+  const routes = ["/", "/batch", "/history", "/eda", "/evaluation", "/team"] as const;
 
-  test("tablet 768x1024 renders all 5 routes with zero horizontal overflow", async ({ page }) => {
+  test("tablet 768x1024 renders all 6 routes with zero horizontal overflow in ID and EN", async ({
+    page,
+  }) => {
     const guard = attachRuntimeGuards(page);
     await page.setViewportSize({ width: 768, height: 1024 });
 
@@ -289,17 +310,25 @@ test.describe("ShipGuard Responsive Breakpoints", () => {
       await assertNoHorizontalOverflow(page, `tablet:${route}`);
     }
 
-    // Regression guard: top header controls stay completely inside 768px viewport without wrapping.
-    const themeToggleBox = await page
+    // Regression guard: 6-route header controls stay completely inside 768px in ID and EN.
+    const themeToggleId = await page
       .getByRole("button", { name: /Aktifkan mode gelap|Switch to dark mode/ })
       .boundingBox();
-    expect(themeToggleBox).not.toBeNull();
-    expect(themeToggleBox!.x + themeToggleBox!.width).toBeLessThanOrEqual(768);
+    expect(themeToggleId).not.toBeNull();
+    expect(themeToggleId!.x + themeToggleId!.width).toBeLessThanOrEqual(768);
+
+    await page.getByRole("button", { name: "Ubah bahasa ke English" }).click();
+    await assertNoHorizontalOverflow(page, "tablet:en");
+    const themeToggleEn = await page
+      .getByRole("button", { name: "Switch to dark mode" })
+      .boundingBox();
+    expect(themeToggleEn).not.toBeNull();
+    expect(themeToggleEn!.x + themeToggleEn!.width).toBeLessThanOrEqual(768);
 
     guard.assertClean();
   });
 
-  test("mobile 390x844 has zero overflow, >=44px tap targets, bottom nav, and bounded tooltips", async ({
+  test("mobile 390x844 has zero overflow, >=44px tap targets, 6-item bottom nav, and bounded tooltips", async ({
     page,
   }) => {
     const guard = attachRuntimeGuards(page);
@@ -313,8 +342,8 @@ test.describe("ShipGuard Responsive Breakpoints", () => {
       const mobileNav = page.locator('nav[aria-label="Navigasi bawah"]');
       await expect(mobileNav).toBeVisible();
       const navLinks = mobileNav.locator("a");
-      await expect(navLinks).toHaveCount(5);
-      for (let i = 0; i < 5; i += 1) {
+      await expect(navLinks).toHaveCount(6);
+      for (let i = 0; i < 6; i += 1) {
         const box = await navLinks.nth(i).boundingBox();
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
       }

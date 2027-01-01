@@ -20,6 +20,7 @@ export const en = {
     history: "History",
     eda: "Data EDA",
     evaluation: "Models",
+    team: "Team",
   },
   common: {
     loading: "Loading data...",
@@ -283,5 +284,110 @@ export const en = {
     parityMismatches: "Label Mismatches",
     parityMaxDiff: "Max Probability Delta",
     paritySingleLatency: "Avg Single Latency",
+  },
+  team: {
+    title: "Group 1 Team & ShipGuard Project Overview",
+    subtitle:
+      "ShipGuard is the final Data Mining group project built by Group 1 (TI-26R1, Universitas Duta Bangsa Surakarta). The system processes 10,999 historical shipping records and classifies late-delivery risk live on the web.",
+    ctaPredict: "Open Delivery Predictor",
+    ctaEvaluation: "Inspect 4-Model Evaluation",
+    dossierHeading: "Academic Project Record",
+    dossierRows: {
+      courseLabel: "Course",
+      courseValue: "Data Mining (3 Credits, Odd Semester 2026/2027)",
+      lecturerLabel: "Lecturer",
+      lecturerValue: "Dwi Hartanti, M.Kom",
+      groupLabel: "Project Group",
+      groupValue: "Group 1 (3 Students)",
+      techniqueLabel: "Assigned Technique",
+      techniqueValue: "Classification (Supervised Learning, Binary Target)",
+      programLabel: "Program & Campus",
+      programValue: "B.S. Informatics Engineering (TI-26R1), Universitas Duta Bangsa Surakarta",
+      scheduleLabel: "Final Presentation",
+      scheduleValue: "Monday, January 4, 2027",
+    },
+    membersHeading: "Group 1 Members",
+    membersSubtitle:
+      "Three Informatics Engineering students in class TI-26R1 who designed the CRISP-DM pipeline, built the edge API, and verified the ShipGuard web application.",
+    memberNimLabel: "Student ID",
+    memberAffiliation: "Group 1 | TI-26R1 | Informatics Engineering UDB",
+    pillarsHeading: "Three Engineering Pillars",
+    pillarsSubtitle:
+      "Work is organized into three synchronized modules so offline training artifacts, edge REST endpoints, and the bilingual frontend stay aligned.",
+    pillars: [
+      {
+        code: "01",
+        scope: "ml-notebooks/",
+        title: "Exploratory Analysis & 4-Model Training (Google Colab)",
+        summary:
+          "Leakage-free audit of 10,999 Train.csv rows, ID removal, 80:20 Stratified Split, 5-Fold Cross-Validation across Gaussian Naive Bayes, Decision Tree (CART), KNN, and Random Forest, exporting 3 JSON artifacts with 100% parity verification.",
+        actionLabel: "Open Model Evaluation",
+        href: "/evaluation",
+      },
+      {
+        code: "02",
+        scope: "backend/",
+        title: "Edge REST API & Cloudflare D1 Audit Log (Python Flask)",
+        summary:
+          "Pure-Python inference engine with zero pandas/numpy so 3 active edge models run under 2 ms CPU on Cloudflare Workers. Backed by 3NF Cloudflare D1 storage, shipguard-prefixed Upstash Redis cache, and OpenAPI 3.1 docs.",
+        actionLabel: "Open Swagger API Docs",
+        href: "https://api.suva.web.id/docs",
+        external: true,
+      },
+      {
+        code: "03",
+        scope: "frontend/",
+        title: "Bilingual Web Interface & Automated QA (React)",
+        summary:
+          "React 19 + TypeScript + Tailwind CSS app featuring single screening, parallel 3-model comparison, drag-and-drop CSV batching (up to 100 rows, auto UTF-8 BOM strip), audit history, beginner-to-expert tooltips, light/dark themes, and Vitest + Playwright QA.",
+        actionLabel: "Try Batch CSV Screening",
+        href: "/batch",
+      },
+    ],
+    crispHeading: "CRISP-DM Lifecycle Mapping",
+    crispSubtitle:
+      "All six standard CRISP-DM stages mapped directly to working features in ShipGuard.",
+    crispStages: [
+      {
+        step: "01",
+        stage: "Business Understanding",
+        output: "Flag high-risk orders before carrier handover and translate probability scores into concrete warehouse packing actions.",
+      },
+      {
+        step: "02",
+        stage: "Data Understanding",
+        output: "Audit 10,999 rows and 12 columns (0 nulls, 0 duplicates), measurement scales, inverted target balance (59.67% delayed), and Pearson correlations.",
+      },
+      {
+        step: "03",
+        stage: "Data Preparation",
+        output: "Drop ID column, strip UTF-8 BOM, apply ordinal/one-hot encoding, and run 80:20 Stratified Split before fitting StandardScaler.",
+      },
+      {
+        step: "04",
+        stage: "Modeling",
+        output: "Train 4 classification algorithms in Colab: Gaussian Naive Bayes, Decision Tree (CART), KNN, and Random Forest with 5-Fold CV.",
+      },
+      {
+        step: "05",
+        stage: "Evaluation",
+        output: "Random Forest reaches 68.55% accuracy (99.59% of the 68.83% Bayes ceiling), 66.14% F1, 0.7517 ROC-AUC, and 0 parity mismatches across 2,200 test rows.",
+      },
+      {
+        step: "06",
+        stage: "Deployment",
+        output: "Live at suva.web.id (Cloudflare Workers Static Assets) and api.suva.web.id (Cloudflare Python Workers + D1 + Upstash Redis).",
+      },
+    ],
+    factsHeading: "Verified System Facts",
+    facts: [
+      { label: "Public Dataset", value: "10,999 orders, 10 predictors (0 nulls)" },
+      { label: "Recommended Edge Model", value: "Random Forest (0.7517 AUC | 66.14% F1)" },
+      { label: "Pure-Python Parity", value: "0 label mismatches across 2,200 test rows" },
+      { label: "Edge Inference Latency", value: "0.03 ms avg single (< 10 ms Workers cap)" },
+    ],
+    datasetCredit:
+      "Dataset source: Prachi Gopalani, E-Commerce Shipping Data (Customer Analytics), Kaggle (prachi13/customer-analytics).",
+    swaggerLinkLabel: "View OpenAPI Contract (/docs)",
   },
 } satisfies TranslationDictionary;

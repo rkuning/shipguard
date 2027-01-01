@@ -20,6 +20,7 @@ export const id = {
     history: "Riwayat",
     eda: "Eksplorasi",
     evaluation: "Evaluasi",
+    team: "Tim",
   },
   common: {
     loading: "Memuat data...",
@@ -283,5 +284,110 @@ export const id = {
     parityMismatches: "Selisih Label",
     parityMaxDiff: "Delta Probabilitas Maks",
     paritySingleLatency: "Latensi Rata-rata Tunggal",
+  },
+  team: {
+    title: "Tim Kelompok 1 & Gambaran Proyek ShipGuard",
+    subtitle:
+      "ShipGuard adalah proyek UAS mata kuliah Data Mining yang dikembangkan Kelompok 1 (TI-26R1, Universitas Duta Bangsa Surakarta). Sistem ini mengolah 10.999 catatan pengiriman historis dan menerapkan klasifikasi risiko keterlambatan paket secara langsung di web.",
+    ctaPredict: "Buka Simulasi Prediksi",
+    ctaEvaluation: "Lihat Evaluasi 4 Model",
+    dossierHeading: "Identitas Akademik Proyek",
+    dossierRows: {
+      courseLabel: "Mata Kuliah",
+      courseValue: "Data Mining (3 SKS, Semester Ganjil 2026/2027)",
+      lecturerLabel: "Dosen Pengampu",
+      lecturerValue: "Dwi Hartanti, M.Kom",
+      groupLabel: "Tim Pengembang",
+      groupValue: "Kelompok 1 (3 Mahasiswa)",
+      techniqueLabel: "Teknik Terkunci",
+      techniqueValue: "Klasifikasi (Supervised Learning, Target Biner)",
+      programLabel: "Program Studi",
+      programValue: "S1 Teknik Informatika (TI-26R1), Universitas Duta Bangsa Surakarta",
+      scheduleLabel: "Presentasi Final",
+      scheduleValue: "Senin, 4 Januari 2027",
+    },
+    membersHeading: "Anggota Kelompok 1",
+    membersSubtitle:
+      "Tiga mahasiswa S1 Teknik Informatika TI-26R1 yang merancang, melatih model, membangun API edge, dan menguji sistem ShipGuard secara kolaboratif.",
+    memberNimLabel: "NIM",
+    memberAffiliation: "Kelompok 1 | TI-26R1 | S1 Teknik Informatika UDB",
+    pillarsHeading: "Pembagian 3 Pilar Sistem",
+    pillarsSubtitle:
+      "Pengerjaan kelompok dibagi ke tiga modul terhubung agar notebook pelatihan, layanan API edge, dan antarmuka web selalu sinkron.",
+    pillars: [
+      {
+        code: "01",
+        scope: "ml-notebooks/",
+        title: "Eksplorasi Data & Pelatihan 4 Model (Google Colab)",
+        summary:
+          "Audit 10.999 baris Train.csv bebas data leakage, penghapusan kolom ID, Stratified Split 80:20, 5-Fold Cross-Validation untuk Gaussian Naive Bayes, Decision Tree (CART), KNN, dan Random Forest, serta ekspor 3 artefak JSON terverifikasi paritas 100%.",
+        actionLabel: "Buka Halaman Evaluasi",
+        href: "/evaluation",
+      },
+      {
+        code: "02",
+        scope: "backend/",
+        title: "REST API Edge & Audit Cloudflare D1 (Python Flask)",
+        summary:
+          "Mesin inferensi pure-Python tanpa pandas/numpy agar 3 model aktif berjalan di bawah 2 ms CPU Cloudflare Workers. Dilengkapi penyimpanan relasional 3NF di Cloudflare D1, cache Upstash Redis berprefix shipguard, dan spesifikasi OpenAPI 3.1.",
+        actionLabel: "Buka Dokumentasi Swagger API",
+        href: "https://api.suva.web.id/docs",
+        external: true,
+      },
+      {
+        code: "03",
+        scope: "frontend/",
+        title: "Antarmuka Web Dwibahasa & Pengujian Otomatis (React)",
+        summary:
+          "Aplikasi React 19 + TypeScript + Tailwind CSS dengan prediksi tunggal, komparasi 3 model paralel, skrining massal CSV (maks 100 baris, pembersihan UTF-8 BOM), riwayat audit, tooltip adaptif pemula-ahli, tema terang/gelap, serta QA Vitest dan Playwright.",
+        actionLabel: "Coba Skrining Batch CSV",
+        href: "/batch",
+      },
+    ],
+    crispHeading: "Pemetaan Alur CRISP-DM di ShipGuard",
+    crispSubtitle:
+      "Enam tahap standar CRISP-DM yang diterapkan langsung ke fitur sistem berjalan.",
+    crispStages: [
+      {
+        step: "01",
+        stage: "Business Understanding",
+        output: "Menyaring paket berisiko terlambat sebelum serah terima kurir dan menerjemahkan skor risiko ke saran tindakan gudang.",
+      },
+      {
+        step: "02",
+        stage: "Data Understanding",
+        output: "Audit 10.999 baris, 12 kolom (0 nilai kosong, 0 duplikat), skala pengukuran, distribusi target terbalik (59,67% terlambat), dan korelasi Pearson.",
+      },
+      {
+        step: "03",
+        stage: "Data Preparation",
+        output: "Penghapusan kolom ID, pembersihan UTF-8 BOM, encoding ordinal/one-hot, dan Stratified Split 80:20 sebelum StandardScaler.",
+      },
+      {
+        step: "04",
+        stage: "Modeling",
+        output: "Pelatihan 4 algoritma klasifikasi di Colab: Gaussian Naive Bayes, Decision Tree (CART), KNN, dan Random Forest (5-Fold CV).",
+      },
+      {
+        step: "05",
+        stage: "Evaluation",
+        output: "Random Forest mencapai akurasi 68,55% (99,59% dari batas teoretis Bayes 68,83%), F1 66,14%, ROC-AUC 0,7517, dan 0 selisih paritas pada 2.200 data uji.",
+      },
+      {
+        step: "06",
+        stage: "Deployment",
+        output: "Terpasang aktif di suva.web.id (Cloudflare Workers Static Assets) dan api.suva.web.id (Cloudflare Python Workers + D1 + Upstash Redis).",
+      },
+    ],
+    factsHeading: "Ringkasan Teknis Terverifikasi",
+    facts: [
+      { label: "Dataset Publik", value: "10.999 transaksi, 10 prediktor (0 null)" },
+      { label: "Model Rekomendasi Edge", value: "Random Forest (AUC 0,7517 | F1 66,14%)" },
+      { label: "Paritas Pure-Python", value: "0 selisih label pada 2.200 sampel uji" },
+      { label: "Latensi Inferensi Edge", value: "0,03 ms rata-rata tunggal (< 10 ms batas Workers)" },
+    ],
+    datasetCredit:
+      "Sumber dataset: Prachi Gopalani, E-Commerce Shipping Data (Customer Analytics), Kaggle (prachi13/customer-analytics).",
+    swaggerLinkLabel: "Lihat Kontrak OpenAPI (/docs)",
   },
 } satisfies TranslationDictionary;

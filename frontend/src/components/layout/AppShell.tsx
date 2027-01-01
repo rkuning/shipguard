@@ -11,6 +11,7 @@ import {
   Scales,
   ShieldCheck,
   Sun,
+  UsersThree,
 } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -35,6 +36,7 @@ export function AppShell({ children }: AppShellProps) {
     { to: "/history", label: t.nav.history, Icon: ClockCounterClockwise },
     { to: "/eda", label: t.nav.eda, Icon: ChartBar },
     { to: "/evaluation", label: t.nav.evaluation, Icon: Scales },
+    { to: "/team", label: t.nav.team, Icon: UsersThree },
   ] as const;
 
   const isRouteActive = (path: string) =>
@@ -89,16 +91,16 @@ export function AppShell({ children }: AppShellProps) {
                   to={to}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 lg:gap-2 rounded-[4px] px-2 lg:px-3 text-[13px] lg:text-sm leading-none whitespace-nowrap transition-colors no-underline",
+                    "inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 lg:gap-2 rounded-[4px] px-1.5 lg:px-3 text-xs lg:text-sm leading-none whitespace-nowrap transition-colors no-underline",
                     active
                       ? "font-bold text-[var(--primary)]"
                       : "font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)]",
                   )}
                 >
                   <Icon
-                    size={16}
+                    size={15}
                     weight={active ? "bold" : "regular"}
-                    className="shrink-0"
+                    className="shrink-0 lg:w-[17px] lg:h-[17px]"
                     aria-hidden="true"
                   />
                   <span>{label}</span>
@@ -167,7 +169,7 @@ export function AppShell({ children }: AppShellProps) {
 
       <nav
         aria-label={t.nav.mobileLabel}
-        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[var(--border-strong)] bg-[var(--card)] pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-[var(--border-strong)] bg-[var(--card)] pb-[env(safe-area-inset-bottom)] md:hidden"
       >
         {navItems.map(({ to, label, Icon }) => {
           const active = isRouteActive(to);
@@ -177,7 +179,7 @@ export function AppShell({ children }: AppShellProps) {
               to={to}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-[54px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-center text-[11px] leading-none no-underline",
+                "flex min-h-[54px] flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-center text-[10px] leading-none no-underline",
                 active
                   ? "font-bold text-[var(--primary)]"
                   : "font-medium text-[var(--muted-foreground)]",

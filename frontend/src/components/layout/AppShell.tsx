@@ -62,25 +62,25 @@ export function AppShell({ children }: AppShellProps) {
       </a>
 
       <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
-        <Container className="flex min-h-[60px] items-center justify-between gap-3">
+        <Container className="flex min-h-[60px] items-center justify-between gap-2 lg:gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 text-[var(--foreground)] no-underline"
+            className="inline-flex shrink-0 items-center gap-2 lg:gap-2.5 text-[var(--foreground)] no-underline"
           >
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[var(--primary)] text-[var(--primary-foreground)]">
               <ShieldCheck size={19} weight="bold" aria-hidden="true" />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="font-[var(--font-display)] text-base font-bold tracking-tight">
+              <span className="font-[var(--font-display)] text-sm lg:text-base font-bold tracking-tight whitespace-nowrap">
                 {t.meta.appName}
               </span>
-              <span className="font-mono-data mt-0.5 text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
+              <span className="font-mono-data mt-0.5 text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] whitespace-nowrap">
                 suva.web.id
               </span>
             </span>
           </Link>
 
-          <nav aria-label={t.nav.primaryLabel} className="hidden md:flex items-center gap-1">
+          <nav aria-label={t.nav.primaryLabel} className="hidden md:flex min-w-0 items-center gap-0.5 lg:gap-1">
             {navItems.map(({ to, label, Icon }) => {
               const active = isRouteActive(to);
               return (
@@ -89,14 +89,14 @@ export function AppShell({ children }: AppShellProps) {
                   to={to}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] px-3 text-sm leading-none transition-colors no-underline",
+                    "inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 lg:gap-2 rounded-[4px] px-2 lg:px-3 text-[13px] lg:text-sm leading-none whitespace-nowrap transition-colors no-underline",
                     active
                       ? "font-bold text-[var(--primary)]"
                       : "font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)]",
                   )}
                 >
                   <Icon
-                    size={17}
+                    size={16}
                     weight={active ? "bold" : "regular"}
                     className="shrink-0"
                     aria-hidden="true"
@@ -107,7 +107,7 @@ export function AppShell({ children }: AppShellProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
             <Button
               variant="outline"
               size="sm"

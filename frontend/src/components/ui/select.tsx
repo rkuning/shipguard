@@ -45,7 +45,7 @@ export function SelectField({
         <SelectPrimitive.Content
           position="popper"
           sideOffset={4}
-          className="z-50 max-h-64 min-w-[var(--radix-select-trigger-width)] overflow-auto rounded-[4px] border-[1.5px] border-[var(--border-strong)] bg-[var(--card)] p-1 text-[var(--foreground)]"
+          className="sg-popover-motion z-50 max-h-64 min-w-[var(--radix-select-trigger-width)] overflow-auto rounded-[4px] border-[1.5px] border-[var(--border-strong)] bg-[var(--card)] p-1 text-[var(--foreground)] shadow-sm"
         >
           <SelectPrimitive.Viewport>
             {options.map((opt) => (

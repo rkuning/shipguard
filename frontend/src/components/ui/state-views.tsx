@@ -9,9 +9,20 @@ export function LoadingState({ message }: { message: string }) {
       variant="subtle"
       role="status"
       aria-live="polite"
-      className="flex items-center justify-center gap-3 p-8 text-sm font-medium text-[var(--foreground)]"
+      className="sg-panel-enter relative overflow-hidden flex items-center justify-center gap-3 p-8 text-sm font-medium text-[var(--foreground)]"
     >
-      <CircleNotch size={20} weight="bold" className="shrink-0 animate-spin text-[var(--primary)]" aria-hidden="true" />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] overflow-hidden bg-[var(--border)]/50"
+      >
+        <span className="sg-loading-sweep block h-full w-2/5 bg-[var(--primary)]" />
+      </span>
+      <CircleNotch
+        size={20}
+        weight="bold"
+        className="shrink-0 motion-safe:animate-spin text-[var(--primary)]"
+        aria-hidden="true"
+      />
       <span>{message}</span>
     </Card>
   );
@@ -27,7 +38,7 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <Card className="flex flex-col items-center justify-center gap-2.5 p-8 text-center">
+    <Card className="sg-panel-enter flex flex-col items-center justify-center gap-2.5 p-8 text-center">
       <div className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)]">
         <Tray size={20} weight="regular" aria-hidden="true" />
       </div>
@@ -54,7 +65,7 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[4px] border border-[var(--risk-high)] bg-[var(--risk-high-bg)] p-4 text-[var(--risk-high)]"
+      className="sg-panel-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-[4px] border border-[var(--risk-high)] bg-[var(--risk-high-bg)] p-4 text-[var(--risk-high)]"
     >
       <div className="flex items-start gap-3">
         <WarningCircle size={20} weight="bold" className="mt-0.5 shrink-0" aria-hidden="true" />

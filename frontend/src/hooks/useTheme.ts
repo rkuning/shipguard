@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { runViewTransition } from "@/lib/motion";
 
 const THEME_STORAGE_KEY = "shipguard-theme";
 
@@ -73,7 +74,10 @@ export function useTheme() {
     } catch {
       // Storage may be blocked in restricted browser sessions; apply in-memory anyway.
     }
-    setStored(nextStored);
+    runViewTransition(() => {
+      applyThemeToDocument(nextStored);
+      setStored(nextStored);
+    });
   }, [resolvedTheme]);
 
   return { resolvedTheme, toggleTheme };

@@ -100,7 +100,7 @@ export function InfoTip({ term, align = "center", className }: InfoTipProps) {
           onPointerEnter={handlePointerEnter}
           onPointerLeave={handlePointerLeave}
           onOpenAutoFocus={(event) => event.preventDefault()}
-          className="z-50 w-[min(320px,calc(100vw-24px))] rounded-[4px] border border-[var(--border-strong)] bg-[var(--card)] p-3.5 text-left text-xs text-[var(--foreground)] shadow-sm focus:outline-none"
+          className="sg-popover-motion z-50 w-[min(320px,calc(100vw-24px))] rounded-[4px] border border-[var(--border-strong)] bg-[var(--card)] p-3.5 text-left text-xs text-[var(--foreground)] shadow-sm focus:outline-none"
         >
           <div className="space-y-2.5">
             <div className="flex items-start justify-between gap-2">

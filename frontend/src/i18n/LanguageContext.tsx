@@ -6,6 +6,7 @@ import { glossaryId, glossaryLabelsId } from "@/i18n/glossary.id";
 import type { GlossaryDictionary, GlossaryLabels } from "@/i18n/glossary.types";
 import { id } from "@/i18n/id";
 import type { Language, TranslationDictionary } from "@/i18n/types";
+import { runViewTransition } from "@/lib/motion";
 import type { RiskLevel } from "@/types/api";
 
 const LANG_STORAGE_KEY = "shipguard-lang";
@@ -57,7 +58,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleLang = useCallback(() => {
-    setLang(lang === "id" ? "en" : "id");
+    const next: Language = lang === "id" ? "en" : "id";
+    runViewTransition(() => {
+      document.documentElement.lang = next;
+      setLang(next);
+    });
   }, [lang, setLang]);
 
   const value = useMemo<LanguageContextValue>(() => {

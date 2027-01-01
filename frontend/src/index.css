@@ -2,8 +2,14 @@
 
 :root {
   color-scheme: light dark;
+  interpolate-size: allow-keywords;
   --radius: 4px;
   --radius-bar: 2px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
 
   --background: #F4F2EC;
   --card: #FCFBF8;
@@ -14,6 +20,7 @@
   --muted-foreground: #43525D;
   --primary: #0D4F5C;
   --primary-foreground: #FFFFFF;
+  --dialog-backdrop: rgba(17, 28, 36, 0.56);
 
   --risk-high: #8A1F14;
   --risk-high-bg: #FCEAE8;
@@ -43,6 +50,7 @@
     --muted-foreground: #B0BFC9;
     --primary: #52C4D3;
     --primary-foreground: #071A1F;
+    --dialog-backdrop: rgba(4, 9, 13, 0.72);
 
     --risk-high: #FF8B7B;
     --risk-high-bg: rgba(184, 56, 37, 0.24);
@@ -69,6 +77,7 @@
   --muted-foreground: #B0BFC9;
   --primary: #52C4D3;
   --primary-foreground: #071A1F;
+  --dialog-backdrop: rgba(4, 9, 13, 0.72);
 
   --risk-high: #FF8B7B;
   --risk-high-bg: rgba(184, 56, 37, 0.24);
@@ -100,6 +109,8 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   overflow-x: clip;
+  transition: background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out);
 }
 
 h1, h2, h3, h4 {
@@ -127,9 +138,216 @@ select:user-invalid {
   background-color: var(--risk-high-bg);
 }
 
-/* Native modal dialog display and scroll containment without mutating root overflow. */
-.shipguard-dialog[open] {
+/* Shared editorial motion keyframes (compositor-only transform/opacity). */
+@keyframes sg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sg-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sg-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sg-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sg-popover-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(3px) scale(0.985);
+  }
+}
+
+@keyframes sg-icon-swap {
+  from {
+    opacity: 0;
+    transform: rotate(-22deg) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+@keyframes sg-accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes sg-accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes sg-loading-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.sg-page-enter {
+  animation: sg-fade-in 120ms ease-out both;
+}
+
+.sg-panel-enter {
+  animation: sg-fade-in 120ms ease-out both;
+}
+
+.sg-icon-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: sg-fade-in 120ms ease-out both;
+}
+
+.sg-popover-motion[data-state="open"] {
+  animation: sg-fade-in 110ms ease-out both;
+}
+
+.sg-popover-motion[data-state="closed"] {
+  animation: sg-fade-in 90ms ease-in reverse both;
+}
+
+.sg-accordion-content {
+  overflow: hidden;
+}
+
+.sg-accordion-content[data-state="open"] {
+  animation: sg-fade-in 120ms ease-out both;
+}
+
+.sg-loading-sweep {
+  animation: sg-loading-sweep 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-page-enter {
+    animation: sg-page-enter var(--duration-base) var(--ease-out) both;
+  }
+
+  .sg-panel-enter {
+    animation: sg-panel-enter var(--duration-base) var(--ease-out) both;
+  }
+
+  .sg-icon-swap {
+    animation: sg-icon-swap 190ms var(--ease-out) both;
+  }
+
+  .sg-popover-motion[data-state="open"] {
+    animation: sg-popover-in 150ms var(--ease-out) both;
+  }
+
+  .sg-popover-motion[data-state="closed"] {
+    animation: sg-popover-out 110ms ease-in both;
+  }
+
+  .sg-accordion-content[data-state="open"] {
+    animation: sg-accordion-down 200ms var(--ease-out) both;
+  }
+
+  .sg-accordion-content[data-state="closed"] {
+    animation: sg-accordion-up 160ms ease-in both;
+  }
+
+  .sg-loading-sweep {
+    animation: sg-loading-sweep 1.35s var(--ease-out) infinite;
+  }
+}
+
+/* Native modal dialog top-layer entry/exit animation and scroll containment. */
+.shipguard-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shipguard-dialog {
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+.shipguard-dialog[open]:where(:not([data-closing])) {
   display: flex;
+  opacity: 1;
+}
+
+.shipguard-dialog[open][data-closing] {
+  display: flex;
+  opacity: 0;
+}
+
+@starting-style {
+  .shipguard-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shipguard-dialog[open]:where(:not([data-closing])) {
+    transform: translateY(0) scale(1);
+  }
+
+  .shipguard-dialog[open][data-closing] {
+    transform: translateY(6px) scale(0.985);
+  }
+
+  @starting-style {
+    .shipguard-dialog[open]:where(:not([data-closing])) {
+      transform: translateY(8px) scale(0.985);
+    }
+  }
 }
 
 dialog:modal {
@@ -139,26 +357,43 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(17, 28, 36, 0.56);
+  background-color: transparent;
+  transition-property: background-color, display, overlay;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
 }
 
-:root[data-theme="dark"] dialog::backdrop {
-  background-color: rgba(4, 9, 13, 0.72);
+.shipguard-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: var(--dialog-backdrop);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) dialog::backdrop {
-    background-color: rgba(4, 9, 13, 0.72);
+.shipguard-dialog[open][data-closing]::backdrop {
+  background-color: transparent;
+}
+
+@starting-style {
+  .shipguard-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: transparent;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  .shipguard-dialog,
+  dialog::backdrop {
+    transition-duration: 100ms;
   }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* View Transitions cross-fade for theme and language switches. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 210ms;
+  animation-timing-function: var(--ease-out);
 }

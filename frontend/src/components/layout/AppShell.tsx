@@ -118,7 +118,9 @@ export function AppShell({ children }: AppShellProps) {
               leftIcon={<Globe size={15} weight="bold" aria-hidden="true" />}
               className="font-mono-data uppercase"
             >
-              {lang}
+              <span key={lang} className="sg-icon-swap">
+                {lang}
+              </span>
             </Button>
             <Button
               variant="outline"
@@ -128,11 +130,13 @@ export function AppShell({ children }: AppShellProps) {
                 resolvedTheme === "dark" ? t.meta.switchToLight : t.meta.switchToDark
               }
             >
-              {resolvedTheme === "dark" ? (
-                <Sun size={17} weight="bold" aria-hidden="true" />
-              ) : (
-                <Moon size={17} weight="bold" aria-hidden="true" />
-              )}
+              <span key={resolvedTheme} className="sg-icon-swap">
+                {resolvedTheme === "dark" ? (
+                  <Sun size={17} weight="bold" aria-hidden="true" />
+                ) : (
+                  <Moon size={17} weight="bold" aria-hidden="true" />
+                )}
+              </span>
             </Button>
           </div>
         </Container>
@@ -179,7 +183,7 @@ export function AppShell({ children }: AppShellProps) {
               to={to}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex min-h-[54px] flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-center text-[10px] leading-none no-underline",
+                "flex min-h-[54px] flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-center text-[10px] leading-none transition-colors duration-150 no-underline",
                 active
                   ? "font-bold text-[var(--primary)]"
                   : "font-medium text-[var(--muted-foreground)]",

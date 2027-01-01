@@ -519,7 +519,7 @@ export function PredictPage() {
             <div
               data-testid="ood-warning-box"
               role="status"
-              className="space-y-2 rounded-[4px] border border-[var(--risk-med)] bg-[var(--risk-med-bg)] p-3.5 text-xs"
+              className="sg-panel-enter space-y-2 rounded-[4px] border border-[var(--risk-med)] bg-[var(--risk-med-bg)] p-3.5 text-xs"
             >
               <div className="flex items-start gap-2 font-bold text-[var(--risk-med)]">
                 <WarningCircle
@@ -548,7 +548,7 @@ export function PredictPage() {
           ) : null}
 
           {result ? (
-            <Card variant="framed" aria-live="polite">
+            <Card key={result.record_id} variant="framed" aria-live="polite" className="sg-panel-enter">
               <CardHeader className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">
@@ -583,7 +583,7 @@ export function PredictPage() {
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[var(--muted)]">
                       <div
-                        className="h-full rounded-[2px] bg-[var(--risk-high)]"
+                        className="h-full rounded-[2px] bg-[var(--risk-high)] transition-[width] duration-300 ease-[var(--ease-out)]"
                         style={{ width: `${Math.round(result.probability.terlambat * 100)}%` }}
                       />
                     </div>
@@ -598,7 +598,7 @@ export function PredictPage() {
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[var(--muted)]">
                       <div
-                        className="h-full rounded-[2px] bg-[var(--risk-low)]"
+                        className="h-full rounded-[2px] bg-[var(--risk-low)] transition-[width] duration-300 ease-[var(--ease-out)]"
                         style={{ width: `${Math.round(result.probability.tepat_waktu * 100)}%` }}
                       />
                     </div>
@@ -715,7 +715,12 @@ export function PredictPage() {
           ) : null}
 
           {compareResults ? (
-            <Card variant="framed" data-testid="compare-models-panel" aria-live="polite">
+            <Card
+              variant="framed"
+              data-testid="compare-models-panel"
+              aria-live="polite"
+              className="sg-panel-enter"
+            >
               <CardHeader className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <CardTitle className="text-sm">

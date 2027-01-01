@@ -65,7 +65,12 @@ export function FileDropzone({
         )}
       >
         <input {...getInputProps()} aria-label={idleText} />
-        <div className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--card)] text-[var(--primary)]">
+        <div
+          className={cn(
+            "inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[var(--border-strong)] bg-[var(--card)] text-[var(--primary)] transition-transform duration-150",
+            isDragActive && "motion-safe:-translate-y-0.5",
+          )}
+        >
           <UploadSimple size={22} weight="bold" aria-hidden="true" />
         </div>
         <p className="text-sm font-bold text-[var(--foreground)]">

@@ -467,7 +467,7 @@ export function HistoryPage() {
             </span>
           ) : null
         }
-        footer={
+        footer={(requestClose) =>
           selectedItem && selectedTime ? (
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono-data text-[11px] text-[var(--muted-foreground)]">
@@ -486,7 +486,7 @@ export function HistoryPage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setSelectedItem(null)}
+                onClick={requestClose}
                 className="w-full sm:w-auto shrink-0"
               >
                 {t.common.close}
@@ -509,7 +509,7 @@ export function HistoryPage() {
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[var(--muted)]">
                   <div
-                    className="h-full bg-[var(--risk-high)]"
+                    className="h-full bg-[var(--risk-high)] transition-[width] duration-300 ease-[var(--ease-out)]"
                     style={{ width: `${Math.round(selectedItem.probability.terlambat * 100)}%` }}
                   />
                 </div>
@@ -526,7 +526,7 @@ export function HistoryPage() {
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[var(--muted)]">
                   <div
-                    className="h-full bg-[var(--risk-low)]"
+                    className="h-full bg-[var(--risk-low)] transition-[width] duration-300 ease-[var(--ease-out)]"
                     style={{ width: `${Math.round(selectedItem.probability.tepat_waktu * 100)}%` }}
                   />
                 </div>

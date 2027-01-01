@@ -35,7 +35,7 @@ export function AccordionTrigger({
         <CaretDown
           size={16}
           weight="bold"
-          className="shrink-0 transition-transform duration-150 group-data-[state=open]:rotate-180"
+          className="shrink-0 transition-transform duration-200 ease-[var(--ease-out)] group-data-[state=open]:rotate-180"
           aria-hidden="true"
         />
       </AccordionPrimitive.Trigger>
@@ -49,11 +49,10 @@ export function AccordionContent({
   ...props
 }: ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
-    <AccordionPrimitive.Content
-      className={cn("border-t border-[var(--border)] px-4 py-4 text-sm", className)}
-      {...props}
-    >
-      {children}
+    <AccordionPrimitive.Content className="sg-accordion-content" {...props}>
+      <div className={cn("border-t border-[var(--border)] px-4 py-4 text-sm", className)}>
+        {children}
+      </div>
     </AccordionPrimitive.Content>
   );
 }

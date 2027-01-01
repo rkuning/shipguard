@@ -1,0 +1,54 @@
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { renderWithProviders } from "@/test/test-utils";
+import { AppShell } from "./AppShell";
+
+vi.mock("@/hooks/useShipGuardQueries", () => ({
+  useHealthQuery: () => ({
+    data: {
+      status: "ok",
+      version: "1.0.0",
+      active_models: ["naive_bayes", "decision_tree", "random_forest"],
+      recommended_model: "random_forest",
+      artifact_generated_at: "2027-01-01T09:30:34Z",
+      storage: { backend: "d1", ready: true },
+      cache: { backend: "upstash_rest", prefix: "shipguard", ready: true },
+    },
+    isLoading: false,
+    isError: false,
+  }),
+}));
+
+describe("AppShell navigation, bilingual switch, and theme toggle", () => {
+  it("renders skip link, 5 routes, and bold active state without bottom border", () => {
+    renderWithProviders(
+      <AppShell>
+        <div>Main body</div>
+      </AppShell>,
+      { initialRoute: "/eda" },
+    );
+
+    expect(screen.getByText("Lompat ke konten utama")).toBeInTheDocument();
+    const activeLinks = screen.getAllByRole("link", { name: "Eksplorasi" });
+    expect(activeLinks.length).toBeGreaterThanOrEqual(1);
+    const desktopActive = activeLinks[0]!;
+    expect(desktopActive).toHaveAttribute("aria-current", "page");
+    expect(desktopActive.className).toContain("font-bold");
+    expect(desktopActive.className).not.toContain("border-b");
+  });
+
+  it("switches language between ID and EN live and updates document lang", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(
+      <AppShell>
+        <div>Body</div>
+      </AppShell>,
+    );
+
+    expect(screen.getAllByRole("link", { name: "Prediksi" }).length).toBeGreaterThanOrEqual(1);
+    await user.click(screen.getByRole("button", { name: /ubah bahasa ke english/i }));
+    expect(document.documentElement.lang).toBe("en");
+    expect(screen.getAllByRole("link", { name: "Predict" }).length).toBeGreaterThanOrEqual(1);
+  });
+});

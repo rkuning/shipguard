@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
 import { FileDropzone } from "@/components/ui/file-dropzone";
+import { InfoTip } from "@/components/ui/info-tip";
 import { FormField } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/state-views";
@@ -246,6 +247,7 @@ export function BatchPage() {
         accessorFn: (row) => row.result.probability.terlambat,
         id: "probDelayed",
         header: t.batch.tableCols.probDelayed,
+        meta: { helpTerm: "delay_probability" },
         cell: ({ row }) => (
           <span className="font-mono-data font-bold">
             {formatPercent(row.original.result.probability.terlambat)}
@@ -256,6 +258,7 @@ export function BatchPage() {
         accessorFn: (row) => row.result.risk_level,
         id: "risk",
         header: t.batch.tableCols.risk,
+        meta: { helpTerm: "risk_level" },
         cell: ({ row }) => (
           <RiskBadge
             risk={row.original.result.risk_level}
@@ -271,9 +274,12 @@ export function BatchPage() {
     <div className="space-y-6">
       <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-            {t.batch.title}
-          </h1>
+          <div className="flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+              {t.batch.title}
+            </h1>
+            <InfoTip term="csv_bom_batch" />
+          </div>
           <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
             {t.batch.subtitle}
           </p>
@@ -301,7 +307,11 @@ export function BatchPage() {
       <Card>
         <CardContent className="space-y-5">
           <div className="max-w-sm">
-            <FormField id="batch-model" label={t.batch.modelLabel}>
+            <FormField
+              id="batch-model"
+              label={t.batch.modelLabel}
+              labelAddon={<InfoTip term="edge_models" />}
+            >
               <SelectField
                 value={model}
                 onValueChange={(v) => setModel(v as EdgeModelKey)}

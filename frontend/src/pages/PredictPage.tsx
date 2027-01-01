@@ -17,6 +17,7 @@ import {
 import { Badge, RiskBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { InfoTip, TermLabel } from "@/components/ui/info-tip";
 import { FormField, Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/state-views";
@@ -238,6 +239,7 @@ export function PredictPage() {
               <FormField
                 id="predict-model"
                 label={t.predict.modelLabel}
+                labelAddon={<InfoTip term="edge_models" />}
                 hint={t.predict.modelHint}
               >
                 <SelectField
@@ -461,10 +463,13 @@ export function PredictPage() {
                   <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">
                     {t.predict.verdictLabel}
                   </span>
-                  <RiskBadge
-                    risk={result.risk_level}
-                    label={localizeRiskLevel(result.risk_level)}
-                  />
+                  <div className="inline-flex items-center gap-1.5">
+                    <RiskBadge
+                      risk={result.risk_level}
+                      label={localizeRiskLevel(result.risk_level)}
+                    />
+                    <InfoTip term="risk_level" />
+                  </div>
                 </div>
                 <div>
                   <CardTitle className="text-xl sm:text-2xl">
@@ -480,7 +485,7 @@ export function PredictPage() {
                 <div className="space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs font-semibold">
-                      <span>{t.predict.probDelayedLabel}</span>
+                      <TermLabel term="delay_probability">{t.predict.probDelayedLabel}</TermLabel>
                       <span className="font-mono tabular-nums text-sm font-bold text-[var(--risk-high)]">
                         {formatPercent(result.probability.terlambat)}
                       </span>
@@ -540,7 +545,9 @@ export function PredictPage() {
                       </div>
                       <div className="space-y-0.5 rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-2.5">
                         <p className="font-bold text-[var(--foreground)]">
-                          {t.predict.technicalTargetLabel}
+                          <TermLabel term="inverted_target">
+                            {t.predict.technicalTargetLabel}
+                          </TermLabel>
                         </p>
                         <p className="text-[var(--muted-foreground)]">
                           {t.predict.technicalTargetNote}

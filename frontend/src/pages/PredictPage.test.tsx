@@ -54,6 +54,19 @@ describe("PredictPage", () => {
     expect(screen.getByText("batch-test-001")).toBeInTheDocument();
     expect(screen.getByText(/Reached\.on\.Time_Y\.N/i)).toBeInTheDocument();
 
+    // Verify adaptive tooltips explain edge models, delay probability, and risk thresholds.
+    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Pilihan 3 Model/i }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent(/Random Forest/i);
+    await user.keyboard("{Escape}");
+
+    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Level Risiko/i }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent(/70%/i);
+    await user.keyboard("{Escape}");
+
+    expect(
+      screen.getByRole("button", { name: /Penjelasan istilah: Peluang Terlambat/i }),
+    ).toBeInTheDocument();
+
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const [url, init] = fetchSpy.mock.calls[0]!;
     expect(String(url)).toContain("/v1/predict");

@@ -78,6 +78,17 @@ describe("BatchPage", () => {
     expect(screen.getAllByText("Diprediksi Tepat Waktu").length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole("button", { name: /Ekspor Hasil CSV/i })).toBeEnabled();
 
+    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Aturan CSV/i }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent(/100 baris/i);
+    await user.keyboard("{Escape}");
+
+    expect(
+      screen.getByRole("button", { name: /Penjelasan istilah: Level Risiko/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Penjelasan istilah: Peluang Terlambat/i }),
+    ).toBeInTheDocument();
+
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const [url, init] = fetchSpy.mock.calls[0]!;
     expect(String(url)).toContain("/v1/predict/batch");

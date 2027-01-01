@@ -88,6 +88,17 @@ describe("HistoryPage", () => {
     expect(await screen.findByText(/Block F/i)).toBeInTheDocument();
     expect(screen.getByText("25")).toBeInTheDocument();
 
+    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Audit Log Cloudflare D1/i }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent(/3NF/i);
+    await user.keyboard("{Escape}");
+
+    expect(
+      screen.getByRole("button", { name: /Penjelasan istilah: Level Risiko/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /Penjelasan istilah: Peluang Terlambat/i }),
+    ).toBeInTheDocument();
+
     // Expand 10-feature audit drawer for the row.
     await user.click(screen.getByRole("button", { name: /Lihat 10 Fitur/i }));
     expect(screen.getByText(/Customer_care_calls/i)).toBeInTheDocument();

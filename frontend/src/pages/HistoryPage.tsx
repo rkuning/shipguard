@@ -13,6 +13,7 @@ import { Badge, RiskBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
+import { InfoTip } from "@/components/ui/info-tip";
 import { SelectField } from "@/components/ui/select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/state-views";
 import { useHistoryQuery } from "@/hooks/useShipGuardQueries";
@@ -144,6 +145,7 @@ export function HistoryPage() {
       {
         accessorKey: "risk_level",
         header: t.history.tableCols.risk,
+        meta: { helpTerm: "risk_level" },
         cell: ({ row }) => (
           <RiskBadge
             risk={row.original.risk_level}
@@ -155,6 +157,7 @@ export function HistoryPage() {
         accessorFn: (row) => row.probability.terlambat,
         id: "probDelayed",
         header: t.history.tableCols.probDelayed,
+        meta: { helpTerm: "delay_probability" },
         cell: ({ row }) => (
           <span className="font-mono-data font-bold">
             {formatPercent(row.original.probability.terlambat)}
@@ -201,9 +204,12 @@ export function HistoryPage() {
   return (
     <div className="space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-          {t.history.title}
-        </h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            {t.history.title}
+          </h1>
+          <InfoTip term="d1_history_3nf" />
+        </div>
         <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
           {t.history.subtitle}
         </p>

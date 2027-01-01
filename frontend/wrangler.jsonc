@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shipguard-web",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    {
+      "pattern": "suva.web.id",
+      "custom_domain": true,
+      "zone_name": "suva.web.id"
+    },
+    {
+      "pattern": "www.suva.web.id",
+      "custom_domain": true,
+      "zone_name": "suva.web.id"
+    }
+  ]
+}

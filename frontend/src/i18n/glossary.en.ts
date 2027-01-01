@@ -193,7 +193,7 @@ export const glossaryEn: GlossaryDictionary = {
   },
   csv_bom_batch: {
     title: "CSV Rules, UTF-8 BOM & 100-Row Cap",
-    summary: "Excel and Kaggle CSV files often contain hidden BOM bytes or an ID column; ShipGuard cleans them automatically.",
+    summary: "Excel and Kaggle CSV files often contain hidden BOM bytes or an ID column; SuvaGuard cleans them automatically.",
     technical: "Capping requests at 100 rows keeps pure-Python batch inference safely inside Cloudflare Workers CPU limits.",
   },
   d1_history_3nf: {

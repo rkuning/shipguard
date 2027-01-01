@@ -2,9 +2,9 @@ import type { TranslationDictionary } from "@/i18n/types";
 
 export const en = {
   meta: {
-    appName: "ShipGuard",
+    appName: "SuvaGuard",
     skipToContent: "Skip to main content",
-    footerLine: "ShipGuard | E-Commerce Delivery Timeliness Classification (Group 1, TI-26R1 UDB)",
+    footerLine: "SuvaGuard | E-Commerce Delivery Timeliness Classification (Group 1, TI-26R1 UDB)",
     apiStatusOnline: "API Online",
     apiStatusChecking: "Checking API",
     apiStatusOffline: "API Unreachable",
@@ -158,7 +158,7 @@ export const en = {
     modelLabel: "Model for Entire Batch",
     dropzoneIdle: "Drag and drop a CSV file here, or click to browse",
     dropzoneActive: "Release the CSV file now to validate rows",
-    dropzoneHint: "Format .csv | 10 ShipGuard columns | Max 100 rows | UTF-8 BOM stripped automatically",
+    dropzoneHint: "Format .csv | 10 SuvaGuard columns | Max 100 rows | UTF-8 BOM stripped automatically",
     browseButton: "Browse CSV File",
     clearFile: "Clear File",
     runBatch: "Run Batch Screening",
@@ -297,9 +297,9 @@ export const en = {
     paritySingleLatency: "Avg Single Latency",
   },
   team: {
-    title: "Group 1 Team & ShipGuard Project Overview",
+    title: "Group 1 Team & SuvaGuard Project Overview",
     subtitle:
-      "ShipGuard is the final Data Mining group project built by Group 1 (TI-26R1, Universitas Duta Bangsa Surakarta). The system processes 10,999 historical shipping records and classifies late-delivery risk live on the web.",
+      "SuvaGuard is the final Data Mining group project built by Group 1 (TI-26R1, Universitas Duta Bangsa Surakarta). The system processes 10,999 historical shipping records and classifies late-delivery risk live on the web.",
     ctaPredict: "Open Delivery Predictor",
     ctaEvaluation: "Inspect 4-Model Evaluation",
     dossierHeading: "Academic Project Record",
@@ -319,7 +319,7 @@ export const en = {
     },
     membersHeading: "Group 1 Members",
     membersSubtitle:
-      "Three Informatics Engineering students in class TI-26R1 who designed the CRISP-DM pipeline, built the edge API, and verified the ShipGuard web application.",
+      "Three Informatics Engineering students in class TI-26R1 who designed the CRISP-DM pipeline, built the edge API, and verified the SuvaGuard web application.",
     memberNimLabel: "Student ID",
     memberAffiliation: "Group 1 | TI-26R1 | Informatics Engineering UDB",
     pillarsHeading: "Three Engineering Pillars",
@@ -347,7 +347,7 @@ export const en = {
     ],
     crispHeading: "CRISP-DM Lifecycle Mapping",
     crispSubtitle:
-      "All six standard CRISP-DM stages mapped directly to working features in ShipGuard.",
+      "All six standard CRISP-DM stages mapped directly to working features in SuvaGuard.",
     crispStages: [
       {
         stage: "Business Understanding",

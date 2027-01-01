@@ -10,7 +10,7 @@ describe("routeSeo metadata and Schema.org JSON-LD", () => {
       indexingEnabled: false,
     });
 
-    expect(meta.documentTitle).toBe("Prediksi | ShipGuard");
+    expect(meta.documentTitle).toBe("Prediksi | SuvaGuard");
     expect(meta.robotsContent).toBe("noindex, nofollow");
     expect(meta.includeCanonical).toBe(false);
     expect(meta.imageUrl).toBe("https://suva.web.id/og-card.png");
@@ -24,7 +24,7 @@ describe("routeSeo metadata and Schema.org JSON-LD", () => {
       indexingEnabled: true,
     });
 
-    expect(meta.documentTitle).toBe("Models | ShipGuard");
+    expect(meta.documentTitle).toBe("Models | SuvaGuard");
     expect(meta.robotsContent).toContain("index, follow");
     expect(meta.includeCanonical).toBe(true);
     expect(meta.canonicalUrl).toBe("https://suva.web.id/evaluation");

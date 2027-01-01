@@ -51,7 +51,10 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/");
-    await expect(page).toHaveTitle("Prediksi | ShipGuard");
+    await expect(page).toHaveTitle("Prediksi | SuvaGuard");
+    const banner = page.getByRole("banner");
+    await expect(banner).toContainText("SuvaGuard");
+    await expect(banner).not.toContainText("suva.web.id");
     await expect(page.getByText("API Aktif")).toBeVisible();
 
     // Default VITE_SEO_INDEXING=false enforces noindex without canonical conflict and emits valid Schema.org JSON-LD.
@@ -141,7 +144,7 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/batch");
-    await expect(page).toHaveTitle("Batch CSV | ShipGuard");
+    await expect(page).toHaveTitle("Batch CSV | SuvaGuard");
 
     // Regression guard: header action buttons stay side-by-side on desktop, not stacked.
     const templateBtnBox = await page
@@ -170,7 +173,7 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(page.getByText("Batas maksimal 100 baris per permintaan")).toBeHidden();
 
     await page.goto("/history");
-    await expect(page).toHaveTitle("Riwayat | ShipGuard");
+    await expect(page).toHaveTitle("Riwayat | SuvaGuard");
     const firstRow = page.locator("tbody tr").first();
     await expect(firstRow).toBeVisible();
 
@@ -209,7 +212,7 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/eda");
-    await expect(page).toHaveTitle("Eksplorasi | ShipGuard");
+    await expect(page).toHaveTitle("Eksplorasi | SuvaGuard");
     const edaJsonLd = JSON.parse((await page.locator("#shipguard-jsonld").textContent()) ?? "{}") as {
       "@graph"?: { "@type": string }[];
     };
@@ -249,7 +252,7 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     const guard = attachRuntimeGuards(page);
 
     await page.goto("/evaluation");
-    await expect(page).toHaveTitle("Evaluasi | ShipGuard");
+    await expect(page).toHaveTitle("Evaluasi | SuvaGuard");
     await expect(page.getByText("Evaluasi Colab Saja")).toBeVisible();
 
     const bayesBorderLeft = await page
@@ -312,11 +315,11 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
 
     await page.getByRole("button", { name: "Ubah bahasa ke English" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page).toHaveTitle("Data EDA | ShipGuard");
+    await expect(page).toHaveTitle("Data EDA | SuvaGuard");
     await expect(page.getByText(/Orders with Discount_offered > 10%/)).toBeVisible();
 
     await page.goto("/evaluation");
-    await expect(page).toHaveTitle("Models | ShipGuard");
+    await expect(page).toHaveTitle("Models | SuvaGuard");
     const enPrecisionTip = page
       .locator("thead")
       .getByRole("button", { name: "Term explanation: Precision (Class 1: Delayed)" });
@@ -333,7 +336,7 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(page.getByRole("button", { name: "Switch to dark mode" })).toBeVisible();
 
     await page.goto("/team");
-    await expect(page).toHaveTitle("Team | ShipGuard");
+    await expect(page).toHaveTitle("Team | SuvaGuard");
     const teamJsonLd = JSON.parse((await page.locator("#shipguard-jsonld").textContent()) ?? "{}") as {
       "@graph"?: { "@type": string; inLanguage?: string }[];
     };

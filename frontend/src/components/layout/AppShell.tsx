@@ -68,13 +68,8 @@ export function AppShell({ children }: AppShellProps) {
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[var(--primary)] text-[var(--primary-foreground)]">
               <ShieldCheck size={19} weight="bold" aria-hidden="true" />
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-[var(--font-display)] text-sm lg:text-base font-bold tracking-tight whitespace-nowrap">
-                {t.meta.appName}
-              </span>
-              <span className="font-mono-data mt-0.5 text-[10px] uppercase tracking-wider text-[var(--muted-foreground)] whitespace-nowrap">
-                suva.web.id
-              </span>
+            <span className="font-[var(--font-display)] text-base font-bold tracking-tight leading-none whitespace-nowrap">
+              {t.meta.appName}
             </span>
           </Link>
 

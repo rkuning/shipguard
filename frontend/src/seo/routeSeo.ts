@@ -42,16 +42,16 @@ interface LocalizedRouteCopy {
 const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   "/": {
     id: {
-      documentTitle: "Prediksi | ShipGuard",
-      ogTitle: "ShipGuard | Prediksi Ketepatan Waktu Pengiriman Paket E-Commerce",
+      documentTitle: "Prediksi | SuvaGuard",
+      ogTitle: "SuvaGuard | Prediksi Ketepatan Waktu Pengiriman Paket E-Commerce",
       description:
         "Prediksi risiko keterlambatan pengiriman paket e-commerce secara langsung memakai Random Forest, Decision Tree, dan Naive Bayes berbasis 10.999 transaksi historis.",
       breadcrumbName: "Prediksi",
       ogType: "website",
     },
     en: {
-      documentTitle: "Predict | ShipGuard",
-      ogTitle: "ShipGuard | E-Commerce Delivery Timeliness Risk Classification",
+      documentTitle: "Predict | SuvaGuard",
+      ogTitle: "SuvaGuard | E-Commerce Delivery Timeliness Risk Classification",
       description:
         "Screen e-commerce parcel delay risk in real time using pure-Python Random Forest, Decision Tree, and Naive Bayes models trained on 10,999 historical shipments.",
       breadcrumbName: "Predict",
@@ -60,16 +60,16 @@ const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   },
   "/batch": {
     id: {
-      documentTitle: "Batch CSV | ShipGuard",
-      ogTitle: "Skrining Massal Pesanan Batch CSV | ShipGuard",
+      documentTitle: "Batch CSV | SuvaGuard",
+      ogTitle: "Skrining Massal Pesanan Batch CSV | SuvaGuard",
       description:
         "Unggah file CSV hingga 100 baris pesanan dengan pembersihan UTF-8 BOM otomatis untuk menyaring risiko keterlambatan paket massal dan ekspor hasil.",
       breadcrumbName: "Batch CSV",
       ogType: "website",
     },
     en: {
-      documentTitle: "Batch CSV | ShipGuard",
-      ogTitle: "Batch Order CSV Screening (Up to 100 Rows) | ShipGuard",
+      documentTitle: "Batch CSV | SuvaGuard",
+      ogTitle: "Batch Order CSV Screening (Up to 100 Rows) | SuvaGuard",
       description:
         "Upload up to 100 shipment rows in CSV format with automatic UTF-8 BOM stripping to classify delivery delay risk in one pass and export labeled results.",
       breadcrumbName: "Batch CSV",
@@ -78,16 +78,16 @@ const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   },
   "/history": {
     id: {
-      documentTitle: "Riwayat | ShipGuard",
-      ogTitle: "Riwayat Audit Prediksi Cloudflare D1 | ShipGuard",
+      documentTitle: "Riwayat | SuvaGuard",
+      ogTitle: "Riwayat Audit Prediksi Cloudflare D1 | SuvaGuard",
       description:
         "Telusuri riwayat audit skrining pengiriman tunggal maupun batch CSV tersimpan di Cloudflare D1 3NF lengkap dengan filter risiko, model, dan detail 10 fitur.",
       breadcrumbName: "Riwayat",
       ogType: "website",
     },
     en: {
-      documentTitle: "History | ShipGuard",
-      ogTitle: "Prediction Audit History (Cloudflare D1) | ShipGuard",
+      documentTitle: "History | SuvaGuard",
+      ogTitle: "Prediction Audit History (Cloudflare D1) | SuvaGuard",
       description:
         "Inspect stored single and batch shipment classification records in Cloudflare D1 3NF with risk filters, model filters, local timestamps, and full 10-feature details.",
       breadcrumbName: "History",
@@ -96,16 +96,16 @@ const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   },
   "/eda": {
     id: {
-      documentTitle: "Eksplorasi | ShipGuard",
-      ogTitle: "Eksplorasi 10.999 Data Pengiriman Kaggle (EDA) | ShipGuard",
+      documentTitle: "Eksplorasi | SuvaGuard",
+      ogTitle: "Eksplorasi 10.999 Data Pengiriman Kaggle (EDA) | SuvaGuard",
       description:
         "Analisis eksploratif 10.999 transaksi Kaggle E-Commerce Shipping Data: distribusi target terbalik (59,67% terlambat), efek diskon > 10%, berat 2-4 kg, dan korelasi Pearson.",
       breadcrumbName: "Eksplorasi",
       ogType: "website",
     },
     en: {
-      documentTitle: "Data EDA | ShipGuard",
-      ogTitle: "Exploratory Analysis of 10,999 Shipping Records (EDA) | ShipGuard",
+      documentTitle: "Data EDA | SuvaGuard",
+      ogTitle: "Exploratory Analysis of 10,999 Shipping Records (EDA) | SuvaGuard",
       description:
         "Exploratory analysis of 10,999 Kaggle E-Commerce Shipping transactions covering inverted target balance (59.67% delayed), > 10% discount impact, 2-4 kg weight risk, and Pearson correlations.",
       breadcrumbName: "Data EDA",
@@ -114,16 +114,16 @@ const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   },
   "/evaluation": {
     id: {
-      documentTitle: "Evaluasi | ShipGuard",
-      ogTitle: "Evaluasi 4 Model Klasifikasi & Batas Bayes | ShipGuard",
+      documentTitle: "Evaluasi | SuvaGuard",
+      ogTitle: "Evaluasi 4 Model Klasifikasi & Batas Bayes | SuvaGuard",
       description:
         "Perbandingan Random Forest, Decision Tree (CART), KNN, dan Gaussian Naive Bayes pada 2.200 data uji (ROC-AUC 0,7517, batas Bayes 68,83%, paritas 100% pure-Python).",
       breadcrumbName: "Evaluasi",
       ogType: "article",
     },
     en: {
-      documentTitle: "Models | ShipGuard",
-      ogTitle: "4-Model Classification Benchmark & Bayes Ceiling | ShipGuard",
+      documentTitle: "Models | SuvaGuard",
+      ogTitle: "4-Model Classification Benchmark & Bayes Ceiling | SuvaGuard",
       description:
         "Benchmarking Random Forest, Decision Tree (CART), KNN, and Gaussian Naive Bayes on 2,200 held-out test rows (0.7517 ROC-AUC, 68.83% Bayes ceiling, 100% pure-Python parity).",
       breadcrumbName: "Models",
@@ -132,18 +132,18 @@ const ROUTE_COPY: Record<AppRoutePath, Record<Language, LocalizedRouteCopy>> = {
   },
   "/team": {
     id: {
-      documentTitle: "Tim | ShipGuard",
-      ogTitle: "Tim Kelompok 1 TI-26R1 & Gambaran Proyek ShipGuard",
+      documentTitle: "Tim | SuvaGuard",
+      ogTitle: "Tim Kelompok 1 TI-26R1 & Gambaran Proyek SuvaGuard",
       description:
-        "Profil Kelompok 1 S1 Teknik Informatika TI-26R1 Universitas Duta Bangsa Surakarta, pembagian 3 pilar sistem, dan pemetaan 6 tahap CRISP-DM proyek UAS Data Mining ShipGuard.",
+        "Profil Kelompok 1 S1 Teknik Informatika TI-26R1 Universitas Duta Bangsa Surakarta, pembagian 3 pilar sistem, dan pemetaan 6 tahap CRISP-DM proyek UAS Data Mining SuvaGuard.",
       breadcrumbName: "Tim",
       ogType: "website",
     },
     en: {
-      documentTitle: "Team | ShipGuard",
-      ogTitle: "Group 1 TI-26R1 Team & ShipGuard Project Overview",
+      documentTitle: "Team | SuvaGuard",
+      ogTitle: "Group 1 TI-26R1 Team & SuvaGuard Project Overview",
       description:
-        "Meet Group 1 Informatics Engineering students at Universitas Duta Bangsa Surakarta and inspect ShipGuard's three engineering pillars and six CRISP-DM stages.",
+        "Meet Group 1 Informatics Engineering students at Universitas Duta Bangsa Surakarta and inspect SuvaGuard's three engineering pillars and six CRISP-DM stages.",
       breadcrumbName: "Team",
       ogType: "website",
     },
@@ -175,8 +175,8 @@ function buildOrganizationNode(siteUrl: string, lang: Language): Record<string, 
     "@id": `${siteUrl}/#organization`,
     name:
       lang === "en"
-        ? "ShipGuard Group 1 (TI-26R1)"
-        : "Kelompok 1 TI-26R1 ShipGuard",
+        ? "SuvaGuard Group 1 (TI-26R1)"
+        : "Kelompok 1 TI-26R1 SuvaGuard",
     url: `${siteUrl}/team`,
     logo: {
       "@type": "ImageObject",
@@ -201,7 +201,7 @@ function buildWebSiteNode(siteUrl: string, lang: Language): Record<string, unkno
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     url: `${siteUrl}/`,
-    name: "ShipGuard",
+    name: "SuvaGuard",
     description:
       lang === "en"
         ? "E-Commerce Delivery Timeliness Classification System built by Group 1 TI-26R1, Universitas Duta Bangsa Surakarta."
@@ -215,7 +215,7 @@ function buildWebAppNode(siteUrl: string, lang: Language): Record<string, unknow
   return {
     "@type": "WebApplication",
     "@id": `${siteUrl}/#app`,
-    name: "ShipGuard",
+    name: "SuvaGuard",
     url: `${siteUrl}/`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web Browser",
@@ -420,8 +420,8 @@ export function getRouteSeoMetadata(options: {
     imageUrl,
     imageAlt:
       options.lang === "en"
-        ? "ShipGuard E-Commerce Delivery Timeliness Classification overview card"
-        : "Kartu ringkasan sistem klasifikasi ketepatan waktu pengiriman ShipGuard",
+        ? "SuvaGuard E-Commerce Delivery Timeliness Classification overview card"
+        : "Kartu ringkasan sistem klasifikasi ketepatan waktu pengiriman SuvaGuard",
     jsonLd: buildRouteJsonLd(options.siteUrl, route, options.lang, copy),
   };
 }

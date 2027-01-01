@@ -61,7 +61,7 @@ export function useRouteSeo(pathname: string, lang: Language): void {
     syncCanonicalLink(meta.includeCanonical ? meta.canonicalUrl : null);
 
     upsertMetaTag("property", "og:type", meta.ogType);
-    upsertMetaTag("property", "og:site_name", "ShipGuard");
+    upsertMetaTag("property", "og:site_name", "SuvaGuard");
     upsertMetaTag("property", "og:title", meta.ogTitle);
     upsertMetaTag("property", "og:description", meta.description);
     upsertMetaTag("property", "og:url", meta.canonicalUrl);

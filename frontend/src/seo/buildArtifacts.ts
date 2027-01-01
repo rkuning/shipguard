@@ -96,7 +96,7 @@ export function buildInitialHtmlSeoTags({
 
   tags.push(
     { tag: "meta", attrs: { property: "og:type", content: meta.ogType }, injectTo: "head" },
-    { tag: "meta", attrs: { property: "og:site_name", content: "ShipGuard" }, injectTo: "head" },
+    { tag: "meta", attrs: { property: "og:site_name", content: "SuvaGuard" }, injectTo: "head" },
     { tag: "meta", attrs: { property: "og:title", content: meta.ogTitle }, injectTo: "head" },
     {
       tag: "meta",

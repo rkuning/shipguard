@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               </div>
               <h1 className="text-lg font-bold">Terjadi gangguan tampilan / Display error</h1>
               <p className="text-xs text-[var(--muted-foreground)]">
-                Muat ulang halaman untuk memulihkan sesi ShipGuard.
+                Muat ulang halaman untuk memulihkan sesi SuvaGuard.
               </p>
               <Button
                 onClick={this.handleReload}

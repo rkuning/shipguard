@@ -33,7 +33,9 @@ describe("AppShell navigation, bilingual switch, and theme toggle", () => {
       { initialRoute: "/team" },
     );
 
-    expect(document.title).toBe("Tim | ShipGuard");
+    expect(document.title).toBe("Tim | SuvaGuard");
+    expect(screen.getByText("SuvaGuard")).toBeInTheDocument();
+    expect(screen.queryByText("suva.web.id")).not.toBeInTheDocument();
 
     expect(screen.getByText("Lompat ke konten utama")).toBeInTheDocument();
     const activeLinks = screen.getAllByRole("link", { name: "Tim" });
@@ -55,7 +57,7 @@ describe("AppShell navigation, bilingual switch, and theme toggle", () => {
     expect(screen.getAllByRole("link", { name: "Prediksi" }).length).toBeGreaterThanOrEqual(1);
     await user.click(screen.getByRole("button", { name: /ubah bahasa ke english/i }));
     expect(document.documentElement.lang).toBe("en");
-    expect(document.title).toBe("Predict | ShipGuard");
+    expect(document.title).toBe("Predict | SuvaGuard");
     expect(screen.getAllByRole("link", { name: "Predict" }).length).toBeGreaterThanOrEqual(1);
   });
 });

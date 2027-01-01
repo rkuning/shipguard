@@ -2,9 +2,9 @@ import type { TranslationDictionary } from "@/i18n/types";
 
 export const id = {
   meta: {
-    appName: "ShipGuard",
+    appName: "SuvaGuard",
     skipToContent: "Lompat ke konten utama",
-    footerLine: "ShipGuard | Sistem Klasifikasi Ketepatan Waktu Pengiriman (Kelompok 1, TI-26R1 UDB)",
+    footerLine: "SuvaGuard | Sistem Klasifikasi Ketepatan Waktu Pengiriman (Kelompok 1, TI-26R1 UDB)",
     apiStatusOnline: "API Aktif",
     apiStatusChecking: "Memeriksa API",
     apiStatusOffline: "API Tidak Terjangkau",
@@ -158,7 +158,7 @@ export const id = {
     modelLabel: "Model untuk Seluruh Batch",
     dropzoneIdle: "Tarik file CSV ke kotak ini, atau klik untuk memilih file",
     dropzoneActive: "Lepaskan file CSV di sini untuk langsung divalidasi",
-    dropzoneHint: "Format .csv | 10 kolom fitur ShipGuard | Maksimal 100 baris | UTF-8 BOM dibersihkan otomatis",
+    dropzoneHint: "Format .csv | 10 kolom fitur SuvaGuard | Maksimal 100 baris | UTF-8 BOM dibersihkan otomatis",
     browseButton: "Pilih File CSV",
     clearFile: "Hapus File",
     runBatch: "Jalankan Skrining Batch",
@@ -297,9 +297,9 @@ export const id = {
     paritySingleLatency: "Latensi Rata-rata Tunggal",
   },
   team: {
-    title: "Tim Kelompok 1 & Gambaran Proyek ShipGuard",
+    title: "Tim Kelompok 1 & Gambaran Proyek SuvaGuard",
     subtitle:
-      "ShipGuard adalah proyek UAS mata kuliah Data Mining yang dikembangkan Kelompok 1 (TI-26R1, Universitas Duta Bangsa Surakarta). Sistem ini mengolah 10.999 catatan pengiriman historis dan menerapkan klasifikasi risiko keterlambatan paket secara langsung di web.",
+      "SuvaGuard adalah proyek UAS mata kuliah Data Mining yang dikembangkan Kelompok 1 (TI-26R1, Universitas Duta Bangsa Surakarta). Sistem ini mengolah 10.999 catatan pengiriman historis dan menerapkan klasifikasi risiko keterlambatan paket secara langsung di web.",
     ctaPredict: "Buka Simulasi Prediksi",
     ctaEvaluation: "Lihat Evaluasi 4 Model",
     dossierHeading: "Identitas Akademik Proyek",
@@ -319,7 +319,7 @@ export const id = {
     },
     membersHeading: "Anggota Kelompok 1",
     membersSubtitle:
-      "Tiga mahasiswa S1 Teknik Informatika TI-26R1 yang merancang, melatih model, membangun API edge, dan menguji sistem ShipGuard secara kolaboratif.",
+      "Tiga mahasiswa S1 Teknik Informatika TI-26R1 yang merancang, melatih model, membangun API edge, dan menguji sistem SuvaGuard secara kolaboratif.",
     memberNimLabel: "NIM",
     memberAffiliation: "Kelompok 1 | TI-26R1 | S1 Teknik Informatika UDB",
     pillarsHeading: "Pembagian 3 Pilar Sistem",
@@ -345,7 +345,7 @@ export const id = {
           "Menyediakan simulasi prediksi tunggal, perbandingan 3 model paralel, skrining massal unggah CSV hingga 100 baris, riwayat audit, grafik eksplorasi interaktif, panduan istilah pemula hingga ahli, serta mode terang dan gelap yang responsif di desktop maupun ponsel.",
       },
     ],
-    crispHeading: "Pemetaan Alur CRISP-DM di ShipGuard",
+    crispHeading: "Pemetaan Alur CRISP-DM di SuvaGuard",
     crispSubtitle:
       "Enam tahap standar CRISP-DM yang diterapkan langsung ke fitur sistem berjalan.",
     crispStages: [

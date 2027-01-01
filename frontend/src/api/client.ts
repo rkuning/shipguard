@@ -101,7 +101,7 @@ export async function apiRequest<T>(
         cause: error,
       });
     }
-    throw new ApiClientError("Unable to reach the ShipGuard API.", {
+    throw new ApiClientError("Unable to reach the SuvaGuard API.", {
       status: 0,
       code: "NETWORK_ERROR",
       cause: error,

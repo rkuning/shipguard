@@ -12,7 +12,7 @@ describe("TeamPage", () => {
     renderWithProviders(<TeamPage />, { initialRoute: "/team" });
 
     expect(
-      screen.getByRole("heading", { name: /Tim Kelompok 1 & Gambaran Proyek ShipGuard/i }),
+      screen.getByRole("heading", { name: /Tim Kelompok 1 & Gambaran Proyek SuvaGuard/i }),
     ).toBeInTheDocument();
 
     const dossier = screen.getByTestId("academic-dossier");
@@ -60,7 +60,7 @@ describe("TeamPage", () => {
     renderWithProviders(<TeamPage />, { initialRoute: "/team" });
 
     expect(
-      screen.getByRole("heading", { name: /Group 1 Team & ShipGuard Project Overview/i }),
+      screen.getByRole("heading", { name: /Group 1 Team & SuvaGuard Project Overview/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Group 1 Members" })).toBeInTheDocument();
     expect(screen.getByText("CRISP-DM Lifecycle Mapping")).toBeInTheDocument();

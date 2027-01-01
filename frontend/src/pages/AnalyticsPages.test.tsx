@@ -209,9 +209,14 @@ describe("EdaPage and EvaluationPage", () => {
     await user.click(screen.getByRole("button", { name: /Statistik Deskriptif/i }));
     expect(screen.getByText(/Korelasi Pearson bukan bukti sebab-akibat/i)).toBeInTheDocument();
 
-    // Open Pearson r tooltip inside the academic statistics table.
-    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Korelasi Pearson/i }));
+    // Open Pearson r tooltip inside the academic statistics table and confirm heatmap renders.
+    const pearsonTips = screen.getAllByRole("button", {
+      name: /Penjelasan istilah: Korelasi Pearson/i,
+    });
+    expect(pearsonTips.length).toBeGreaterThanOrEqual(2);
+    await user.click(pearsonTips[0]!);
     expect(await screen.findByRole("dialog")).toHaveTextContent(/Diskon \+0,3971/i);
+    expect(screen.getByTestId("heatmap-readout")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Penjelasan istilah: Target Biner Terbalik/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Penjelasan istilah: Statistik Kuartil/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Penjelasan istilah: p-value/i })).toBeInTheDocument();

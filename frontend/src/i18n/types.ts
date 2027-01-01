@@ -175,6 +175,7 @@ export interface TranslationDictionary {
     scalesHeading: string;
     numericHeading: string;
     corrHeading: string;
+    heatmapHeading: string;
     corrSignificantYes: string;
     corrSignificantNo: string;
     tooltipTotal: string;

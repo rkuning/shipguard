@@ -228,6 +228,7 @@ export const id = {
     scalesHeading: "Skala Pengukuran 12 Atribut Dataset",
     numericHeading: "Statistik Deskriptif & Deteksi Outlier (IQR)",
     corrHeading: "Korelasi Pearson Terhadap Target (Reached.on.Time_Y.N)",
+    heatmapHeading: "Heatmap Matriks Korelasi 9x9 Antar Fitur",
     corrSignificantYes: "Signifikan (alpha 0,05)",
     corrSignificantNo: "Tidak signifikan",
     tooltipTotal: "Total",

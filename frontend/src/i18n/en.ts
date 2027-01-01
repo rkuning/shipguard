@@ -228,6 +228,7 @@ export const en = {
     scalesHeading: "Measurement Scales Across 12 Columns",
     numericHeading: "Descriptive Statistics & IQR Outliers",
     corrHeading: "Pearson Correlation with Target (Reached.on.Time_Y.N)",
+    heatmapHeading: "9x9 Inter-Feature Correlation Heatmap",
     corrSignificantYes: "Significant (alpha 0.05)",
     corrSignificantNo: "Not significant",
     tooltipTotal: "Total",

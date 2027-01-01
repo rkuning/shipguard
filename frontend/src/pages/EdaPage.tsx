@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CheckCircle, Info, Lightbulb } from "@phosphor-icons/react";
+import { CorrelationHeatmap } from "@/components/charts/CorrelationHeatmap";
 import { DelayRateBarChart, type DelayRateDatum } from "@/components/charts/DelayRateBarChart";
 import {
   Accordion,
@@ -351,6 +352,12 @@ export function EdaPage() {
                 <p className="leading-relaxed">{localizedCausality}</p>
               </div>
             </div>
+
+            <CorrelationHeatmap
+              title={t.eda.heatmapHeading}
+              columns={eda.correlations.columns}
+              matrix={eda.correlations.matrix}
+            />
           </AccordionContent>
         </AccordionItem>
       </Accordion>

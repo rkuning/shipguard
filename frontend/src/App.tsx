@@ -3,11 +3,15 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { LoadingState } from "@/components/ui/state-views";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { BatchPage } from "@/pages/BatchPage";
-import { HistoryPage } from "@/pages/HistoryPage";
 import { PredictPage } from "@/pages/PredictPage";
 
-// Lazy-load Recharts-heavy analytics views so initial / route stays lightweight.
+// Lazy-load secondary routes so initial / load omits Recharts, dropzone, and table bundles.
+const BatchPage = lazy(() =>
+  import("@/pages/BatchPage").then((module) => ({ default: module.BatchPage })),
+);
+const HistoryPage = lazy(() =>
+  import("@/pages/HistoryPage").then((module) => ({ default: module.HistoryPage })),
+);
 const EdaPage = lazy(() =>
   import("@/pages/EdaPage").then((module) => ({ default: module.EdaPage })),
 );

@@ -4,16 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      try {
-        var savedTheme = localStorage.getItem("shipguard-theme");
-        var meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta && (savedTheme === "light" || savedTheme === "dark")) {
-          meta.setAttribute("content", savedTheme);
-          document.documentElement.dataset.theme = savedTheme;
-        }
-      } catch (_e) {}
-    </script>
+    <script src="/theme-init.js"></script>
     <title>ShipGuard | Prediksi Ketepatan Waktu Pengiriman</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

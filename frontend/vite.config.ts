@@ -14,10 +14,18 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
-          "charts-vendor": ["recharts"],
-          "table-vendor": ["@tanstack/react-query", "@tanstack/react-table"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("recharts") || id.includes("d3-") || id.includes("victory-vendor")) {
+            return "charts-vendor";
+          }
+          if (id.includes("@radix-ui")) return "radix-vendor";
+          if (id.includes("@tanstack")) return "table-vendor";
+          if (id.includes("zod")) return "zod-vendor";
+          if (id.includes("react-dom") || id.includes("react-router") || id.includes("/react/")) {
+            return "react-vendor";
+          }
+          return undefined;
         },
       },
     },

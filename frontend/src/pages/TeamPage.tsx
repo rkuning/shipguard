@@ -8,7 +8,6 @@ import {
   Package,
   Scales,
 } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -103,61 +102,57 @@ export function TeamPage() {
       </section>
 
       <section aria-labelledby="members-heading" className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div className="space-y-1">
-            <h2
-              id="members-heading"
-              className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]"
-            >
-              {t.team.membersHeading}
-            </h2>
-            <p className="max-w-3xl text-sm text-[var(--muted-foreground)]">
-              {t.team.membersSubtitle}
-            </p>
-          </div>
-          <Badge tone="brand" className="font-mono-data">
-            {GROUP_MEMBERS.length} / {GROUP_MEMBERS.length}
-          </Badge>
+        <div className="space-y-1">
+          <h2
+            id="members-heading"
+            className="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]"
+          >
+            {t.team.membersHeading}
+          </h2>
+          <p className="max-w-3xl text-sm text-[var(--muted-foreground)]">
+            {t.team.membersSubtitle}
+          </p>
         </div>
 
         <div
           data-testid="members-roster"
-          className="grid grid-cols-1 md:grid-cols-3 gap-4"
+          className="grid grid-cols-1 lg:grid-cols-3 gap-4"
         >
           {GROUP_MEMBERS.map((member) => (
             <Card
               key={member.nim}
-              className="flex flex-col justify-between transition-colors hover:border-[var(--border-strong)]"
+              className="flex flex-col transition-colors hover:border-[var(--border-strong)]"
             >
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between gap-3">
-                  {/* Monogram avatar replaces unconfirmed photos per initial-based avatar convention. */}
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--muted)] font-[var(--font-display)] text-sm font-bold tracking-tight text-[var(--primary)]"
-                  >
-                    {member.initials}
-                  </span>
-                  <span className="font-mono-data text-xs font-bold text-[var(--muted-foreground)]">
-                    #{member.index}
-                  </span>
-                </div>
-
-                <div className="space-y-2.5">
-                  <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)]">
-                    {member.name}
-                  </h3>
-                  <div className="flex items-center justify-between gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--muted)] px-3 py-2 text-xs">
-                    <span className="font-semibold text-[var(--muted-foreground)]">
-                      {t.team.memberNimLabel}
+              <CardContent className="flex flex-1 flex-col justify-between gap-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    {/* Solid ink monogram replaces unconfirmed profile photos without nested border clutter. */}
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[4px] bg-[var(--foreground)] font-[var(--font-display)] text-sm font-bold tracking-wider text-[var(--card)]"
+                    >
+                      {member.initials}
                     </span>
-                    <span className="font-mono-data font-bold text-[var(--foreground)]">
-                      {member.nim}
-                    </span>
+                    <div className="min-w-0 space-y-0.5">
+                      <h3 className="text-base sm:text-[17px] font-bold leading-snug tracking-tight text-[var(--foreground)]">
+                        {member.name}
+                      </h3>
+                      <p className="flex items-baseline gap-1.5 text-xs">
+                        <span className="font-medium text-[var(--muted-foreground)]">
+                          {t.team.memberNimLabel}
+                        </span>
+                        <span className="font-mono-data font-semibold tracking-wide text-[var(--primary)]">
+                          {member.nim}
+                        </span>
+                      </p>
+                    </div>
                   </div>
+                  <span className="font-mono-data shrink-0 pt-0.5 text-[11px] font-semibold text-[var(--muted-foreground)]">
+                    {member.index}
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                <div className="flex items-center gap-2 pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
                   <GraduationCap size={15} weight="bold" className="shrink-0 text-[var(--primary)]" aria-hidden="true" />
                   <span>{t.team.memberAffiliation}</span>
                 </div>

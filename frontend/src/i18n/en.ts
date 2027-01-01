@@ -117,6 +117,14 @@ export const en = {
     },
     submitButton: "Predict Delivery Risk",
     submittingButton: "Calculating...",
+    compareButton: "Compare 3 Models",
+    comparingButton: "Comparing...",
+    compareHeading: "All 3 Edge Models on This Shipment",
+    compareConsensusSame: "Unanimous (3/3 models)",
+    compareConsensusSplit: "Split decision",
+    compareSplitHint:
+      "Naive Bayes flags conservatively (99.27% Precision, 41.20% Recall), while Random Forest balances delay capture with alarm accuracy.",
+    driversHeading: "Key Drivers for This Order",
     resultEmptyTitle: "No prediction run yet",
     resultEmptyBody:
       "Pick one empirical preset above or fill the 10 shipment attributes, then press Predict Delivery Risk.",

@@ -66,11 +66,51 @@ describe("PredictPage", () => {
     expect(
       screen.getByRole("button", { name: /Penjelasan istilah: Peluang Terlambat/i }),
     ).toBeInTheDocument();
+    expect(screen.getByTestId("drivers-box")).toHaveTextContent(/Diskon 35%/i);
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const [url, init] = fetchSpy.mock.calls[0]!;
     expect(String(url)).toContain("/v1/predict");
     expect(init?.method).toBe("POST");
+  });
+
+  it("compares all 3 edge models in parallel for the same shipment inputs", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation((_url, init) => {
+      const body = JSON.parse(String(init?.body ?? "{}")) as { model: PredictResponse["model_used"] };
+      const probByModel: Record<PredictResponse["model_used"], number> = {
+        random_forest: 0.9962,
+        decision_tree: 0.985,
+        naive_bayes: 0.42,
+      };
+      const p = probByModel[body.model];
+      const delayed = p >= 0.5;
+      const res: PredictResponse = {
+        ...MOCK_DELAYED_RESPONSE,
+        model_used: body.model,
+        prediction_code: delayed ? 1 : 0,
+        prediction_label: delayed ? "Berisiko Terlambat" : "Diprediksi Tepat Waktu",
+        probability: { terlambat: p, tepat_waktu: Number((1 - p).toFixed(4)) },
+        risk_level: p >= 0.7 ? "Tinggi" : p >= 0.5 ? "Sedang" : "Rendah",
+      };
+      return Promise.resolve(
+        new Response(JSON.stringify(res), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+    });
+
+    const user = userEvent.setup();
+    renderWithProviders(<PredictPage />);
+
+    await user.click(screen.getByRole("button", { name: /Bandingkan 3 Model/i }));
+
+    const comparePanel = await screen.findByTestId("compare-models-panel");
+    expect(comparePanel).toHaveTextContent(/Random Forest/i);
+    expect(comparePanel).toHaveTextContent(/Decision Tree/i);
+    expect(comparePanel).toHaveTextContent(/Gaussian Naive Bayes/i);
+    expect(comparePanel).toHaveTextContent(/Berbeda keputusan/i);
+    expect(fetchSpy).toHaveBeenCalledTimes(3);
   });
 
   it("blocks invalid Discount_offered input with aria-invalid and avoids calling API", async () => {

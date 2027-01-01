@@ -5,6 +5,7 @@ import {
   CheckCircle,
   Package,
   PaperPlaneTilt,
+  Scales,
   Tag,
   WarningCircle,
 } from "@phosphor-icons/react";
@@ -21,7 +22,10 @@ import { InfoTip, TermLabel } from "@/components/ui/info-tip";
 import { FormField, Input } from "@/components/ui/input";
 import { SelectField } from "@/components/ui/select";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/state-views";
-import { usePredictSingleMutation } from "@/hooks/useShipGuardQueries";
+import {
+  useCompareModelsMutation,
+  usePredictSingleMutation,
+} from "@/hooks/useShipGuardQueries";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type {
   EdgeModelKey,
@@ -32,6 +36,7 @@ import type {
   ShipmentFeatures,
   WarehouseBlock,
 } from "@/types/api";
+import { analyzeShipmentDrivers } from "@/utils/drivers";
 import { formatApiError } from "@/utils/localize";
 import { SHIPMENT_PRESETS } from "@/utils/presets";
 import type { ShipmentPreset } from "@/utils/presets";
@@ -104,25 +109,51 @@ const PRESET_ICONS: Record<ShipmentPreset["id"], typeof Tag> = {
 };
 
 export function PredictPage() {
-  const { t, formatPercent, localizeRecommendation, localizeRiskLevel, localizeVerdict } =
+  const { lang, t, formatPercent, localizeRecommendation, localizeRiskLevel, localizeVerdict } =
     useLanguage();
   const mutation = usePredictSingleMutation();
+  const compareMutation = useCompareModelsMutation();
 
   const [model, setModel] = useState<EdgeModelKey>("random_forest");
   const [activePreset, setActivePreset] = useState<ShipmentPreset["id"] | null>(DEFAULT_PRESET.id);
   const [draft, setDraft] = useState<FormDraft>(() => featuresToDraft(DEFAULT_PRESET.features));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
+  const [submittedFeatures, setSubmittedFeatures] = useState<ShipmentFeatures | null>(null);
   const lastSubmittedRef = useRef<PredictRequest | null>(null);
 
   const runPrediction = (payload: PredictRequest) => {
     lastSubmittedRef.current = payload;
+    setSubmittedFeatures(payload.features);
     const started = performance.now();
     mutation.mutate(payload, {
       onSettled: () => {
         setLatencyMs(Math.max(1, Math.round(performance.now() - started)));
       },
     });
+  };
+
+  const validateCurrentDraft = (): ShipmentFeatures | null => {
+    const validation = validateShipmentFeatures(draftToRawPayload(draft));
+    if (!validation.ok) {
+      const nextErrors: FieldErrors = {};
+      for (const issue of validation.issues) {
+        if (issue.field !== "form" && !nextErrors[issue.field]) {
+          nextErrors[issue.field] = issue.message;
+        }
+      }
+      setErrors(nextErrors);
+      return null;
+    }
+    setErrors({});
+    return validation.data;
+  };
+
+  const handleCompareModels = () => {
+    const valid = validateCurrentDraft();
+    if (!valid) return;
+    setSubmittedFeatures(valid);
+    compareMutation.mutate(valid);
   };
 
   const applyPreset = (preset: ShipmentPreset) => {
@@ -138,7 +169,9 @@ export function PredictPage() {
     setDraft(featuresToDraft(DEFAULT_PRESET.features));
     setErrors({});
     setLatencyMs(null);
+    setSubmittedFeatures(null);
     mutation.reset();
+    compareMutation.reset();
   };
 
   const updateField = <K extends keyof FormDraft>(field: K, value: FormDraft[K]) => {
@@ -170,20 +203,9 @@ export function PredictPage() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const validation = validateShipmentFeatures(draftToRawPayload(draft));
-    if (!validation.ok) {
-      const nextErrors: FieldErrors = {};
-      for (const issue of validation.issues) {
-        if (issue.field !== "form" && !nextErrors[issue.field]) {
-          nextErrors[issue.field] = issue.message;
-        }
-      }
-      setErrors(nextErrors);
-      return;
-    }
-
-    setErrors({});
-    runPrediction({ model, features: validation.data });
+    const valid = validateCurrentDraft();
+    if (!valid) return;
+    runPrediction({ model, features: valid });
   };
 
   const modelOptions = EDGE_MODELS.map((key) => ({
@@ -197,6 +219,12 @@ export function PredictPage() {
   const hasErrors = Object.keys(errors).length > 0;
   const result = mutation.data;
   const isDelayed = result?.prediction_code === 1;
+  const drivers = submittedFeatures ? analyzeShipmentDrivers(submittedFeatures, lang) : [];
+  const compareResults = compareMutation.data;
+  const compareUnanimous =
+    compareResults && compareResults.length > 0
+      ? compareResults.every((item) => item.prediction_code === compareResults[0]?.prediction_code)
+      : true;
 
   return (
     <div className="space-y-6">
@@ -418,10 +446,19 @@ export function PredictPage() {
               <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border)]">
                 <Button
                   type="submit"
-                  disabled={mutation.isPending}
+                  disabled={mutation.isPending || compareMutation.isPending}
                   leftIcon={<PaperPlaneTilt size={16} weight="bold" aria-hidden="true" />}
                 >
                   {mutation.isPending ? t.predict.submittingButton : t.predict.submitButton}
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  disabled={mutation.isPending || compareMutation.isPending}
+                  onClick={handleCompareModels}
+                  leftIcon={<Scales size={16} weight="bold" aria-hidden="true" />}
+                >
+                  {compareMutation.isPending ? t.predict.comparingButton : t.predict.compareButton}
                 </Button>
                 <Button
                   type="button"
@@ -452,8 +489,26 @@ export function PredictPage() {
             />
           ) : null}
 
-          {!mutation.isPending && !mutation.isError && !result ? (
+          {!mutation.isPending &&
+          !compareMutation.isPending &&
+          !mutation.isError &&
+          !compareMutation.isError &&
+          !result &&
+          !compareResults ? (
             <EmptyState title={t.predict.resultEmptyTitle} description={t.predict.resultEmptyBody} />
+          ) : null}
+
+          {compareMutation.isPending ? (
+            <LoadingState message={t.predict.comparingButton} />
+          ) : null}
+
+          {compareMutation.isError ? (
+            <ErrorState
+              title={t.common.networkErrorTitle}
+              message={formatApiError(compareMutation.error, t)}
+              retryLabel={t.common.retry}
+              onRetry={handleCompareModels}
+            />
           ) : null}
 
           {result ? (
@@ -524,12 +579,45 @@ export function PredictPage() {
                   <p className="text-xs leading-relaxed text-[var(--foreground)]">
                     {localizeRecommendation(
                       result.prediction_code,
-                      lastSubmittedRef.current?.features.Discount_offered ?? 0,
-                      lastSubmittedRef.current?.features.Weight_in_gms ?? 0,
+                      submittedFeatures?.Discount_offered ?? 0,
+                      submittedFeatures?.Weight_in_gms ?? 0,
                       result.recommendation,
                     )}
                   </p>
                 </div>
+
+                {drivers.length > 0 ? (
+                  <div
+                    data-testid="drivers-box"
+                    className="space-y-2 rounded-[4px] border border-[var(--border)] bg-[var(--card)] p-3.5"
+                  >
+                    <p className="text-xs font-bold uppercase tracking-wide text-[var(--foreground)]">
+                      {t.predict.driversHeading}
+                    </p>
+                    <ul className="space-y-2">
+                      {drivers.map((item) => (
+                        <li
+                          key={item.id}
+                          className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-2.5 space-y-1 text-xs"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="font-bold text-[var(--foreground)]">{item.label}</span>
+                            <Badge tone={item.tone}>
+                              {item.tone === "high"
+                                ? t.common.riskLevels.Tinggi
+                                : item.tone === "med"
+                                  ? t.common.riskLevels.Sedang
+                                  : t.common.riskLevels.Rendah}
+                            </Badge>
+                          </div>
+                          <p className="text-[11px] leading-snug text-[var(--muted-foreground)]">
+                            {item.detail}
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
 
                 <Accordion type="single" collapsible>
                   <AccordionItem value="technical">
@@ -584,6 +672,56 @@ export function PredictPage() {
                     </AccordionContent>
                   </AccordionItem>
                 </Accordion>
+              </CardContent>
+            </Card>
+          ) : null}
+
+          {compareResults ? (
+            <Card variant="framed" data-testid="compare-models-panel" aria-live="polite">
+              <CardHeader className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <CardTitle className="text-sm">
+                    <TermLabel term="edge_models">{t.predict.compareHeading}</TermLabel>
+                  </CardTitle>
+                  <Badge tone={compareUnanimous ? "brand" : "med"}>
+                    {compareUnanimous
+                      ? t.predict.compareConsensusSame
+                      : t.predict.compareConsensusSplit}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="space-y-2">
+                  {compareResults.map((entry) => (
+                    <div
+                      key={entry.model_used}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--muted)] px-3 py-2.5 text-xs"
+                    >
+                      <div className="space-y-0.5">
+                        <p className="font-bold text-[var(--foreground)]">
+                          {t.common.models[entry.model_used]}
+                        </p>
+                        <p className="text-[11px] text-[var(--muted-foreground)]">
+                          {localizeVerdict(entry.prediction_code)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono-data font-bold text-[var(--foreground)]">
+                          {formatPercent(entry.probability.terlambat)}
+                        </span>
+                        <RiskBadge
+                          risk={entry.risk_level}
+                          label={localizeRiskLevel(entry.risk_level)}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                {!compareUnanimous ? (
+                  <p className="rounded-[4px] border border-[var(--border)] bg-[var(--card)] p-2.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                    {t.predict.compareSplitHint}
+                  </p>
+                ) : null}
               </CardContent>
             </Card>
           ) : null}

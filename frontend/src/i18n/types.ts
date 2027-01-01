@@ -69,6 +69,13 @@ export interface TranslationDictionary {
     genderOptions: { F: string; M: string };
     submitButton: string;
     submittingButton: string;
+    compareButton: string;
+    comparingButton: string;
+    compareHeading: string;
+    compareConsensusSame: string;
+    compareConsensusSplit: string;
+    compareSplitHint: string;
+    driversHeading: string;
     resultEmptyTitle: string;
     resultEmptyBody: string;
     verdictLabel: string;

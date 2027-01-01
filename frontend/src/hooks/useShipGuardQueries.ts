@@ -7,7 +7,14 @@ import {
   predictBatch,
   predictSingle,
 } from "@/api/endpoints";
-import type { BatchPredictRequest, HistoryQueryParams, PredictRequest } from "@/types/api";
+import type {
+  BatchPredictRequest,
+  HistoryQueryParams,
+  PredictRequest,
+  PredictResponse,
+  ShipmentFeatures,
+} from "@/types/api";
+import { EDGE_MODELS } from "@/utils/schema";
 
 export const queryKeys = {
   health: ["health"] as const,
@@ -66,6 +73,17 @@ export function usePredictBatchMutation() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (payload: BatchPredictRequest) => predictBatch(payload),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["history"] });
+    },
+  });
+}
+
+export function useCompareModelsMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (features: ShipmentFeatures): Promise<PredictResponse[]> =>
+      Promise.all(EDGE_MODELS.map((model) => predictSingle({ model, features }))),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ["history"] });
     },

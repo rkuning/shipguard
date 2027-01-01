@@ -117,6 +117,14 @@ export const id = {
     },
     submitButton: "Hitung Risiko Pengiriman",
     submittingButton: "Menghitung...",
+    compareButton: "Bandingkan 3 Model",
+    comparingButton: "Membandingkan...",
+    compareHeading: "Perbandingan 3 Model Edge pada Paket Ini",
+    compareConsensusSame: "Sepakat (3/3 model)",
+    compareConsensusSplit: "Berbeda keputusan",
+    compareSplitHint:
+      "Naive Bayes cenderung sangat konservatif (Precision 99,27%, Recall 41,20%), sedangkan Random Forest menyeimbangkan deteksi keterlambatan.",
+    driversHeading: "Faktor Pemicu Paket Ini",
     resultEmptyTitle: "Belum ada hasil simulasi",
     resultEmptyBody:
       "Pilih salah satu skenario contoh di atas atau isi 10 atribut pesanan, lalu tekan tombol Hitung Risiko Pengiriman.",

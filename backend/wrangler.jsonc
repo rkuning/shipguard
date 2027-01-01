@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shipguard-api",
+  "main": "src/worker.py",
+  "compatibility_date": "2027-01-01",
+  "compatibility_flags": ["python_workers"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "shipguard-db",
+      "database_id": "replace-with-d1-database-id",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "APP_ENV": "production",
+    "REDIS_KEY_PREFIX": "shipguard",
+    "CORS_ORIGINS": "http://localhost:5173",
+    "RATE_LIMIT_PER_MINUTE": "60"
+  }
+}

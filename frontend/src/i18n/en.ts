@@ -317,29 +317,29 @@ export const en = {
     pillars: [
       {
         code: "01",
-        scope: "ml-notebooks/",
+        scope: "Data & Modeling",
         title: "Exploratory Analysis & 4-Model Training (Google Colab)",
         summary:
-          "Leakage-free audit of 10,999 Train.csv rows, ID removal, 80:20 Stratified Split, 5-Fold Cross-Validation across Gaussian Naive Bayes, Decision Tree (CART), KNN, and Random Forest, exporting 3 JSON artifacts with 100% parity verification.",
+          "Audits 10,999 Kaggle shipping rows without data leakage, drops the ID column, splits 80:20 stratified, trains Gaussian Naive Bayes, Decision Tree (CART), KNN, and Random Forest (5-Fold CV), and exports model weights verified at 100% parity.",
         actionLabel: "Open Model Evaluation",
         href: "/evaluation",
       },
       {
         code: "02",
-        scope: "backend/",
-        title: "Edge REST API & Cloudflare D1 Audit Log (Python Flask)",
+        scope: "API & Storage",
+        title: "Real-Time Inference API & Audit Storage",
         summary:
-          "Pure-Python inference engine with zero pandas/numpy so 3 active edge models run under 2 ms CPU on Cloudflare Workers. Backed by 3NF Cloudflare D1 storage, shipguard-prefixed Upstash Redis cache, and OpenAPI 3.1 docs.",
+          "Runs a lightweight pure-Python inference engine with zero heavy dependencies so 3 active models respond under 2 ms on Cloudflare Workers. Records every run in a 3NF relational database (Cloudflare D1), backed by Redis caching and OpenAPI 3.1 docs.",
         actionLabel: "Open Swagger API Docs",
         href: "https://api.suva.web.id/docs",
         external: true,
       },
       {
         code: "03",
-        scope: "frontend/",
-        title: "Bilingual Web Interface & Automated QA (React)",
+        scope: "Web Interface",
+        title: "Bilingual Interactive Web Application (ID & EN)",
         summary:
-          "React 19 + TypeScript + Tailwind CSS app featuring single screening, parallel 3-model comparison, drag-and-drop CSV batching (up to 100 rows, auto UTF-8 BOM strip), audit history, beginner-to-expert tooltips, light/dark themes, and Vitest + Playwright QA.",
+          "Provides single-order screening, parallel 3-model comparison, drag-and-drop CSV batching up to 100 rows, audit history, interactive exploration charts, beginner-to-expert glossary tips, and light/dark themes across desktop and mobile.",
         actionLabel: "Try Batch CSV Screening",
         href: "/batch",
       },

@@ -317,29 +317,29 @@ export const id = {
     pillars: [
       {
         code: "01",
-        scope: "ml-notebooks/",
+        scope: "Pemodelan Data",
         title: "Eksplorasi Data & Pelatihan 4 Model (Google Colab)",
         summary:
-          "Audit 10.999 baris Train.csv bebas data leakage, penghapusan kolom ID, Stratified Split 80:20, 5-Fold Cross-Validation untuk Gaussian Naive Bayes, Decision Tree (CART), KNN, dan Random Forest, serta ekspor 3 artefak JSON terverifikasi paritas 100%.",
+          "Mengaudit 10.999 data pengiriman Kaggle bebas data leakage, menghapus kolom ID, membagi data 80:20 secara terstratifikasi, melatih Gaussian Naive Bayes, Decision Tree (CART), KNN, serta Random Forest (5-Fold CV), lalu mengekspor bobot model dengan paritas 100%.",
         actionLabel: "Buka Halaman Evaluasi",
         href: "/evaluation",
       },
       {
         code: "02",
-        scope: "backend/",
-        title: "REST API Edge & Audit Cloudflare D1 (Python Flask)",
+        scope: "Layanan API & Basis Data",
+        title: "Layanan Prediksi Real-Time & Audit Riwayat",
         summary:
-          "Mesin inferensi pure-Python tanpa pandas/numpy agar 3 model aktif berjalan di bawah 2 ms CPU Cloudflare Workers. Dilengkapi penyimpanan relasional 3NF di Cloudflare D1, cache Upstash Redis berprefix shipguard, dan spesifikasi OpenAPI 3.1.",
+          "Menjalankan mesin prediksi Python ringan tanpa library berat agar 3 model aktif merespons di bawah 2 ms pada Cloudflare Workers. Setiap hasil prediksi tercatat otomatis di basis data relasional 3NF (Cloudflare D1), dilengkapi cache Redis dan dokumentasi OpenAPI 3.1.",
         actionLabel: "Buka Dokumentasi Swagger API",
         href: "https://api.suva.web.id/docs",
         external: true,
       },
       {
         code: "03",
-        scope: "frontend/",
-        title: "Antarmuka Web Dwibahasa & Pengujian Otomatis (React)",
+        scope: "Antarmuka Pengguna",
+        title: "Aplikasi Web Interaktif Dwibahasa (ID & EN)",
         summary:
-          "Aplikasi React 19 + TypeScript + Tailwind CSS dengan prediksi tunggal, komparasi 3 model paralel, skrining massal CSV (maks 100 baris, pembersihan UTF-8 BOM), riwayat audit, tooltip adaptif pemula-ahli, tema terang/gelap, serta QA Vitest dan Playwright.",
+          "Menyediakan simulasi prediksi tunggal, perbandingan 3 model paralel, skrining massal unggah CSV hingga 100 baris, riwayat audit, grafik eksplorasi interaktif, panduan istilah pemula hingga ahli, serta mode terang dan gelap yang responsif di desktop maupun ponsel.",
         actionLabel: "Coba Skrining Batch CSV",
         href: "/batch",
       },

@@ -41,6 +41,11 @@ describe("TeamPage", () => {
       "https://api.suva.web.id/docs",
     );
 
+    expect(screen.getByText("Pemodelan Data")).toBeInTheDocument();
+    expect(screen.getByText("Layanan API & Basis Data")).toBeInTheDocument();
+    expect(screen.getByText("Antarmuka Pengguna")).toBeInTheDocument();
+    expect(screen.queryByText("ml-notebooks/")).not.toBeInTheDocument();
+
     expect(screen.getByText("Business Understanding")).toBeInTheDocument();
     expect(screen.getByText("Deployment")).toBeInTheDocument();
   });

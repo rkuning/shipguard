@@ -183,15 +183,18 @@ export function TeamPage() {
                 key={pillar.code}
                 className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 items-start"
               >
-                <div className="lg:col-span-3 flex items-center gap-3 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--muted)] text-[var(--primary)]">
-                    <Icon size={18} weight="bold" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-mono-data text-xs font-bold text-[var(--muted-foreground)]">
+                <div className="lg:col-span-3 flex items-start gap-3 min-w-0">
+                  <Icon
+                    size={20}
+                    weight="bold"
+                    className="mt-0.5 shrink-0 text-[var(--primary)]"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 space-y-0.5">
+                    <p className="font-mono-data text-[11px] font-semibold text-[var(--muted-foreground)]">
                       {pillar.code}
                     </p>
-                    <p className="font-mono text-xs font-bold text-[var(--foreground)] truncate">
+                    <p className="text-sm font-bold leading-snug text-[var(--foreground)]">
                       {pillar.scope}
                     </p>
                   </div>

@@ -55,6 +55,22 @@ def test_openapi_endpoint_matches_yaml_contract(client: FlaskClient) -> None:
     assert served == yaml_doc
 
 
+def test_root_index_and_swagger_ui_docs(client: FlaskClient) -> None:
+    root = client.get("/")
+    assert root.status_code == 200
+    body = root.get_json()
+    assert body["docs"] == "/docs"
+    assert body["openapi"] == "/openapi.json"
+    assert body["health"] == "/health"
+
+    docs = client.get("/docs")
+    assert docs.status_code == 200
+    assert "text/html" in docs.content_type
+    html = docs.get_data(as_text=True)
+    assert "swagger-ui-dist@5.18.2" in html
+    assert 'url: "/openapi.json"' in html
+
+
 def test_workers_bundled_json_matches_source_artifacts() -> None:
     bundled_dir = BACKEND_DIR / "src" / "shipguard" / "data"
     expected_pairs = [

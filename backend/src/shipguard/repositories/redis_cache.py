@@ -38,7 +38,10 @@ def _default_http_transport(url: str, headers: dict[str, str], payload: Any, tim
         import js  # type: ignore[import-not-found]
         from pyodide.ffi import run_sync, to_js  # type: ignore[import-not-found]
 
-        opts = to_js({"method": "POST", "headers": headers, "body": body.decode("utf-8")})
+        opts = to_js(
+            {"method": "POST", "headers": headers, "body": body.decode("utf-8")},
+            dict_converter=js.Object.fromEntries,
+        )
         response = run_sync(js.fetch(url, opts))
         if int(response.status) >= 400:
             raise RuntimeError(f"Upstash HTTP {response.status}")

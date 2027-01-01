@@ -9,7 +9,12 @@ from typing import Any
 
 REDIS_PREFIX_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{1,31}$")
 DEFAULT_CORS_ORIGINS: tuple[str, ...] = ("http://localhost:5173",)
+PACKAGE_DATA_DIR = Path(__file__).resolve().parent / "data"
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _resolve_dir(primary: Path, fallback: Path) -> Path:
+    return primary if primary.is_dir() else fallback
 
 
 def validate_redis_prefix(prefix: str) -> str:
@@ -71,7 +76,7 @@ class Settings:
             upstash_redis_rest_url=url,
             upstash_redis_rest_token=token,
             sqlite_db_path=sqlite_path,
-            artifacts_dir=BACKEND_ROOT / "artifacts",
+            artifacts_dir=_resolve_dir(BACKEND_ROOT / "artifacts", PACKAGE_DATA_DIR),
             migrations_dir=BACKEND_ROOT / "migrations",
-            openapi_dir=BACKEND_ROOT / "openapi",
+            openapi_dir=_resolve_dir(BACKEND_ROOT / "openapi", PACKAGE_DATA_DIR),
         )

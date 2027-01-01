@@ -55,6 +55,18 @@ def test_openapi_endpoint_matches_yaml_contract(client: FlaskClient) -> None:
     assert served == yaml_doc
 
 
+def test_workers_bundled_json_matches_source_artifacts() -> None:
+    bundled_dir = BACKEND_DIR / "src" / "shipguard" / "data"
+    expected_pairs = [
+        (BACKEND_DIR / "artifacts" / "eda_summary.json", bundled_dir / "eda_summary.json"),
+        (BACKEND_DIR / "artifacts" / "model_evaluation.json", bundled_dir / "model_evaluation.json"),
+        (BACKEND_DIR / "artifacts" / "inference_models.json", bundled_dir / "inference_models.json"),
+        (BACKEND_DIR / "openapi" / "openapi.json", bundled_dir / "openapi.json"),
+    ]
+    for source_path, bundled_path in expected_pairs:
+        assert bundled_path.read_bytes() == source_path.read_bytes(), f"Out of sync: {bundled_path.name}"
+
+
 def test_eda_and_evaluation_endpoints(client: FlaskClient) -> None:
     eda_resp = client.get("/api/eda")
     assert eda_resp.status_code == 200

@@ -1,0 +1,568 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2027-01-01T09:30:34Z",
+  "dataset": {
+    "name": "E-Commerce Shipping Data (Customer Analytics)",
+    "source": "Kaggle (prachi13/customer-analytics)",
+    "sha256": "dcdc3fd8f0507ec400174ef70d88d634321cc2ce8f4ea11bf4e8c847fdd325b3",
+    "total_rows": 10999,
+    "total_columns": 12,
+    "predictor_count": 10,
+    "missing_values": 0,
+    "duplicate_rows_excluding_id": 0,
+    "target_column": "Reached.on.Time_Y.N",
+    "target_semantics": {
+      "1": "Terlambat",
+      "0": "Tepat Waktu"
+    }
+  },
+  "target_distribution": {
+    "terlambat": {
+      "code": 1,
+      "label": "Terlambat",
+      "count": 6563,
+      "pct": 59.67
+    },
+    "tepat_waktu": {
+      "code": 0,
+      "label": "Tepat Waktu",
+      "count": 4436,
+      "pct": 40.33
+    }
+  },
+  "measurement_scales": [
+    {
+      "column": "ID",
+      "scale": "Nominal",
+      "role": "ID (Dihapus)",
+      "description": "Nomor urut transaksi (1-10.999), dihapus sebelum pelatihan"
+    },
+    {
+      "column": "Warehouse_block",
+      "scale": "Nominal",
+      "role": "Fitur",
+      "description": "Blok gudang asal paket (A, B, C, D, F)"
+    },
+    {
+      "column": "Mode_of_Shipment",
+      "scale": "Nominal",
+      "role": "Fitur",
+      "description": "Moda pengiriman (Flight, Road, Ship)"
+    },
+    {
+      "column": "Customer_care_calls",
+      "scale": "Rasio",
+      "role": "Fitur",
+      "description": "Jumlah panggilan pelanggan ke layanan dukungan"
+    },
+    {
+      "column": "Customer_rating",
+      "scale": "Ordinal",
+      "role": "Fitur",
+      "description": "Penilaian pelanggan terhadap layanan (skala 1-5)"
+    },
+    {
+      "column": "Cost_of_the_Product",
+      "scale": "Rasio",
+      "role": "Fitur",
+      "description": "Harga produk dalam USD"
+    },
+    {
+      "column": "Prior_purchases",
+      "scale": "Rasio",
+      "role": "Fitur",
+      "description": "Jumlah transaksi pelanggan sebelumnya"
+    },
+    {
+      "column": "Product_importance",
+      "scale": "Ordinal",
+      "role": "Fitur",
+      "description": "Tingkat prioritas produk (low, medium, high)"
+    },
+    {
+      "column": "Gender",
+      "scale": "Nominal",
+      "role": "Fitur",
+      "description": "Jenis kelamin pelanggan (F, M)"
+    },
+    {
+      "column": "Discount_offered",
+      "scale": "Rasio",
+      "role": "Fitur",
+      "description": "Persentase/nilai diskon yang diberikan pada pesanan"
+    },
+    {
+      "column": "Weight_in_gms",
+      "scale": "Rasio",
+      "role": "Fitur",
+      "description": "Berat paket dalam satuan gram"
+    },
+    {
+      "column": "Reached.on.Time_Y.N",
+      "scale": "Nominal",
+      "role": "Target",
+      "description": "Label biner target (1 = Terlambat, 0 = Tepat Waktu)"
+    }
+  ],
+  "numeric_summary": [
+    {
+      "feature": "Customer_care_calls",
+      "unit": "panggilan",
+      "min": 2.0,
+      "q1": 3.0,
+      "median": 4.0,
+      "q3": 5.0,
+      "max": 7.0,
+      "mean": 4.05,
+      "std": 1.14,
+      "iqr": 2.0,
+      "outlier_count_iqr": 0
+    },
+    {
+      "feature": "Customer_rating",
+      "unit": "skala 1-5",
+      "min": 1.0,
+      "q1": 2.0,
+      "median": 3.0,
+      "q3": 4.0,
+      "max": 5.0,
+      "mean": 2.99,
+      "std": 1.41,
+      "iqr": 2.0,
+      "outlier_count_iqr": 0
+    },
+    {
+      "feature": "Cost_of_the_Product",
+      "unit": "USD",
+      "min": 96.0,
+      "q1": 169.0,
+      "median": 214.0,
+      "q3": 251.0,
+      "max": 310.0,
+      "mean": 210.2,
+      "std": 48.06,
+      "iqr": 82.0,
+      "outlier_count_iqr": 0
+    },
+    {
+      "feature": "Prior_purchases",
+      "unit": "transaksi",
+      "min": 2.0,
+      "q1": 3.0,
+      "median": 3.0,
+      "q3": 4.0,
+      "max": 10.0,
+      "mean": 3.57,
+      "std": 1.52,
+      "iqr": 1.0,
+      "outlier_count_iqr": 1003
+    },
+    {
+      "feature": "Discount_offered",
+      "unit": "%",
+      "min": 1.0,
+      "q1": 4.0,
+      "median": 7.0,
+      "q3": 10.0,
+      "max": 65.0,
+      "mean": 13.37,
+      "std": 16.21,
+      "iqr": 6.0,
+      "outlier_count_iqr": 2209
+    },
+    {
+      "feature": "Weight_in_gms",
+      "unit": "gram",
+      "min": 1001.0,
+      "q1": 1839.5,
+      "median": 4149.0,
+      "q3": 5050.0,
+      "max": 7846.0,
+      "mean": 3634.02,
+      "std": 1635.38,
+      "iqr": 3210.5,
+      "outlier_count_iqr": 0
+    }
+  ],
+  "breakdowns": {
+    "by_mode_of_shipment": [
+      {
+        "category": "Flight",
+        "total": 1777,
+        "delayed": 1069,
+        "on_time": 708,
+        "delay_rate_pct": 60.16
+      },
+      {
+        "category": "Road",
+        "total": 1760,
+        "delayed": 1035,
+        "on_time": 725,
+        "delay_rate_pct": 58.81
+      },
+      {
+        "category": "Ship",
+        "total": 7462,
+        "delayed": 4459,
+        "on_time": 3003,
+        "delay_rate_pct": 59.76
+      }
+    ],
+    "by_warehouse_block": [
+      {
+        "category": "A",
+        "total": 1833,
+        "delayed": 1075,
+        "on_time": 758,
+        "delay_rate_pct": 58.65
+      },
+      {
+        "category": "B",
+        "total": 1833,
+        "delayed": 1104,
+        "on_time": 729,
+        "delay_rate_pct": 60.23
+      },
+      {
+        "category": "C",
+        "total": 1833,
+        "delayed": 1094,
+        "on_time": 739,
+        "delay_rate_pct": 59.68
+      },
+      {
+        "category": "D",
+        "total": 1834,
+        "delayed": 1096,
+        "on_time": 738,
+        "delay_rate_pct": 59.76
+      },
+      {
+        "category": "F",
+        "total": 3666,
+        "delayed": 2194,
+        "on_time": 1472,
+        "delay_rate_pct": 59.85
+      }
+    ],
+    "by_product_importance": [
+      {
+        "category": "low",
+        "total": 5297,
+        "delayed": 3140,
+        "on_time": 2157,
+        "delay_rate_pct": 59.28
+      },
+      {
+        "category": "medium",
+        "total": 4754,
+        "delayed": 2807,
+        "on_time": 1947,
+        "delay_rate_pct": 59.05
+      },
+      {
+        "category": "high",
+        "total": 948,
+        "delayed": 616,
+        "on_time": 332,
+        "delay_rate_pct": 64.98
+      }
+    ],
+    "by_customer_care_calls": [
+      {
+        "category": "2",
+        "total": 638,
+        "delayed": 416,
+        "on_time": 222,
+        "delay_rate_pct": 65.2
+      },
+      {
+        "category": "3",
+        "total": 3217,
+        "delayed": 2011,
+        "on_time": 1206,
+        "delay_rate_pct": 62.51
+      },
+      {
+        "category": "4",
+        "total": 3557,
+        "delayed": 2126,
+        "on_time": 1431,
+        "delay_rate_pct": 59.77
+      },
+      {
+        "category": "5",
+        "total": 2328,
+        "delayed": 1360,
+        "on_time": 968,
+        "delay_rate_pct": 58.42
+      },
+      {
+        "category": "6",
+        "total": 1013,
+        "delayed": 523,
+        "on_time": 490,
+        "delay_rate_pct": 51.63
+      },
+      {
+        "category": "7",
+        "total": 246,
+        "delayed": 127,
+        "on_time": 119,
+        "delay_rate_pct": 51.63
+      }
+    ],
+    "by_discount_bin": [
+      {
+        "bin": "1-5",
+        "total": 4157,
+        "delayed": 1971,
+        "on_time": 2186,
+        "delay_rate_pct": 47.41
+      },
+      {
+        "bin": "6-10",
+        "total": 4195,
+        "delayed": 1945,
+        "on_time": 2250,
+        "delay_rate_pct": 46.36
+      },
+      {
+        "bin": "11-20",
+        "total": 496,
+        "delayed": 496,
+        "on_time": 0,
+        "delay_rate_pct": 100.0
+      },
+      {
+        "bin": "21-40",
+        "total": 911,
+        "delayed": 911,
+        "on_time": 0,
+        "delay_rate_pct": 100.0
+      },
+      {
+        "bin": "41-65",
+        "total": 1240,
+        "delayed": 1240,
+        "on_time": 0,
+        "delay_rate_pct": 100.0
+      }
+    ],
+    "by_weight_bin": [
+      {
+        "bin": "1000-1999",
+        "total": 3241,
+        "delayed": 2197,
+        "on_time": 1044,
+        "delay_rate_pct": 67.79
+      },
+      {
+        "bin": "2000-2999",
+        "total": 903,
+        "delayed": 901,
+        "on_time": 2,
+        "delay_rate_pct": 99.78
+      },
+      {
+        "bin": "3000-3999",
+        "total": 887,
+        "delayed": 887,
+        "on_time": 0,
+        "delay_rate_pct": 100.0
+      },
+      {
+        "bin": "4000-4999",
+        "total": 3074,
+        "delayed": 1343,
+        "on_time": 1731,
+        "delay_rate_pct": 43.69
+      },
+      {
+        "bin": "5000-5999",
+        "total": 2883,
+        "delayed": 1225,
+        "on_time": 1658,
+        "delay_rate_pct": 42.49
+      },
+      {
+        "bin": "6000+",
+        "total": 11,
+        "delayed": 10,
+        "on_time": 1,
+        "delay_rate_pct": 90.91
+      }
+    ]
+  },
+  "correlations": {
+    "columns": [
+      "Customer_care_calls",
+      "Customer_rating",
+      "Cost_of_the_Product",
+      "Prior_purchases",
+      "Discount_offered",
+      "Weight_in_gms",
+      "Product_importance_ord",
+      "Gender_bin",
+      "Reached.on.Time_Y.N"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.0122,
+        0.3232,
+        0.1808,
+        -0.1308,
+        -0.2766,
+        -0.0581,
+        0.0025,
+        -0.0671
+      ],
+      [
+        0.0122,
+        1.0,
+        0.0093,
+        0.0132,
+        -0.0031,
+        -0.0019,
+        0.004,
+        0.0028,
+        0.0131
+      ],
+      [
+        0.3232,
+        0.0093,
+        1.0,
+        0.1237,
+        -0.1383,
+        -0.1326,
+        -0.0468,
+        0.0198,
+        -0.0736
+      ],
+      [
+        0.1808,
+        0.0132,
+        0.1237,
+        1.0,
+        -0.0828,
+        -0.1682,
+        0.0273,
+        -0.0094,
+        -0.0555
+      ],
+      [
+        -0.1308,
+        -0.0031,
+        -0.1383,
+        -0.0828,
+        1.0,
+        -0.3761,
+        0.026,
+        -0.0118,
+        0.3971
+      ],
+      [
+        -0.2766,
+        -0.0019,
+        -0.1326,
+        -0.1682,
+        -0.3761,
+        1.0,
+        0.0932,
+        0.0036,
+        -0.2688
+      ],
+      [
+        -0.0581,
+        0.004,
+        -0.0468,
+        0.0273,
+        0.026,
+        0.0932,
+        1.0,
+        -0.003,
+        0.0205
+      ],
+      [
+        0.0025,
+        0.0028,
+        0.0198,
+        -0.0094,
+        -0.0118,
+        0.0036,
+        -0.003,
+        1.0,
+        0.0047
+      ],
+      [
+        -0.0671,
+        0.0131,
+        -0.0736,
+        -0.0555,
+        0.3971,
+        -0.2688,
+        0.0205,
+        0.0047,
+        1.0
+      ]
+    ],
+    "target_correlations": [
+      {
+        "feature": "Discount_offered",
+        "pearson_r": 0.3971,
+        "p_value": 0.0,
+        "significant_alpha_0_05": true
+      },
+      {
+        "feature": "Weight_in_gms",
+        "pearson_r": -0.2688,
+        "p_value": 0.0,
+        "significant_alpha_0_05": true
+      },
+      {
+        "feature": "Cost_of_the_Product",
+        "pearson_r": -0.0736,
+        "p_value": 0.0,
+        "significant_alpha_0_05": true
+      },
+      {
+        "feature": "Customer_care_calls",
+        "pearson_r": -0.0671,
+        "p_value": 0.0,
+        "significant_alpha_0_05": true
+      },
+      {
+        "feature": "Prior_purchases",
+        "pearson_r": -0.0555,
+        "p_value": 0.0,
+        "significant_alpha_0_05": true
+      },
+      {
+        "feature": "Product_importance_ord",
+        "pearson_r": 0.0205,
+        "p_value": 0.031423,
+        "significant_alpha_0_05": true
+      },
+      {
+        "feature": "Customer_rating",
+        "pearson_r": 0.0131,
+        "p_value": 0.168905,
+        "significant_alpha_0_05": false
+      },
+      {
+        "feature": "Gender_bin",
+        "pearson_r": 0.0047,
+        "p_value": 0.622933,
+        "significant_alpha_0_05": false
+      }
+    ],
+    "causality_note": "Korelasi Pearson menunjukkan kekuatan asosiasi statistik linear, bukan otomatis membuktikan hubungan sebab-akibat tunggal."
+  },
+  "key_findings": [
+    "Pesanan dengan Discount_offered > 10 (n=2,647) mencatat tingkat keterlambatan 100.00%, jauh lebih tinggi dibanding diskon <= 10 (46.89%).",
+    "Berat paket menunjukkan pola non-linear: rentang 2.000-3.999 gram (n=1,790) memiliki tingkat keterlambatan 99.89%, sedangkan 4.000-5.999 gram turun ke 43.11%.",
+    "Tingkat keterlambatan antar blok gudang (58.65%-60.23%) dan moda pengiriman (58.81%-60.16%) relatif merata.",
+    "Produk berprioritas high mencatat keterlambatan lebih tinggi (64.98%) dibanding low (59.28%) dan medium (59.05%)."
+  ]
+}

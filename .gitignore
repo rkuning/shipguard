@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 
 # Local SQLite Databases
 *.db
@@ -26,7 +28,9 @@ npm-debug.log*
 
 # Python (backend & ml-notebooks)
 .venv/
+.venv-workers/
 venv/
+python_modules/
 __pycache__/
 *.py[cod]
 *$py.class

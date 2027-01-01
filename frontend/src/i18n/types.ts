@@ -77,6 +77,11 @@ export interface TranslationDictionary {
     compareConsensusSplit: string;
     compareSplitHint: string;
     driversHeading: string;
+    driverInfoTag: string;
+    oodHeading: string;
+    oodIntro: string;
+    oodTrainRangeLabel: string;
+    oodFooterNote: string;
     resultEmptyTitle: string;
     resultEmptyBody: string;
     verdictLabel: string;

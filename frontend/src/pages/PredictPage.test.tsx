@@ -134,6 +134,38 @@ describe("PredictPage", () => {
     expect(screen.getByText(/Model Klasifikasi/i)).toBeInTheDocument();
   });
 
+  it("shows Out-of-Distribution warning when inputs exceed Train.csv bounds", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          ...MOCK_DELAYED_RESPONSE,
+          prediction_code: 0,
+          prediction_label: "Diprediksi Tepat Waktu",
+          probability: { terlambat: 0.4591, tepat_waktu: 0.5409 },
+          risk_level: "Rendah",
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      ),
+    );
+
+    const user = userEvent.setup();
+    renderWithProviders(<PredictPage />);
+
+    const weightInput = screen.getByLabelText(/Berat Paket/i);
+    const priorInput = screen.getByLabelText(/Jumlah Transaksi Sebelumnya/i);
+    await user.clear(weightInput);
+    await user.type(weightInput, "8000");
+    await user.clear(priorInput);
+    await user.type(priorInput, "77");
+    await user.click(screen.getByRole("button", { name: /Hitung Risiko Pengiriman/i }));
+
+    const oodBox = await screen.findByTestId("ood-warning-box");
+    expect(oodBox).toHaveTextContent(/Out-of-Distribution/i);
+    expect(oodBox).toHaveTextContent(/8\.000 g/);
+    expect(oodBox).toHaveTextContent(/2-10/);
+    expect(screen.getByTestId("drivers-box")).toHaveTextContent(/Info Model/i);
+  });
+
   it("renders accessible ErrorState on 429 rate limit and retries cleanly", async () => {
     const fetchSpy = vi
       .spyOn(globalThis, "fetch")

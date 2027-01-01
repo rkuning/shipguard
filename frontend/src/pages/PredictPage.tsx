@@ -36,7 +36,7 @@ import type {
   ShipmentFeatures,
   WarehouseBlock,
 } from "@/types/api";
-import { analyzeShipmentDrivers } from "@/utils/drivers";
+import { analyzeShipmentDrivers, detectOutOfDistribution } from "@/utils/drivers";
 import { formatApiError } from "@/utils/localize";
 import { SHIPMENT_PRESETS } from "@/utils/presets";
 import type { ShipmentPreset } from "@/utils/presets";
@@ -220,6 +220,7 @@ export function PredictPage() {
   const result = mutation.data;
   const isDelayed = result?.prediction_code === 1;
   const drivers = submittedFeatures ? analyzeShipmentDrivers(submittedFeatures, lang) : [];
+  const oodWarnings = submittedFeatures ? detectOutOfDistribution(submittedFeatures, lang) : [];
   const compareResults = compareMutation.data;
   const compareUnanimous =
     compareResults && compareResults.length > 0
@@ -511,6 +512,38 @@ export function PredictPage() {
             />
           ) : null}
 
+          {(result || compareResults) && oodWarnings.length > 0 ? (
+            <div
+              data-testid="ood-warning-box"
+              role="status"
+              className="space-y-2 rounded-[4px] border border-[var(--risk-med)] bg-[var(--risk-med-bg)] p-3.5 text-xs"
+            >
+              <div className="flex items-start gap-2 font-bold text-[var(--risk-med)]">
+                <WarningCircle
+                  size={16}
+                  weight="bold"
+                  className="mt-0.5 shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{t.predict.oodHeading}</span>
+              </div>
+              <p className="leading-relaxed text-[var(--foreground)]">{t.predict.oodIntro}</p>
+              <ul className="space-y-1 font-mono text-[11px] text-[var(--foreground)]">
+                {oodWarnings.map((item) => (
+                  <li key={item.field} className="flex flex-wrap items-center justify-between gap-1">
+                    <span className="font-sans font-semibold">{item.label}</span>
+                    <span>
+                      {item.valueText} ({t.predict.oodTrainRangeLabel}: {item.rangeText})
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                {t.predict.oodFooterNote}
+              </p>
+            </div>
+          ) : null}
+
           {result ? (
             <Card variant="framed" aria-live="polite">
               <CardHeader className="space-y-3">
@@ -607,7 +640,9 @@ export function PredictPage() {
                                 ? t.common.riskLevels.Tinggi
                                 : item.tone === "med"
                                   ? t.common.riskLevels.Sedang
-                                  : t.common.riskLevels.Rendah}
+                                  : item.tone === "low"
+                                    ? t.common.riskLevels.Rendah
+                                    : t.predict.driverInfoTag}
                             </Badge>
                           </div>
                           <p className="text-[11px] leading-snug text-[var(--muted-foreground)]">

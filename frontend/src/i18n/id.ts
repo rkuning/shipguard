@@ -68,15 +68,15 @@ export const id = {
     fields: {
       Discount_offered: {
         label: "Diskon Diberikan (%)",
-        hint: "Rentang 0 sampai 100. Diskon di atas 10% punya catatan terlambat tinggi.",
+        hint: "Data latih: 1-65% (batas form 0-100). Diskon di atas 10% punya catatan terlambat 100%.",
       },
       Weight_in_gms: {
         label: "Berat Paket (gram)",
-        hint: "Rentang 1 sampai 50.000 gram. Zona 2.000-3.999 g paling sering terlambat.",
+        hint: "Data latih: 1.001-7.846 g. Zona 2.000-3.999 g paling rawan; zona aman dimulai di atas 4.100 g.",
       },
       Cost_of_the_Product: {
         label: "Harga Produk (USD)",
-        hint: "Rentang 1 sampai 10.000 USD.",
+        hint: "Data latih: 96-310 USD (batas form 1-10.000 USD).",
       },
       Product_importance: {
         label: "Prioritas Produk",
@@ -92,7 +92,7 @@ export const id = {
       },
       Customer_care_calls: {
         label: "Jumlah Panggilan CS",
-        hint: "Bilangan bulat 1 sampai 15 panggilan terkait pesanan.",
+        hint: "Data latih: 2-7 panggilan (batas form 1-15).",
       },
       Customer_rating: {
         label: "Rating Pelanggan (1-5)",
@@ -100,7 +100,7 @@ export const id = {
       },
       Prior_purchases: {
         label: "Jumlah Transaksi Sebelumnya",
-        hint: "Bilangan bulat 0 sampai 100 pesanan terdahulu.",
+        hint: "Data latih: 2-10 pesanan terdahulu (batas form 0-100).",
       },
       Gender: {
         label: "Jenis Kelamin Pelanggan",
@@ -126,6 +126,13 @@ export const id = {
     compareSplitHint:
       "Naive Bayes cenderung sangat konservatif (Precision 99,27%, Recall 41,20%), sedangkan Random Forest menyeimbangkan deteksi keterlambatan.",
     driversHeading: "Faktor Pemicu Paket Ini",
+    driverInfoTag: "Info Model",
+    oodHeading: "Input di Luar Rentang Data Latih (Out-of-Distribution)",
+    oodIntro:
+      "Atribut berikut berada di luar sebaran 10.999 transaksi historis yang dipakai melatih model:",
+    oodTrainRangeLabel: "data latih",
+    oodFooterNote:
+      "Model pohon (Random Forest & Decision Tree) tidak mengekstrapolasi nilai ekstrem dan memetakannya ke cabang tepi terdekat (split berat maks 5.982,5 g). Interpretasikan prediksi ini dengan hati-hati.",
     resultEmptyTitle: "Belum ada hasil simulasi",
     resultEmptyBody:
       "Pilih salah satu skenario contoh di atas atau isi 10 atribut pesanan, lalu tekan tombol Hitung Risiko Pengiriman.",

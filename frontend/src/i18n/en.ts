@@ -68,15 +68,15 @@ export const en = {
     fields: {
       Discount_offered: {
         label: "Discount Offered (%)",
-        hint: "Range 0 to 100. Discounts above 10% carry a 100% historical delay rate.",
+        hint: "Training range: 1-65% (form cap 0-100). Discounts above 10% carry a 100% historical delay rate.",
       },
       Weight_in_gms: {
         label: "Parcel Weight (grams)",
-        hint: "Range 1 to 50,000 grams. The 2,000-3,999 g band shows the highest delay rate.",
+        hint: "Training range: 1,001-7,846 g. The 2,000-3,999 g band is highest risk; the safer band begins above 4,100 g.",
       },
       Cost_of_the_Product: {
         label: "Product Cost (USD)",
-        hint: "Range 1 to 10,000 USD.",
+        hint: "Training range: 96-310 USD (form cap 1-10,000 USD).",
       },
       Product_importance: {
         label: "Product Importance",
@@ -92,7 +92,7 @@ export const en = {
       },
       Customer_care_calls: {
         label: "Customer Care Calls",
-        hint: "Whole number from 1 to 15 support inquiries.",
+        hint: "Training range: 2-7 inquiries (form cap 1-15).",
       },
       Customer_rating: {
         label: "Customer Rating (1-5)",
@@ -100,7 +100,7 @@ export const en = {
       },
       Prior_purchases: {
         label: "Prior Purchases",
-        hint: "Whole number from 0 to 100 past orders.",
+        hint: "Training range: 2-10 past orders (form cap 0-100).",
       },
       Gender: {
         label: "Customer Gender",
@@ -126,6 +126,13 @@ export const en = {
     compareSplitHint:
       "Naive Bayes flags conservatively (99.27% Precision, 41.20% Recall), while Random Forest balances delay capture with alarm accuracy.",
     driversHeading: "Key Drivers for This Order",
+    driverInfoTag: "Model Note",
+    oodHeading: "Input Outside Training Range (Out-of-Distribution)",
+    oodIntro:
+      "These fields fall outside the 10,999 historical shipments used to train the models:",
+    oodTrainRangeLabel: "training range",
+    oodFooterNote:
+      "Tree models (Random Forest & Decision Tree) do not extrapolate beyond their outermost splits (max weight split 5,982.5 g) and route extreme inputs to the nearest edge leaf. Interpret this prediction with caution.",
     resultEmptyTitle: "No prediction run yet",
     resultEmptyBody:
       "Pick one empirical preset above or fill the 10 shipment attributes, then press Predict Delivery Risk.",

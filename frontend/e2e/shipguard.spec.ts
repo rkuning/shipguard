@@ -89,6 +89,16 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await expect(comparePanel).toContainText("Decision Tree (CART)");
     await expect(comparePanel).toContainText("Gaussian Naive Bayes");
 
+    // Out-of-Distribution inputs (>7,846 g weight, >10 prior purchases) must surface explicit OOD notice.
+    await page.locator("#field-discount").fill("1");
+    await page.locator("#field-weight").fill("8000");
+    await page.locator("#field-prior").fill("77");
+    await page.getByRole("button", { name: "Hitung Risiko Pengiriman" }).click();
+    const oodBox = page.getByTestId("ood-warning-box");
+    await expect(oodBox).toBeVisible();
+    await expect(oodBox).toContainText("Out-of-Distribution");
+    await expect(oodBox).toContainText("1.001-7.846 g");
+
     // Client-side Zod validation must block invalid input without calling the backend.
     let predictCallsDuringInvalid = 0;
     const onRequest = (req: { url: () => string; method: () => string }) => {

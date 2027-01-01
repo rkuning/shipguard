@@ -20,9 +20,16 @@ import { useModelEvaluationQuery } from "@/hooks/useShipGuardQueries";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { EvaluatedModelEntry, EvaluatedModelKey } from "@/types/api";
 import { formatApiError } from "@/utils/localize";
+import {
+  localizeBayesExplanation,
+  localizeEdgeNote,
+  localizeModelFamily,
+  localizeSelectionRationale,
+  localizeSplitStrategy,
+} from "@/utils/localizeApi";
 
 export function EvaluationPage() {
-  const { t, formatNumber, formatPercent } = useLanguage();
+  const { lang, t, formatNumber, formatPercent } = useLanguage();
   const query = useModelEvaluationQuery();
   const [selectedCmKey, setSelectedCmKey] = useState<EvaluatedModelKey | null>(null);
   const [oofIndex, setOofIndex] = useState<number | null>(null);
@@ -35,7 +42,9 @@ export function EvaluationPage() {
         cell: ({ row }) => (
           <div className="space-y-0.5">
             <p className="text-xs font-bold text-[var(--foreground)]">{row.original.name}</p>
-            <p className="text-[11px] text-[var(--muted-foreground)]">{row.original.family}</p>
+            <p className="text-[11px] text-[var(--muted-foreground)]">
+              {localizeModelFamily(row.original.family, lang)}
+            </p>
           </div>
         ),
       },
@@ -112,7 +121,7 @@ export function EvaluationPage() {
         ),
       },
     ],
-    [t, formatPercent],
+    [lang, t, formatPercent],
   );
 
   if (query.isPending) {
@@ -176,15 +185,16 @@ export function EvaluationPage() {
           </CardHeader>
           <CardContent className="space-y-3 text-xs">
             <p className="leading-relaxed text-[var(--foreground)]">
-              {evalData.selection_rationale}
+              {localizeSelectionRationale(evalData, lang)}
             </p>
             <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3 space-y-1">
               <p className="font-bold text-[var(--foreground)]">
                 <TermLabel term="stratified_cv">{t.evaluation.splitSummaryLabel}</TermLabel>
               </p>
               <p className="font-mono-data text-[var(--muted-foreground)]">
-                {evalData.split.strategy} | Train {formatNumber(evalData.split.train_rows, 0)} |
-                Test {formatNumber(evalData.split.test_rows, 0)} | {evalData.split.cv_folds}-Fold CV
+                {localizeSplitStrategy(evalData.split.strategy, lang)} | Train{" "}
+                {formatNumber(evalData.split.train_rows, 0)} | Test{" "}
+                {formatNumber(evalData.split.test_rows, 0)} | {evalData.split.cv_folds}-Fold CV
               </p>
             </div>
           </CardContent>
@@ -219,7 +229,7 @@ export function EvaluationPage() {
             </div>
           </div>
           <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
-            {bayes.explanation}
+            {localizeBayesExplanation(bayes, lang)}
           </p>
         </div>
       </div>
@@ -239,7 +249,7 @@ export function EvaluationPage() {
             <Info size={16} weight="bold" className="mt-0.5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
             <div className="space-y-0.5">
               <p className="font-bold">{t.evaluation.knnLimitHeading}</p>
-              <p className="text-[var(--muted-foreground)]">{knnEntry.edge_note}</p>
+              <p className="text-[var(--muted-foreground)]">{localizeEdgeNote(knnEntry, lang)}</p>
             </div>
           </div>
         ) : null}

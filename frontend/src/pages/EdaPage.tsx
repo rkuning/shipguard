@@ -17,6 +17,11 @@ import { useEdaQuery } from "@/hooks/useShipGuardQueries";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { EdaCategoryBreakdown } from "@/types/api";
 import { formatApiError } from "@/utils/localize";
+import {
+  localizeCausalityNote,
+  localizeKeyFindings,
+  localizeMeasurementScale,
+} from "@/utils/localizeApi";
 
 type BreakdownTab = "mode" | "warehouse" | "priority" | "calls";
 
@@ -31,7 +36,7 @@ function toChartData(items: EdaCategoryBreakdown[]): DelayRateDatum[] {
 }
 
 export function EdaPage() {
-  const { t, formatNumber, formatPercent } = useLanguage();
+  const { lang, t, formatNumber, formatPercent } = useLanguage();
   const query = useEdaQuery();
   const [activeTab, setActiveTab] = useState<BreakdownTab>("mode");
 
@@ -61,6 +66,9 @@ export function EdaPage() {
   }
 
   const eda = query.data;
+  const localizedFindings = localizeKeyFindings(eda, lang);
+  const localizedScales = eda.measurement_scales.map((item) => localizeMeasurementScale(item, lang));
+  const localizedCausality = localizeCausalityNote(eda.correlations.causality_note, lang);
   const tabBreakdownMap: Record<BreakdownTab, DelayRateDatum[]> = {
     mode: toChartData(eda.breakdowns.by_mode_of_shipment),
     warehouse: toChartData(eda.breakdowns.by_warehouse_block),
@@ -142,7 +150,7 @@ export function EdaPage() {
       <section className="space-y-3">
         <h2 className="text-base font-bold text-[var(--foreground)]">{t.eda.findingsHeading}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {eda.key_findings.map((finding, idx) => (
+          {localizedFindings.map((finding, idx) => (
             <div
               key={idx}
               className="flex items-start gap-3 rounded-[4px] border border-[var(--border)] bg-[var(--card)] p-4"
@@ -222,7 +230,7 @@ export function EdaPage() {
                     </tr>
                   </TableHeader>
                   <TableBody>
-                    {eda.measurement_scales.map((item) => (
+                    {localizedScales.map((item) => (
                       <TableRow key={item.column}>
                         <TableCell className="font-mono text-xs font-semibold">
                           {item.column}
@@ -340,7 +348,7 @@ export function EdaPage() {
               </div>
               <div className="flex items-start gap-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3.5 text-xs text-[var(--foreground)]">
                 <Info size={16} weight="bold" className="mt-0.5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
-                <p className="leading-relaxed">{eda.correlations.causality_note}</p>
+                <p className="leading-relaxed">{localizedCausality}</p>
               </div>
             </div>
           </AccordionContent>

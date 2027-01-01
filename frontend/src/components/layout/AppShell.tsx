@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -38,6 +39,12 @@ export function AppShell({ children }: AppShellProps) {
 
   const isRouteActive = (path: string) =>
     path === "/" ? location.pathname === "/" : location.pathname.startsWith(path);
+
+  const activeNav = navItems.find((item) => isRouteActive(item.to)) ?? navItems[0];
+
+  useEffect(() => {
+    document.title = `${activeNav.label} | ${t.meta.appName}`;
+  }, [activeNav.label, t.meta.appName]);
 
   const apiLabel = health.isLoading
     ? t.meta.apiStatusChecking

@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderWithProviders } from "@/test/test-utils";
 import { AppShell } from "./AppShell";
 
@@ -21,6 +21,10 @@ vi.mock("@/hooks/useShipGuardQueries", () => ({
 }));
 
 describe("AppShell navigation, bilingual switch, and theme toggle", () => {
+  afterEach(() => {
+    localStorage.clear();
+  });
+
   it("renders skip link, 5 routes, and bold active state without bottom border", () => {
     renderWithProviders(
       <AppShell>
@@ -28,6 +32,8 @@ describe("AppShell navigation, bilingual switch, and theme toggle", () => {
       </AppShell>,
       { initialRoute: "/eda" },
     );
+
+    expect(document.title).toBe("Eksplorasi | ShipGuard");
 
     expect(screen.getByText("Lompat ke konten utama")).toBeInTheDocument();
     const activeLinks = screen.getAllByRole("link", { name: "Eksplorasi" });
@@ -49,6 +55,7 @@ describe("AppShell navigation, bilingual switch, and theme toggle", () => {
     expect(screen.getAllByRole("link", { name: "Prediksi" }).length).toBeGreaterThanOrEqual(1);
     await user.click(screen.getByRole("button", { name: /ubah bahasa ke english/i }));
     expect(document.documentElement.lang).toBe("en");
+    expect(document.title).toBe("Predict | ShipGuard");
     expect(screen.getAllByRole("link", { name: "Predict" }).length).toBeGreaterThanOrEqual(1);
   });
 });

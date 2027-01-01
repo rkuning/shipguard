@@ -12,7 +12,7 @@ export function renderWithProviders(ui: ReactElement, options: ProviderOptions =
   const { initialRoute = "/", ...renderOptions } = options;
   const queryClient = new QueryClient({
     defaultOptions: {
-      queries: { retry: false },
+      queries: { retry: false, retryDelay: 0 },
       mutations: { retry: false },
     },
   });

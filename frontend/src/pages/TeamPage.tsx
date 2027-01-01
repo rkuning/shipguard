@@ -23,36 +23,20 @@ interface EditorialLinkProps {
 
 function EditorialLink({ href, label, external, fullWidth }: EditorialLinkProps) {
   const classes = cn(
-    "group inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] text-xs sm:text-[13px] font-bold leading-none text-[var(--primary)] no-underline transition-colors hover:text-[var(--foreground)]",
-    fullWidth ? "w-full justify-between" : "justify-start whitespace-nowrap",
-  );
-
-  const labelEl = (
-    <span className="underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors group-hover:decoration-current">
-      {label}
-    </span>
+    "group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[4px] bg-[var(--muted)] px-4 text-xs font-semibold leading-none text-[var(--foreground)] no-underline transition-colors hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]",
+    fullWidth ? "w-full" : "w-auto",
   );
 
   const iconEl = external ? (
-    <ArrowUpRight
-      size={15}
-      weight="bold"
-      className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-      aria-hidden="true"
-    />
+    <ArrowUpRight size={14} weight="bold" className="shrink-0" aria-hidden="true" />
   ) : (
-    <CaretRight
-      size={14}
-      weight="bold"
-      className="shrink-0 transition-transform group-hover:translate-x-0.5"
-      aria-hidden="true"
-    />
+    <CaretRight size={13} weight="bold" className="shrink-0" aria-hidden="true" />
   );
 
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
-        {labelEl}
+        <span>{label}</span>
         {iconEl}
       </a>
     );
@@ -60,7 +44,7 @@ function EditorialLink({ href, label, external, fullWidth }: EditorialLinkProps)
 
   return (
     <Link to={href} className={classes}>
-      {labelEl}
+      <span>{label}</span>
       {iconEl}
     </Link>
   );
@@ -243,16 +227,15 @@ export function TeamPage() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-6 space-y-1.5 min-w-0">
-                  <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">
-                    {pillar.summary}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-3 flex items-center lg:justify-end">
+                <div className="lg:col-span-9 space-y-3 min-w-0">
+                  <div className="space-y-1.5">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--foreground)]">
+                      {pillar.title}
+                    </h3>
+                    <p className="max-w-3xl text-xs sm:text-sm leading-relaxed text-[var(--muted-foreground)]">
+                      {pillar.summary}
+                    </p>
+                  </div>
                   <EditorialLink
                     href={pillar.href}
                     label={pillar.actionLabel}
@@ -317,7 +300,7 @@ export function TeamPage() {
               {t.team.datasetCredit}
             </p>
 
-            <div className="pt-2 border-t border-[var(--border)]">
+            <div className="pt-1">
               <EditorialLink
                 href="https://api.suva.web.id/docs"
                 label={t.team.swaggerLinkLabel}

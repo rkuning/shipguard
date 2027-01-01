@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import {
-  ArrowSquareOut,
+  ArrowUpRight,
+  CaretRight,
   ChartLineUp,
   GraduationCap,
   HardDrives,
@@ -11,6 +12,59 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { cn } from "@/lib/cn";
+
+interface EditorialLinkProps {
+  href: string;
+  label: string;
+  external?: boolean;
+  fullWidth?: boolean;
+}
+
+function EditorialLink({ href, label, external, fullWidth }: EditorialLinkProps) {
+  const classes = cn(
+    "group inline-flex min-h-[44px] items-center gap-1.5 rounded-[4px] text-xs sm:text-[13px] font-bold leading-none text-[var(--primary)] no-underline transition-colors hover:text-[var(--foreground)]",
+    fullWidth ? "w-full justify-between" : "justify-start whitespace-nowrap",
+  );
+
+  const labelEl = (
+    <span className="underline decoration-transparent decoration-[1.5px] underline-offset-4 transition-colors group-hover:decoration-current">
+      {label}
+    </span>
+  );
+
+  const iconEl = external ? (
+    <ArrowUpRight
+      size={15}
+      weight="bold"
+      className="shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      aria-hidden="true"
+    />
+  ) : (
+    <CaretRight
+      size={14}
+      weight="bold"
+      className="shrink-0 transition-transform group-hover:translate-x-0.5"
+      aria-hidden="true"
+    />
+  );
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {labelEl}
+        {iconEl}
+      </a>
+    );
+  }
+
+  return (
+    <Link to={href} className={classes}>
+      {labelEl}
+      {iconEl}
+    </Link>
+  );
+}
 
 interface GroupMember {
   initials: string;
@@ -198,29 +252,12 @@ export function TeamPage() {
                   </p>
                 </div>
 
-                <div className="lg:col-span-3 flex lg:justify-end">
-                  {pillar.external ? (
-                    <Button asChild variant="outline" size="sm">
-                      <a
-                        href={pillar.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 no-underline"
-                      >
-                        <span>{pillar.actionLabel}</span>
-                        <ArrowSquareOut size={14} weight="bold" aria-hidden="true" />
-                      </a>
-                    </Button>
-                  ) : (
-                    <Button asChild variant="outline" size="sm">
-                      <Link
-                        to={pillar.href}
-                        className="inline-flex items-center justify-center gap-1.5 no-underline"
-                      >
-                        <span>{pillar.actionLabel}</span>
-                      </Link>
-                    </Button>
-                  )}
+                <div className="lg:col-span-3 flex items-center lg:justify-end">
+                  <EditorialLink
+                    href={pillar.href}
+                    label={pillar.actionLabel}
+                    external={pillar.external}
+                  />
                 </div>
               </div>
             );
@@ -280,18 +317,13 @@ export function TeamPage() {
               {t.team.datasetCredit}
             </p>
 
-            <div className="pt-1">
-              <Button asChild variant="outline" size="sm">
-                <a
-                  href="https://api.suva.web.id/docs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 no-underline"
-                >
-                  <span>{t.team.swaggerLinkLabel}</span>
-                  <ArrowSquareOut size={14} weight="bold" aria-hidden="true" />
-                </a>
-              </Button>
+            <div className="pt-2 border-t border-[var(--border)]">
+              <EditorialLink
+                href="https://api.suva.web.id/docs"
+                label={t.team.swaggerLinkLabel}
+                external
+                fullWidth
+              />
             </div>
           </CardContent>
         </Card>

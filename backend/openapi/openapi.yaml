@@ -1,0 +1,520 @@
+openapi: 3.1.0
+info:
+  title: ShipGuard Delivery Classification API
+  version: 1.0.0
+  description: >-
+    REST API for e-commerce shipment timeliness classification using pure-Python
+    Naive Bayes, Decision Tree, and Random Forest inference on Cloudflare Python
+    Workers with Cloudflare D1 (3NF SQLite) persistence and prefixed Upstash Redis caching.
+servers:
+  - url: http://localhost:8787
+    description: Local Cloudflare Workers dev server
+  - url: http://localhost:5000
+    description: Local Flask dev server
+tags:
+  - name: System
+    description: Health, readiness, and OpenAPI contract endpoints
+  - name: Analytics
+    description: EDA summary and 4-model offline evaluation artifacts
+  - name: Predictions
+    description: Real-time single prediction, CSV batch screening, and 3NF audit history
+paths:
+  /api/health:
+    get:
+      tags: [System]
+      operationId: getHealth
+      summary: Service liveness and artifact readiness
+      responses:
+        "200":
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /api/openapi.json:
+    get:
+      tags: [System]
+      operationId: getOpenApiSpec
+      summary: Return OpenAPI 3.1.0 contract document in JSON
+      responses:
+        "200":
+          description: OpenAPI specification JSON
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/eda:
+    get:
+      tags: [Analytics]
+      operationId: getEdaSummary
+      summary: Retrieve dataset exploratory analysis summary
+      parameters:
+        - name: section
+          in: query
+          required: false
+          description: Optional top-level section key from eda_summary.json
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Full or sectioned EDA summary payload
+          content:
+            application/json:
+              schema:
+                type: object
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/models/evaluation:
+    get:
+      tags: [Analytics]
+      operationId: getModelEvaluation
+      summary: Retrieve 4-model comparative evaluation and error analysis
+      responses:
+        "200":
+          description: Evaluation metrics for Naive Bayes, Decision Tree, KNN, and Random Forest
+          content:
+            application/json:
+              schema:
+                type: object
+  /api/predict:
+    post:
+      tags: [Predictions]
+      operationId: predictSingle
+      summary: Classify a single e-commerce shipment and persist to 3NF storage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SinglePredictRequest"
+      responses:
+        "200":
+          description: Prediction result with probabilities, risk level, and recommendation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SinglePredictResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/predict/batch:
+    post:
+      tags: [Predictions]
+      operationId: predictBatch
+      summary: Classify 1 to 100 shipments in a single batch and persist to 3NF storage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchPredictRequest"
+      responses:
+        "200":
+          description: Aggregated batch summary and per-row predictions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchPredictResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimitExceeded"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/predictions/history:
+    get:
+      tags: [Predictions]
+      operationId: listPredictionHistory
+      summary: Query paginated prediction history and aggregated risk counts
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: offset
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: risk_level
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/RiskLevel"
+        - name: model
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/EdgeModelKey"
+      responses:
+        "200":
+          description: Paginated prediction history with summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+components:
+  responses:
+    ValidationError:
+      description: Input validation failure
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    NotFound:
+      description: Requested resource or section does not exist
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    RateLimitExceeded:
+      description: Client exceeded allowed requests per minute
+      headers:
+        Retry-After:
+          description: Seconds until the rate limit window resets
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    InternalError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+  schemas:
+    EdgeModelKey:
+      type: string
+      enum: [naive_bayes, decision_tree, random_forest]
+    RiskLevel:
+      type: string
+      enum: [Tinggi, Sedang, Rendah]
+    ShipmentFeatures:
+      type: object
+      required:
+        - Warehouse_block
+        - Mode_of_Shipment
+        - Customer_care_calls
+        - Customer_rating
+        - Cost_of_the_Product
+        - Prior_purchases
+        - Product_importance
+        - Gender
+        - Discount_offered
+        - Weight_in_gms
+      properties:
+        Warehouse_block:
+          type: string
+          enum: [A, B, C, D, F]
+        Mode_of_Shipment:
+          type: string
+          enum: [Flight, Road, Ship]
+        Customer_care_calls:
+          type: integer
+          minimum: 1
+          maximum: 15
+        Customer_rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        Cost_of_the_Product:
+          type: number
+          minimum: 1
+          maximum: 10000
+        Prior_purchases:
+          type: integer
+          minimum: 0
+          maximum: 100
+        Product_importance:
+          type: string
+          enum: [low, medium, high]
+        Gender:
+          type: string
+          enum: [F, M]
+        Discount_offered:
+          type: number
+          minimum: 0
+          maximum: 100
+        Weight_in_gms:
+          type: number
+          minimum: 1
+          maximum: 50000
+    ProbabilityPair:
+      type: object
+      required: [terlambat, tepat_waktu]
+      properties:
+        terlambat:
+          type: number
+          minimum: 0
+          maximum: 1
+        tepat_waktu:
+          type: number
+          minimum: 0
+          maximum: 1
+    HealthResponse:
+      type: object
+      required: [status, version, active_models, recommended_model, artifact_generated_at, storage, cache]
+      properties:
+        status:
+          type: string
+          enum: [ok]
+        version:
+          type: string
+        active_models:
+          type: array
+          items:
+            $ref: "#/components/schemas/EdgeModelKey"
+        recommended_model:
+          $ref: "#/components/schemas/EdgeModelKey"
+        artifact_generated_at:
+          type: string
+          format: date-time
+        storage:
+          type: object
+          required: [backend, ready]
+          properties:
+            backend:
+              type: string
+            ready:
+              type: boolean
+        cache:
+          type: object
+          required: [backend, prefix, ready]
+          properties:
+            backend:
+              type: string
+            prefix:
+              type: string
+            ready:
+              type: boolean
+    SinglePredictRequest:
+      type: object
+      required: [model, features]
+      properties:
+        model:
+          $ref: "#/components/schemas/EdgeModelKey"
+        features:
+          $ref: "#/components/schemas/ShipmentFeatures"
+    SinglePredictResponse:
+      type: object
+      required:
+        - batch_id
+        - record_id
+        - model_used
+        - prediction_code
+        - prediction_label
+        - probability
+        - risk_level
+        - recommendation
+      properties:
+        batch_id:
+          type: string
+          format: uuid
+        record_id:
+          type: string
+          format: uuid
+        model_used:
+          $ref: "#/components/schemas/EdgeModelKey"
+        prediction_code:
+          type: integer
+          enum: [0, 1]
+          description: "1 = Berisiko Terlambat, 0 = Diprediksi Tepat Waktu"
+        prediction_label:
+          type: string
+          enum: [Berisiko Terlambat, Diprediksi Tepat Waktu]
+        probability:
+          $ref: "#/components/schemas/ProbabilityPair"
+        risk_level:
+          $ref: "#/components/schemas/RiskLevel"
+        recommendation:
+          type: string
+    BatchPredictRequest:
+      type: object
+      required: [model, items]
+      properties:
+        model:
+          $ref: "#/components/schemas/EdgeModelKey"
+        items:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/ShipmentFeatures"
+    BatchPredictItemResponse:
+      type: object
+      required:
+        - record_id
+        - row_index
+        - prediction_code
+        - prediction_label
+        - probability
+        - risk_level
+        - recommendation
+      properties:
+        record_id:
+          type: string
+          format: uuid
+        row_index:
+          type: integer
+          minimum: 0
+        prediction_code:
+          type: integer
+          enum: [0, 1]
+        prediction_label:
+          type: string
+          enum: [Berisiko Terlambat, Diprediksi Tepat Waktu]
+        probability:
+          $ref: "#/components/schemas/ProbabilityPair"
+        risk_level:
+          $ref: "#/components/schemas/RiskLevel"
+        recommendation:
+          type: string
+    BatchPredictResponse:
+      type: object
+      required: [batch_id, model_used, summary, results]
+      properties:
+        batch_id:
+          type: string
+          format: uuid
+        model_used:
+          $ref: "#/components/schemas/EdgeModelKey"
+        summary:
+          type: object
+          required: [total_items, terlambat_count, tepat_waktu_count, terlambat_pct]
+          properties:
+            total_items:
+              type: integer
+            terlambat_count:
+              type: integer
+            tepat_waktu_count:
+              type: integer
+            terlambat_pct:
+              type: number
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/BatchPredictItemResponse"
+    HistoryItem:
+      type: object
+      required:
+        - record_id
+        - batch_id
+        - source_type
+        - model_used
+        - row_index
+        - features
+        - prediction_code
+        - prediction_label
+        - probability
+        - risk_level
+        - recommendation
+        - created_at
+      properties:
+        record_id:
+          type: string
+          format: uuid
+        batch_id:
+          type: string
+          format: uuid
+        source_type:
+          type: string
+          enum: [single, batch_csv]
+        model_used:
+          $ref: "#/components/schemas/EdgeModelKey"
+        row_index:
+          type: integer
+        features:
+          $ref: "#/components/schemas/ShipmentFeatures"
+        prediction_code:
+          type: integer
+          enum: [0, 1]
+        prediction_label:
+          type: string
+          enum: [Berisiko Terlambat, Diprediksi Tepat Waktu]
+        probability:
+          $ref: "#/components/schemas/ProbabilityPair"
+        risk_level:
+          $ref: "#/components/schemas/RiskLevel"
+        recommendation:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    HistoryResponse:
+      type: object
+      required: [items, summary, meta]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/HistoryItem"
+        summary:
+          type: object
+          required:
+            - total_records
+            - terlambat_count
+            - tepat_waktu_count
+            - high_risk_count
+            - medium_risk_count
+            - low_risk_count
+          properties:
+            total_records:
+              type: integer
+            terlambat_count:
+              type: integer
+            tepat_waktu_count:
+              type: integer
+            high_risk_count:
+              type: integer
+            medium_risk_count:
+              type: integer
+            low_risk_count:
+              type: integer
+        meta:
+          type: object
+          required: [total, limit, offset, has_next]
+          properties:
+            total:
+              type: integer
+            limit:
+              type: integer
+            offset:
+              type: integer
+            has_next:
+              type: boolean
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_ERROR, NOT_FOUND, RATE_LIMIT_EXCEEDED, METHOD_NOT_ALLOWED, INTERNAL_ERROR]
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+                required: [field, reason]
+                properties:
+                  field:
+                    type: string
+                  reason:
+                    type: string

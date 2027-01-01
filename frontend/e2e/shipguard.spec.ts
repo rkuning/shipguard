@@ -118,6 +118,17 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
     await page.goto("/batch");
     await expect(page).toHaveTitle("Batch CSV | ShipGuard");
 
+    // Regression guard: header action buttons stay side-by-side on desktop, not stacked.
+    const templateBtnBox = await page
+      .getByRole("button", { name: "Unduh Template CSV" })
+      .boundingBox();
+    const sampleBtnBox = await page
+      .getByRole("button", { name: "Muat 5 Baris Contoh" })
+      .boundingBox();
+    expect(templateBtnBox).not.toBeNull();
+    expect(sampleBtnBox).not.toBeNull();
+    expect(Math.abs(templateBtnBox!.y - sampleBtnBox!.y)).toBeLessThanOrEqual(4);
+
     await page.getByRole("button", { name: "Muat 5 Baris Contoh" }).click();
     await expect(page.getByText("5 baris siap kirim")).toBeVisible();
 

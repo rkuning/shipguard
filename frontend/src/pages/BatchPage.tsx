@@ -272,24 +272,25 @@ export function BatchPage() {
 
   return (
     <div className="space-y-6">
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div className="space-y-2">
+      <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-center gap-2">
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
               {t.batch.title}
             </h1>
             <InfoTip term="csv_bom_batch" />
           </div>
-          <p className="max-w-3xl text-sm leading-relaxed text-[var(--muted-foreground)]">
+          <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted-foreground)]">
             {t.batch.subtitle}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex shrink-0 flex-wrap sm:flex-nowrap items-center gap-2">
           <Button
             variant="outline"
             size="sm"
             onClick={handleDownloadTemplate}
             leftIcon={<DownloadSimple size={15} weight="bold" aria-hidden="true" />}
+            className="whitespace-nowrap"
           >
             {t.batch.downloadTemplate}
           </Button>
@@ -298,6 +299,7 @@ export function BatchPage() {
             size="sm"
             onClick={handleLoadSample}
             leftIcon={<FileCsv size={15} weight="bold" aria-hidden="true" />}
+            className="whitespace-nowrap"
           >
             {t.batch.loadSample}
           </Button>

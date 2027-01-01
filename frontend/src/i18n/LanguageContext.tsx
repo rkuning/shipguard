@@ -1,6 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { en } from "@/i18n/en";
+import { glossaryEn, glossaryLabelsEn } from "@/i18n/glossary.en";
+import { glossaryId, glossaryLabelsId } from "@/i18n/glossary.id";
+import type { GlossaryDictionary, GlossaryLabels } from "@/i18n/glossary.types";
 import { id } from "@/i18n/id";
 import type { Language, TranslationDictionary } from "@/i18n/types";
 import type { RiskLevel } from "@/types/api";
@@ -21,6 +24,8 @@ interface LanguageContextValue {
   setLang: (next: Language) => void;
   toggleLang: () => void;
   t: TranslationDictionary;
+  glossary: GlossaryDictionary;
+  glossaryLabels: GlossaryLabels;
   formatNumber: (value: number, maxFractionDigits?: number) => string;
   formatPercent: (value: number, alreadyPct?: boolean) => string;
   localizeRiskLevel: (risk: RiskLevel) => string;
@@ -57,6 +62,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<LanguageContextValue>(() => {
     const dict: TranslationDictionary = lang === "en" ? en : id;
+    const glossary: GlossaryDictionary = lang === "en" ? glossaryEn : glossaryId;
+    const glossaryLabels: GlossaryLabels = lang === "en" ? glossaryLabelsEn : glossaryLabelsId;
     const locale = lang === "en" ? "en-US" : "id-ID";
 
     const formatNumber = (num: number, maxFractionDigits = 2): string =>
@@ -105,6 +112,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       setLang,
       toggleLang,
       t: dict,
+      glossary,
+      glossaryLabels,
       formatNumber,
       formatPercent,
       localizeRiskLevel,

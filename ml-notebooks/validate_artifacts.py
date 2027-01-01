@@ -205,6 +205,14 @@ def validate_model_evaluation(data: dict[str, Any]) -> list[str]:
         errors.append(f"parity_report.max_prob_diff must be < {MAX_PARITY_PROB_DIFF}")
     if parity.get("samples_tested", 0) < MIN_PARITY_SAMPLES:
         errors.append(f"parity_report.samples_tested must be >= {MIN_PARITY_SAMPLES}")
+
+    if "error_analysis" in data:
+        ea = data["error_analysis"]
+        bc = ea.get("bayes_ceiling", {})
+        if not bc.get("explanation") or bc.get("theoretical_max_accuracy_pct", 0) <= 0:
+            errors.append("error_analysis.bayes_ceiling invalid")
+        if not ea.get("oof_threshold_sweep"):
+            errors.append("error_analysis.oof_threshold_sweep must be non-empty")
     return errors
 
 

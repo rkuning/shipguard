@@ -193,6 +193,21 @@ def _make_valid_eval() -> dict:
             "single_latency_ms_avg": 0.35,
             "batch_100_latency_ms": 2.4,
         },
+        "error_analysis": {
+            "bayes_ceiling": {
+                "id_leakage_boundary": 3136,
+                "early_deterministic_rows": 3135,
+                "late_stochastic_rows": 7864,
+                "late_delay_rate_pct": 43.59,
+                "theoretical_max_accuracy_pct": 68.83,
+                "best_achieved_accuracy_pct": 68.59,
+                "achieved_pct_of_ceiling": 99.65,
+                "explanation": "Batas Bayes optimal tanpa leakage ID.",
+            },
+            "oof_threshold_sweep": [
+                {"threshold": 0.50, "accuracy": 0.68, "precision": 0.89, "recall": 0.53, "f1_score": 0.67}
+            ],
+        },
     }
 
 

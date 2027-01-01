@@ -7,6 +7,8 @@ info:
     Naive Bayes, Decision Tree, and Random Forest inference on Cloudflare Python
     Workers with Cloudflare D1 (3NF SQLite) persistence and prefixed Upstash Redis caching.
 servers:
+  - url: https://api.suva.web.id
+    description: Production Cloudflare Workers API
   - url: http://localhost:8787
     description: Local Cloudflare Workers dev server
   - url: http://localhost:5000

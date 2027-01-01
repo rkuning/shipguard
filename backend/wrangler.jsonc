@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shipguard-api",
   "main": "src/worker.py",
+  "workers_dev": true,
   "compatibility_date": "2026-12-31",
   "compatibility_flags": ["python_workers"],
   "rules": [
@@ -26,14 +27,14 @@
     {
       "binding": "DB",
       "database_name": "shipguard-db",
-      "database_id": "replace-with-d1-database-id",
+      "database_id": "da48050e-28c2-4acd-ab59-b699fe4eba97",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
     "APP_ENV": "production",
     "REDIS_KEY_PREFIX": "shipguard",
-    "CORS_ORIGINS": "http://localhost:5173",
+    "CORS_ORIGINS": "https://suva.web.id,https://www.suva.web.id,http://localhost:5173",
     "RATE_LIMIT_PER_MINUTE": "60"
   }
 }

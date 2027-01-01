@@ -127,6 +127,31 @@ select:user-invalid {
   background-color: var(--risk-high-bg);
 }
 
+/* Native modal dialog display and scroll containment without mutating root overflow. */
+.shipguard-dialog[open] {
+  display: flex;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(17, 28, 36, 0.56);
+}
+
+:root[data-theme="dark"] dialog::backdrop {
+  background-color: rgba(4, 9, 13, 0.72);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) dialog::backdrop {
+    background-color: rgba(4, 9, 13, 0.72);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

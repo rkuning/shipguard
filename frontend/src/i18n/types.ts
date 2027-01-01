@@ -142,6 +142,7 @@ export interface TranslationDictionary {
     subtitle: string;
     filterRiskLabel: string;
     filterModelLabel: string;
+    clearFilters: string;
     summaryTotal: string;
     summaryDelayed: string;
     summaryOnTime: string;
@@ -150,10 +151,14 @@ export interface TranslationDictionary {
     emptyBody: string;
     emptyCta: string;
     showingRange: string;
-    expandDetails: string;
-    collapseDetails: string;
+    clickRowHint: string;
+    rowOpenPrefix: string;
     sourceSingle: string;
     sourceBatch: string;
+    modalFeaturesHeading: string;
+    modalRecordIdLabel: string;
+    modalBatchIdLabel: string;
+    modalUtcLabel: string;
     tableCols: {
       time: string;
       model: string;
@@ -161,7 +166,6 @@ export interface TranslationDictionary {
       parcel: string;
       risk: string;
       probDelayed: string;
-      details: string;
     };
   };
   eda: {

@@ -1,4 +1,4 @@
-import { screen, waitFor } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HistoryPage } from "@/pages/HistoryPage";
@@ -72,7 +72,7 @@ describe("HistoryPage", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders loaded records, expands 10-feature details, and paginates with offset", async () => {
+  it("renders readable dates, opens detail modal on row click, and paginates with offset", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(() =>
       Promise.resolve(
         new Response(JSON.stringify(MOCK_HISTORY_PAGE_1), {
@@ -88,7 +88,13 @@ describe("HistoryPage", () => {
     expect(await screen.findByText(/Block F/i)).toBeInTheDocument();
     expect(screen.getByText("25")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Audit Log Cloudflare D1/i }));
+    // Human-readable date renders instead of raw YYYY-MM-DD HH:MM:SS string, and Detail button column is gone.
+    expect(screen.getByText(/1 Jan 2027/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Lihat 10 Fitur/i })).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /Penjelasan istilah: Audit Log Cloudflare D1/i }),
+    );
     expect(await screen.findByRole("dialog")).toHaveTextContent(/3NF/i);
     await user.keyboard("{Escape}");
 
@@ -99,10 +105,32 @@ describe("HistoryPage", () => {
       screen.getByRole("button", { name: /Penjelasan istilah: Peluang Terlambat/i }),
     ).toBeInTheDocument();
 
-    // Expand 10-feature audit drawer for the row.
-    await user.click(screen.getByRole("button", { name: /Lihat 10 Fitur/i }));
-    expect(screen.getByText(/Customer_care_calls/i)).toBeInTheDocument();
-    expect(screen.getByText(/Cost_of_the_Product/i)).toBeInTheDocument();
+    // Click the table row directly to open the native modal with all 10 features.
+    const row = screen.getByText(/Block F/i).closest("tr");
+    expect(row).not.toBeNull();
+    await user.click(row!);
+
+    const modalBody = await screen.findByTestId("history-detail-modal-body");
+    expect(within(modalBody).getByText("Customer_care_calls")).toBeInTheDocument();
+    expect(within(modalBody).getByText("Cost_of_the_Product")).toBeInTheDocument();
+    expect(within(modalBody).getByText("1.850 g")).toBeInTheDocument();
+    expect(within(modalBody).getByText("35%")).toBeInTheDocument();
+
+    // Close modal via the Close button.
+    const closeButtons = screen.getAllByRole("button", { name: /^Tutup$/i });
+    const footerCloseBtn = closeButtons[closeButtons.length - 1];
+    expect(footerCloseBtn).toBeDefined();
+    await user.click(footerCloseBtn!);
+    expect(screen.queryByTestId("history-detail-modal-body")).not.toBeInTheDocument();
+
+    // Keyboard Enter on a focused row opens the modal as well.
+    row!.focus();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByTestId("history-detail-modal-body")).toBeInTheDocument();
+    const closeBtnAfterKey = screen.getAllByRole("button", { name: /^Tutup$/i })[0];
+    expect(closeBtnAfterKey).toBeDefined();
+    await user.click(closeBtnAfterKey!);
+    expect(screen.queryByTestId("history-detail-modal-body")).not.toBeInTheDocument();
 
     // Next page requests offset=20.
     const nextButton = screen.getByRole("button", { name: /Berikutnya/i });
@@ -115,7 +143,7 @@ describe("HistoryPage", () => {
     });
   });
 
-  it("applies risk filter buttons and updates query params", async () => {
+  it("applies segmented risk filter, updates query params, and supports filter reset", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(() =>
       Promise.resolve(
         new Response(JSON.stringify(EMPTY_HISTORY), {
@@ -129,13 +157,23 @@ describe("HistoryPage", () => {
     renderWithProviders(<HistoryPage />, { initialRoute: "/history" });
 
     expect(await screen.findByText(/Belum ada riwayat sesuai filter/i)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Atur Ulang/i })).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: /Risiko Tinggi/i }));
+    const highRiskBtn = screen.getByRole("button", { name: /Risiko Tinggi/i });
+    await user.click(highRiskBtn);
 
+    expect(highRiskBtn).toHaveAttribute("aria-pressed", "true");
     await waitFor(() => {
       const urls = fetchSpy.mock.calls.map(([u]) => String(u));
       expect(urls.some((u) => u.includes("risk_level=Tinggi"))).toBe(true);
     });
+
+    const resetBtn = screen.getByRole("button", { name: /Atur Ulang/i });
+    await user.click(resetBtn);
+    expect(screen.getByRole("button", { name: /^Semua$/i })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   it("renders ErrorState on API failure and recovers when Retry is clicked", async () => {

@@ -156,14 +156,34 @@ test.describe("ShipGuard Desktop E2E (1440x900)", () => {
 
     await page.goto("/history");
     await expect(page).toHaveTitle("Riwayat | ShipGuard");
-    await expect(page.locator("tbody tr").first()).toBeVisible();
+    const firstRow = page.locator("tbody tr").first();
+    await expect(firstRow).toBeVisible();
 
-    await page.getByRole("button", { name: "Lihat 10 Fitur" }).first().click();
-    await expect(page.locator("dt", { hasText: "Discount_offered" })).toBeVisible();
-    await expect(page.locator("dt", { hasText: "Weight_in_gms" })).toBeVisible();
+    // Detail button column is removed and timestamps render as readable local dates.
+    await expect(page.getByRole("button", { name: "Lihat 10 Fitur" })).toHaveCount(0);
+    const firstTimeText = await firstRow.locator("time").innerText();
+    expect(firstTimeText).not.toMatch(/^\d{4}-\d{2}-\d{2}/);
 
-    await page.getByRole("button", { name: "Risiko Tinggi", exact: true }).click();
+    // Clicking a row opens the native modal dialog with all 10 features and Esc closes it.
+    await firstRow.click();
+    const detailDialog = page.locator("dialog[open]");
+    await expect(detailDialog).toBeVisible();
+    await expect(detailDialog.getByTestId("history-detail-modal-body")).toBeVisible();
+    await expect(detailDialog.locator("dt", { hasText: "Discount_offered" })).toBeVisible();
+    await expect(detailDialog.locator("dt", { hasText: "Weight_in_gms" })).toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(detailDialog).toBeHidden();
+
+    // Segmented risk filter updates URL and surfaces Reset action.
+    const highRiskBtn = page
+      .getByTestId("history-filter-toolbar")
+      .getByRole("button", { name: "Risiko Tinggi", exact: true });
+    await highRiskBtn.click();
     await expect(page).toHaveURL(/risk_level=Tinggi/);
+    await expect(highRiskBtn).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "Atur Ulang" }).click();
+    await expect(page).not.toHaveURL(/risk_level=Tinggi/);
 
     guard.assertClean();
   });

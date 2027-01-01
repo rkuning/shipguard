@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { InfoTip, TermLabel } from "@/components/ui/info-tip";
 import { ErrorState, LoadingState } from "@/components/ui/state-views";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -92,7 +93,10 @@ export function EdaPage() {
           </p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-[var(--muted-foreground)]">{t.eda.missingLabel}</p>
+          <div className="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+            <span>{t.eda.missingLabel}</span>
+            <InfoTip term="data_quality" />
+          </div>
           <p className="font-mono-data mt-1 text-2xl font-bold text-[var(--risk-low)]">
             {formatNumber(eda.dataset.missing_values, 0)}
           </p>
@@ -107,7 +111,9 @@ export function EdaPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t.eda.targetBarTitle}</CardTitle>
+          <CardTitle>
+            <TermLabel term="inverted_target">{t.eda.targetBarTitle}</TermLabel>
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
@@ -156,12 +162,14 @@ export function EdaPage() {
           data={toChartData(eda.breakdowns.by_discount_bin)}
           highThreshold={80}
           tooltipLabels={tooltipLabels}
+          helpTerm="delay_rate"
         />
         <DelayRateBarChart
           title={t.eda.chartWeightTitle}
           data={toChartData(eda.breakdowns.by_weight_bin)}
           highThreshold={80}
           tooltipLabels={tooltipLabels}
+          helpTerm="delay_rate"
         />
       </div>
 
@@ -195,7 +203,9 @@ export function EdaPage() {
           <AccordionTrigger>{t.eda.technicalAccordionTitle}</AccordionTrigger>
           <AccordionContent className="space-y-6">
             <div className="space-y-2">
-              <h3 className="text-sm font-bold text-[var(--foreground)]">{t.eda.scalesHeading}</h3>
+              <h3 className="text-sm font-bold text-[var(--foreground)]">
+                <TermLabel term="measurement_scale">{t.eda.scalesHeading}</TermLabel>
+              </h3>
               <div
                 tabIndex={0}
                 role="region"
@@ -249,7 +259,9 @@ export function EdaPage() {
                       <TableHead>Q3</TableHead>
                       <TableHead>Max</TableHead>
                       <TableHead>Mean</TableHead>
-                      <TableHead>IQR Outliers</TableHead>
+                      <TableHead>
+                        <TermLabel term="iqr_outlier">IQR Outliers</TermLabel>
+                      </TableHead>
                     </tr>
                   </TableHeader>
                   <TableBody>
@@ -286,8 +298,12 @@ export function EdaPage() {
                   <TableHeader>
                     <tr>
                       <TableHead>Feature</TableHead>
-                      <TableHead>Pearson r</TableHead>
-                      <TableHead>p-value</TableHead>
+                      <TableHead>
+                        <TermLabel term="pearson_r">Pearson r</TermLabel>
+                      </TableHead>
+                      <TableHead>
+                        <TermLabel term="p_value">p-value</TermLabel>
+                      </TableHead>
                       <TableHead>Status</TableHead>
                     </tr>
                   </TableHeader>

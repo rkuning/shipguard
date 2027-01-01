@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
+import { InfoTip, TermLabel } from "@/components/ui/info-tip";
 import { ErrorState, LoadingState } from "@/components/ui/state-views";
 import { useModelEvaluationQuery } from "@/hooks/useShipGuardQueries";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -41,6 +42,7 @@ export function EvaluationPage() {
       {
         accessorKey: "edge_enabled",
         header: "Edge Workers",
+        meta: { helpTerm: "edge_vs_colab" },
         cell: ({ row }) =>
           row.original.edge_enabled ? (
             <Badge
@@ -62,6 +64,7 @@ export function EvaluationPage() {
         accessorFn: (row) => row.test_metrics.accuracy,
         id: "accuracy",
         header: "Accuracy",
+        meta: { helpTerm: "accuracy" },
         cell: ({ row }) => (
           <span className="font-mono-data font-bold">
             {formatPercent(row.original.test_metrics.accuracy)}
@@ -72,6 +75,7 @@ export function EvaluationPage() {
         accessorFn: (row) => row.test_metrics.precision,
         id: "precision",
         header: "Precision (1)",
+        meta: { helpTerm: "precision" },
         cell: ({ row }) => (
           <span className="font-mono-data">
             {formatPercent(row.original.test_metrics.precision)}
@@ -82,6 +86,7 @@ export function EvaluationPage() {
         accessorFn: (row) => row.test_metrics.recall,
         id: "recall",
         header: "Recall (1)",
+        meta: { helpTerm: "recall" },
         cell: ({ row }) => (
           <span className="font-mono-data">{formatPercent(row.original.test_metrics.recall)}</span>
         ),
@@ -90,6 +95,7 @@ export function EvaluationPage() {
         accessorFn: (row) => row.test_metrics.f1_score,
         id: "f1_score",
         header: "F1-Score (1)",
+        meta: { helpTerm: "f1_score" },
         cell: ({ row }) => (
           <span className="font-mono-data font-bold text-[var(--primary)]">
             {formatPercent(row.original.test_metrics.f1_score)}
@@ -100,6 +106,7 @@ export function EvaluationPage() {
         accessorFn: (row) => row.test_metrics.roc_auc,
         id: "roc_auc",
         header: "ROC-AUC",
+        meta: { helpTerm: "roc_auc" },
         cell: ({ row }) => (
           <span className="font-mono-data">{row.original.test_metrics.roc_auc.toFixed(4)}</span>
         ),
@@ -172,7 +179,9 @@ export function EvaluationPage() {
               {evalData.selection_rationale}
             </p>
             <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3 space-y-1">
-              <p className="font-bold text-[var(--foreground)]">{t.evaluation.splitSummaryLabel}</p>
+              <p className="font-bold text-[var(--foreground)]">
+                <TermLabel term="stratified_cv">{t.evaluation.splitSummaryLabel}</TermLabel>
+              </p>
               <p className="font-mono-data text-[var(--muted-foreground)]">
                 {evalData.split.strategy} | Train {formatNumber(evalData.split.train_rows, 0)} |
                 Test {formatNumber(evalData.split.test_rows, 0)} | {evalData.split.cv_folds}-Fold CV
@@ -187,7 +196,7 @@ export function EvaluationPage() {
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-[var(--foreground)]">
-              {t.evaluation.bayesHeading}
+              <TermLabel term="bayes_ceiling">{t.evaluation.bayesHeading}</TermLabel>
             </h2>
             <Badge tone="neutral" className="font-mono-data">
               {formatPercent(bayes.achieved_pct_of_ceiling, true)}
@@ -237,11 +246,16 @@ export function EvaluationPage() {
       </section>
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <ModelComparisonChart title={t.evaluation.chartComparisonTitle} models={evalData.models} />
+        <ModelComparisonChart
+          title={t.evaluation.chartComparisonTitle}
+          models={evalData.models}
+          helpTerm="f1_score"
+        />
         <RocCurveChart
           title={t.evaluation.rocHeading}
           subtitle={t.evaluation.rocSubtitle}
           models={evalData.models}
+          helpTerm="roc_curve"
         />
       </div>
 
@@ -250,7 +264,9 @@ export function EvaluationPage() {
           <Card>
             <CardHeader className="space-y-3">
               <div>
-                <CardTitle>{t.evaluation.cmHeading}</CardTitle>
+                <CardTitle>
+                  <TermLabel term="cm_overview">{t.evaluation.cmHeading}</TermLabel>
+                </CardTitle>
                 <CardDescription>{t.evaluation.cmModelLabel}</CardDescription>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -278,7 +294,9 @@ export function EvaluationPage() {
         {activeOof ? (
           <Card>
             <CardHeader>
-              <CardTitle>{t.evaluation.oofHeading}</CardTitle>
+              <CardTitle>
+                <TermLabel term="oof_threshold">{t.evaluation.oofHeading}</TermLabel>
+              </CardTitle>
               <CardDescription>{t.evaluation.oofSubtitle}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -308,25 +326,37 @@ export function EvaluationPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3">
-                  <p className="text-xs text-[var(--muted-foreground)]">Accuracy</p>
+                  <div className="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+                    <span>Accuracy</span>
+                    <InfoTip term="accuracy" />
+                  </div>
                   <p className="font-mono-data mt-1 text-xl font-bold">
                     {formatPercent(activeOof.accuracy)}
                   </p>
                 </div>
                 <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3">
-                  <p className="text-xs text-[var(--muted-foreground)]">Precision (1)</p>
+                  <div className="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+                    <span>Precision (1)</span>
+                    <InfoTip term="precision" />
+                  </div>
                   <p className="font-mono-data mt-1 text-xl font-bold">
                     {formatPercent(activeOof.precision)}
                   </p>
                 </div>
                 <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3">
-                  <p className="text-xs text-[var(--muted-foreground)]">Recall (1)</p>
+                  <div className="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+                    <span>Recall (1)</span>
+                    <InfoTip term="recall" />
+                  </div>
                   <p className="font-mono-data mt-1 text-xl font-bold text-[var(--risk-high)]">
                     {formatPercent(activeOof.recall)}
                   </p>
                 </div>
                 <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3">
-                  <p className="text-xs text-[var(--muted-foreground)]">F1-Score (1)</p>
+                  <div className="flex items-center justify-between gap-1 text-xs text-[var(--muted-foreground)]">
+                    <span>F1-Score (1)</span>
+                    <InfoTip term="f1_score" />
+                  </div>
                   <p className="font-mono-data mt-1 text-xl font-bold text-[var(--primary)]">
                     {formatPercent(activeOof.f1_score)}
                   </p>
@@ -339,7 +369,9 @@ export function EvaluationPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>{t.evaluation.importanceHeading}</CardTitle>
+          <CardTitle>
+            <TermLabel term="feature_importance">{t.evaluation.importanceHeading}</TermLabel>
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {topFeatures.map((item) => (
@@ -369,7 +401,7 @@ export function EvaluationPage() {
           <AccordionContent className="space-y-5">
             <div data-testid="parity-panel" className="space-y-2">
               <h3 className="text-sm font-bold text-[var(--foreground)]">
-                {t.evaluation.parityHeading}
+                <TermLabel term="parity_audit">{t.evaluation.parityHeading}</TermLabel>
               </h3>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-3">
@@ -409,7 +441,7 @@ export function EvaluationPage() {
 
             <div className="space-y-2">
               <h3 className="text-sm font-bold text-[var(--foreground)]">
-                Decision Tree (CART) IF-THEN Rules
+                <TermLabel term="cart_rules">Decision Tree (CART) IF-THEN Rules</TermLabel>
               </h3>
               <pre className="overflow-x-auto rounded-[4px] border border-[var(--border)] bg-[var(--muted)] p-4 font-mono text-xs leading-relaxed text-[var(--foreground)]">
                 {evalData.decision_tree_rules_summary.join("\n")}

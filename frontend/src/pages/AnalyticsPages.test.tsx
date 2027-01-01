@@ -208,6 +208,13 @@ describe("EdaPage and EvaluationPage", () => {
     // Expand academic technical statistics accordion.
     await user.click(screen.getByRole("button", { name: /Statistik Deskriptif/i }));
     expect(screen.getByText(/Korelasi Pearson bukan bukti sebab-akibat/i)).toBeInTheDocument();
+
+    // Open Pearson r tooltip inside the academic statistics table.
+    await user.click(screen.getByRole("button", { name: /Penjelasan istilah: Korelasi Pearson/i }));
+    expect(await screen.findByRole("dialog")).toHaveTextContent(/Diskon \+0,3971/i);
+    expect(screen.getByRole("button", { name: /Penjelasan istilah: Target Biner Terbalik/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Penjelasan istilah: Statistik Kuartil/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Penjelasan istilah: p-value/i })).toBeInTheDocument();
   });
 
   it("renders EvaluationPage Bayes panel without left stripe, KNN Colab-only badge, interactive CM, and OOF slider", async () => {
@@ -241,6 +248,22 @@ describe("EdaPage and EvaluationPage", () => {
     await user.click(screen.getByRole("button", { name: /Aturan IF-THEN/i }));
     expect(screen.getByText(/Discount_offered >\s+10\.50/)).toBeInTheDocument();
     expect(screen.getByTestId("parity-panel")).toHaveTextContent(/2[.,]200/);
+
+    // Verify Precision and F1-Score tooltips explain high vs low values cleanly.
+    const precisionTips = screen.getAllByRole("button", { name: /Penjelasan istilah: Precision/i });
+    await user.click(precisionTips[0]!);
+    const precisionDialog = await screen.findByRole("dialog");
+    expect(precisionDialog).toHaveTextContent(/Alarm jarang palsu/i);
+    expect(precisionDialog).toHaveTextContent(/TP \/ \(TP \+ FP\)/i);
+    await user.keyboard("{Escape}");
+
+    const f1Tips = screen.getAllByRole("button", { name: /Penjelasan istilah: F1-Score/i });
+    await user.click(f1Tips[0]!);
+    expect(await screen.findByRole("dialog")).toHaveTextContent(/menyeimbangkan ketepatan alarm/i);
+    await user.keyboard("{Escape}");
+
+    expect(screen.getByRole("button", { name: /Penjelasan istilah: Batas Teoretis Bayes/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Penjelasan istilah: Ambang Probabilitas OOF/i })).toBeInTheDocument();
   });
 
   it("renders ErrorState when EDA API fails", async () => {

@@ -1,0 +1,118 @@
+import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { PredictPage } from "@/pages/PredictPage";
+import { renderWithProviders } from "@/test/test-utils";
+import type { PredictResponse } from "@/types/api";
+
+const MOCK_DELAYED_RESPONSE: PredictResponse = {
+  batch_id: "batch-test-001",
+  record_id: "rec-test-001",
+  model_used: "random_forest",
+  prediction_code: 1,
+  prediction_label: "Berisiko Terlambat",
+  probability: { terlambat: 0.9962, tepat_waktu: 0.0038 },
+  risk_level: "Tinggi",
+  recommendation:
+    "Prioritaskan pengepakan lebih awal, tambahkan buffer serah terima kurir, dan aktifkan pantauan SLA.",
+};
+
+describe("PredictPage", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("fills preset values, submits prediction, renders plain bordered recommendation and technical details", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify(MOCK_DELAYED_RESPONSE), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+
+    const user = userEvent.setup();
+    renderWithProviders(<PredictPage />);
+
+    await user.click(screen.getByRole("button", { name: /Promo Diskon Tinggi/i }));
+
+    const discountInput = screen.getByLabelText(/Diskon Diberikan/i) as HTMLInputElement;
+    expect(discountInput.value).toBe("35");
+
+    await user.click(screen.getByRole("button", { name: /Hitung Risiko Pengiriman/i }));
+
+    expect(await screen.findByText("Berisiko Terlambat")).toBeInTheDocument();
+    expect(screen.getByText(/99[.,]62%/)).toBeInTheDocument();
+
+    const recommendationBox = screen.getByTestId("recommendation-box");
+    expect(recommendationBox).toHaveTextContent(/Prioritaskan pengepakan/i);
+    expect(recommendationBox.className).not.toMatch(/border-l-[24]/);
+
+    // Technical details stay collapsed until opened for progressive disclosure.
+    expect(screen.queryByText("rec-test-001")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Detail Teknis/i }));
+    expect(screen.getByText("rec-test-001")).toBeInTheDocument();
+    expect(screen.getByText("batch-test-001")).toBeInTheDocument();
+    expect(screen.getByText(/Reached\.on\.Time_Y\.N/i)).toBeInTheDocument();
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [url, init] = fetchSpy.mock.calls[0]!;
+    expect(String(url)).toContain("/v1/predict");
+    expect(init?.method).toBe("POST");
+  });
+
+  it("blocks invalid Discount_offered input with aria-invalid and avoids calling API", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+    const user = userEvent.setup();
+    renderWithProviders(<PredictPage />);
+
+    const discountInput = screen.getByLabelText(/Diskon Diberikan/i);
+    await user.clear(discountInput);
+    await user.type(discountInput, "150");
+    await user.click(screen.getByRole("button", { name: /Hitung Risiko Pengiriman/i }));
+
+    expect(discountInput).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getAllByRole("alert").length).toBeGreaterThan(0);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("never exposes knn in the edge model selector", () => {
+    renderWithProviders(<PredictPage />);
+    expect(screen.queryByText(/K-Nearest Neighbor/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Model Klasifikasi/i)).toBeInTheDocument();
+  });
+
+  it("renders accessible ErrorState on 429 rate limit and retries cleanly", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: { code: "RATE_LIMIT_EXCEEDED", message: "Too many requests" },
+          }),
+          {
+            status: 429,
+            headers: { "Content-Type": "application/json", "Retry-After": "10" },
+          },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(JSON.stringify(MOCK_DELAYED_RESPONSE), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
+
+    const user = userEvent.setup();
+    renderWithProviders(<PredictPage />);
+
+    await user.click(screen.getByRole("button", { name: /Hitung Risiko Pengiriman/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Batas permintaan tercapai/i);
+
+    await user.click(screen.getByRole("button", { name: /Coba Lagi/i }));
+    await waitFor(() => {
+      expect(screen.getByText("Berisiko Terlambat")).toBeInTheDocument();
+    });
+    expect(fetchSpy).toHaveBeenCalledTimes(2);
+  });
+});
